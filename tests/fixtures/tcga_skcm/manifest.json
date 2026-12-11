@@ -1,0 +1,144 @@
+{
+  "project_id": "TCGA-SKCM",
+  "gdc_api_base": "https://api.gdc.cancer.gov",
+  "files_endpoint_version": "1",
+  "cases_endpoint_version": "1",
+  "retrieval_date": "2026-08-05",
+  "gencode_version": "v36",
+  "rna_filter": {
+    "op": "and",
+    "content": [
+      {
+        "op": "in",
+        "content": {
+          "field": "cases.project.project_id",
+          "value": ["TCGA-SKCM"]
+        }
+      },
+      {
+        "op": "in",
+        "content": {
+          "field": "access",
+          "value": ["open"]
+        }
+      },
+      {
+        "op": "in",
+        "content": {
+          "field": "analysis.workflow_type",
+          "value": ["STAR - Counts"]
+        }
+      },
+      {
+        "op": "in",
+        "content": {
+          "field": "data_type",
+          "value": ["Gene Expression Quantification"]
+        }
+      }
+    ]
+  },
+  "dnam_filter": {
+    "op": "and",
+    "content": [
+      {
+        "op": "in",
+        "content": {
+          "field": "cases.project.project_id",
+          "value": ["TCGA-SKCM"]
+        }
+      },
+      {
+        "op": "in",
+        "content": {
+          "field": "access",
+          "value": ["open"]
+        }
+      },
+      {
+        "op": "in",
+        "content": {
+          "field": "platform",
+          "value": ["Illumina Human Methylation 450"]
+        }
+      },
+      {
+        "op": "in",
+        "content": {
+          "field": "data_type",
+          "value": ["Methylation Beta Value"]
+        }
+      }
+    ]
+  },
+  "clinical_fields": [
+    "case_id",
+    "demographic.days_to_birth",
+    "demographic.days_to_death",
+    "demographic.vital_status",
+    "demographic.sex_at_birth",
+    "samples.sample_id",
+    "samples.sample_type",
+    "samples.days_to_collection",
+    "diagnoses.days_to_last_follow_up",
+    "follow_ups.days_to_follow_up"
+  ],
+  "files": [
+    {
+      "file_id": "00000000-0000-4000-8000-000000000001",
+      "file_name": "fixture-primary.rna_seq.augmented_star_gene_counts.tsv",
+      "data_type": "Gene Expression Quantification",
+      "workflow_type": "STAR - Counts",
+      "platform": "Illumina",
+      "size_bytes": 101,
+      "md5": "00000000000000000000000000000001",
+      "case_id": "10000000-0000-4000-8000-000000000001",
+      "sample_id": "20000000-0000-4000-8000-000000000001",
+      "sample_type": "Primary Tumor",
+      "analyte_id": "30000000-0000-4000-8000-000000000001",
+      "aliquot_id": "40000000-0000-4000-8000-000000000001"
+    },
+    {
+      "file_id": "00000000-0000-4000-8000-000000000002",
+      "file_name": "fixture-primary.methylation_array.sesame.level3betas.txt",
+      "data_type": "Methylation Beta Value",
+      "workflow_type": "SeSAMe Methylation Beta Estimation",
+      "platform": "Illumina Human Methylation 450",
+      "size_bytes": 102,
+      "md5": "00000000000000000000000000000002",
+      "case_id": "10000000-0000-4000-8000-000000000001",
+      "sample_id": "20000000-0000-4000-8000-000000000001",
+      "sample_type": "Primary Tumor",
+      "analyte_id": "30000000-0000-4000-8000-000000000002",
+      "aliquot_id": "40000000-0000-4000-8000-000000000002"
+    },
+    {
+      "file_id": "00000000-0000-4000-8000-000000000003",
+      "file_name": "fixture-metastatic.rna_seq.augmented_star_gene_counts.tsv",
+      "data_type": "Gene Expression Quantification",
+      "workflow_type": "STAR - Counts",
+      "platform": "Illumina",
+      "size_bytes": 103,
+      "md5": "00000000000000000000000000000003",
+      "case_id": "10000000-0000-4000-8000-000000000002",
+      "sample_id": "20000000-0000-4000-8000-000000000002",
+      "sample_type": "Metastatic",
+      "analyte_id": "30000000-0000-4000-8000-000000000003",
+      "aliquot_id": "40000000-0000-4000-8000-000000000003"
+    },
+    {
+      "file_id": "00000000-0000-4000-8000-000000000004",
+      "file_name": "fixture-metastatic.methylation_array.sesame.level3betas.txt",
+      "data_type": "Methylation Beta Value",
+      "workflow_type": "SeSAMe Methylation Beta Estimation",
+      "platform": "Illumina Human Methylation 450",
+      "size_bytes": 104,
+      "md5": "00000000000000000000000000000004",
+      "case_id": "10000000-0000-4000-8000-000000000002",
+      "sample_id": "20000000-0000-4000-8000-000000000002",
+      "sample_type": "Metastatic",
+      "analyte_id": "30000000-0000-4000-8000-000000000004",
+      "aliquot_id": "40000000-0000-4000-8000-000000000004"
+    }
+  ]
+}

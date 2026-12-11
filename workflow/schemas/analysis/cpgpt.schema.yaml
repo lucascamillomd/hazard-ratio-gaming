@@ -1,0 +1,27 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required:
+- cpgpt
+properties:
+  cpgpt:
+    type: object
+    additionalProperties: false
+    required:
+    - max_input_length
+    - precision
+    - repeatability_dataset
+    - repeatability_seed
+    - seed
+    properties:
+      seed:
+        type: integer
+      max_input_length:
+        type: integer
+      precision:
+        type: string
+      repeatability_dataset:
+        type: string
+        minLength: 1
+      repeatability_seed:
+        type: integer

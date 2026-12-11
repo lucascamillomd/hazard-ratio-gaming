@@ -1,0 +1,60 @@
+# Screen sample-ID SHA-256 recipe: read the 718 sample_id values from
+# results/exploratory/pan_tcga_screen/PAN-TCGA/Solid_Tissue_Normal/sample_ledger.csv,
+# sort ascending, join with "\n", append one trailing "\n", encode as UTF-8,
+# and compute SHA-256. All 718 rows are used, without deduplication or filtering.
+tcga_normal:
+  gdc_release: '46.0'
+  cdr_url: https://api.gdc.cancer.gov/data/1b5f413e-a8d1-4d10-92eb-7c4ae739ed81
+  cdr_sha256: ea594c0fbb6731477c7ac511fab449ca9c38b0d42d269591ed9f5c4090e75a5a
+  cdr_rows: 11160
+  sample_type: Solid Tissue Normal
+  expected_rna_cases: 740
+  expected_ambiguous_samples: 0
+  expected_selected_cases: 740
+  expected_cdr_matches: 723
+  expected_scoring_cases: 718
+  expected_scoring_events: 260
+  expected_projects: 23
+  # Provenance only; population identity is enforced by screen_sample_ids_sha256
+  # and the dataset registry hashes.
+  screen_ledger_sha256: 41e4b6724389600ba1bfd0977ce0c76103382d643beefac65245e520827cd361
+  screen_scores_sha256: ec14fb86efa3fb0cbd040c29042c581329e2fe1017512868f4918eb6f7d0079d
+  screen_sample_ids_sha256: 383989137f4195724448d5ba082c87e84946d4bf3921340645ab2c7609fe8d06
+  # Liu et al. 2018, Cell 173:400-416, Table 3, OS Use column.
+  # https://pmc.ncbi.nlm.nih.gov/articles/PMC6066282/#T3
+  # Check = recommended; check + asterisk = caution; cross = not_recommended.
+  # PRAD is check + asterisk in Table 3, despite stronger wording in the prose.
+  cdr_os_recommendation:
+    TCGA-ACC: recommended
+    TCGA-BLCA: recommended
+    TCGA-BRCA: caution
+    TCGA-CESC: recommended
+    TCGA-CHOL: recommended
+    TCGA-COAD: recommended
+    TCGA-DLBC: not_recommended
+    TCGA-ESCA: recommended
+    TCGA-GBM: recommended
+    TCGA-HNSC: recommended
+    TCGA-KICH: caution
+    TCGA-KIRC: recommended
+    TCGA-KIRP: recommended
+    TCGA-LAML: recommended
+    TCGA-LGG: caution
+    TCGA-LIHC: recommended
+    TCGA-LUAD: recommended
+    TCGA-LUSC: recommended
+    TCGA-MESO: recommended
+    TCGA-OV: recommended
+    TCGA-PAAD: recommended
+    TCGA-PCPG: not_recommended
+    TCGA-PRAD: caution
+    TCGA-READ: caution
+    TCGA-SARC: recommended
+    TCGA-SKCM: recommended
+    TCGA-STAD: recommended
+    TCGA-TGCT: not_recommended
+    TCGA-THCA: caution
+    TCGA-THYM: not_recommended
+    TCGA-UCEC: recommended
+    TCGA-UCS: recommended
+    TCGA-UVM: recommended

@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hrgaming.local/schemas/dataset_contract.schema.json",
+  "title": "Dataset contract registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "datasets"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "datasets": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/dataset"
+      }
+    }
+  },
+  "$defs": {
+    "nonemptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "logicalPath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?![A-Za-z][A-Za-z0-9+.-]*:)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "sha256"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!\\.{1,2}$)[^/\\\\:\\u0000-\\u001f\\u007f]+$"
+        }
+      }
+    },
+    "dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "source",
+        "received_form",
+        "acquisition",
+        "release_identity",
+        "expected_files",
+        "access",
+        "row_grains",
+        "schema",
+        "upstream_source",
+        "downstream_stages",
+        "modalities",
+        "endpoint",
+        "dependence"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonemptyString"
+        },
+        "title": {
+          "$ref": "#/$defs/nonemptyString"
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "identifier"
+          ],
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/nonemptyString"
+            },
+            "identifier": {
+              "$ref": "#/$defs/nonemptyString"
+            }
+          }
+        },
+        "received_form": {
+          "$ref": "#/$defs/nonemptyString"
+        },
+        "acquisition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "manual_boundary"
+          ],
+          "properties": {
+            "method": {
+              "$ref": "#/$defs/nonemptyString"
+            },
+            "manual_boundary": {
+              "$ref": "#/$defs/nonemptyString"
+            }
+          }
+        },
+        "release_identity": {
+          "$ref": "#/$defs/nonemptyString"
+        },
+        "downloads": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^https://[^/\\s]+/[^\\s]*[^/\\s]$"
+          }
+        },
+        "pinned_downloads": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "url",
+              "sha256",
+              "size"
+            ],
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/file/properties/name"
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https://[^/\\s]+/[^\\s]*[^/\\s]$"
+              },
+              "sha256": {
+                "$ref": "#/$defs/file/properties/sha256"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "expected_files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/file"
+          }
+        },
+        "access": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "classification",
+            "license",
+            "consent",
+            "restrictions"
+          ],
+          "properties": {
+            "classification": {
+              "enum": [
+                "public",
+                "restricted",
+                "private",
+                "synthetic"
+              ]
+            },
+            "license": {
+              "$ref": "#/$defs/nonemptyString"
+            },
+            "consent": {
+              "$ref": "#/$defs/nonemptyString"
+            },
+            "restrictions": {
+              "$ref": "#/$defs/nonemptyString"
+            }
+          }
+        },
+        "row_grains": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "raw",
+            "processed",
+            "analysis"
+          ],
+          "properties": {
+            "raw": {
+              "$ref": "#/$defs/nonemptyString"
+            },
+            "processed": {
+              "$ref": "#/$defs/nonemptyString"
+            },
+            "analysis": {
+              "$ref": "#/$defs/nonemptyString"
+            }
+          }
+        },
+        "schema": {
+          "$ref": "#/$defs/logicalPath"
+        },
+        "upstream_source": {
+          "$ref": "#/$defs/nonemptyString"
+        },
+        "downstream_stages": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonemptyString"
+          }
+        },
+        "modalities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonemptyString"
+          }
+        },
+        "endpoint": {
+          "$ref": "#/$defs/nonemptyString"
+        },
+        "dependence": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

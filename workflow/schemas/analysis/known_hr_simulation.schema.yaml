@@ -1,0 +1,93 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required:
+- known_hr_simulation
+properties:
+  known_hr_simulation:
+    type: object
+    additionalProperties: false
+    required:
+    - seed
+    - replicates
+    - truth_cohort_n
+    - target_event_fraction
+    - age_mean
+    - age_sd
+    - age_min
+    - age_max
+    - weibull_shape
+    - age_log_hazard_per_year
+    - base_linear
+    - base_quadratic
+    - high_collinearity_linear
+    - misspecified_logistic_amplitude
+    - misspecified_logistic_rate
+    - misspecified_gamma_shape
+    - misspecified_spread_log_slope
+    - misspecified_hazard_curvature
+    - misspecified_hazard_knot_age
+    - effect_sweep_n
+    - effect_sweep_true_hrs
+    - size_sweep_true_hr
+    - size_sweep_ns
+    - stress_n
+    - stress_true_hr
+    - rejection_alpha
+    properties:
+      seed:
+        type: integer
+      replicates:
+        type: integer
+      truth_cohort_n:
+        type: integer
+      target_event_fraction:
+        type: number
+      age_mean:
+        type: number
+      age_sd:
+        type: number
+      age_min:
+        type: number
+      age_max:
+        type: number
+      weibull_shape:
+        type: number
+      age_log_hazard_per_year:
+        type: number
+      base_linear:
+        type: number
+      base_quadratic:
+        type: number
+      high_collinearity_linear:
+        type: number
+      misspecified_logistic_amplitude:
+        type: number
+      misspecified_logistic_rate:
+        type: number
+      misspecified_gamma_shape:
+        type: number
+      misspecified_spread_log_slope:
+        type: number
+      misspecified_hazard_curvature:
+        type: number
+      misspecified_hazard_knot_age:
+        type: number
+      effect_sweep_n:
+        type: integer
+      effect_sweep_true_hrs:
+        type: array
+        items:
+          type: number
+      size_sweep_true_hr:
+        type: number
+      size_sweep_ns:
+        type: array
+        items:
+          type: integer
+      stress_n:
+        type: integer
+      stress_true_hr:
+        type: number
+      rejection_alpha:
+        type: number

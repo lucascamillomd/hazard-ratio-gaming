@@ -1,0 +1,4 @@
+scope:
+  expected_frames: 44
+  expected_biological_cohorts: 7
+  expected_arms: 10

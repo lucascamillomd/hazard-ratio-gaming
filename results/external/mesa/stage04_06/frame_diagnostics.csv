@@ -1,0 +1,13 @@
+dataset,clock,n,n_events,used_in_original_model_training,min_subject_attacked_z,min_subject_filled_fraction,min_subject_filled,bottom1pct_variance_share,hr_attacked_reversed_orientation,hr_attacked_reversed_orientation_fit_status,filled_fraction_median,filled_fraction_p90,filled_fraction_max,share_filled_gt0,share_filled_gt10,share_filled_gt50,n_time_from_interview
+MESA_e1_proteome_T2D,oa_Conventional_gen1_years,2976,305,False,,,,0.9735210902301672,1.2258774153936325,ok,,,,,,,0
+MESA_e1_proteome_T2D,oa_Conventional_gen2_loghaz,2976,305,False,,,,0.8701357794662405,0.9986714560770604,ok,,,,,,,0
+MESA_e1_proteome_T2D,oa_Organismal_gen1_years,2976,305,False,,,,0.978258393023885,1.0758651967299084,ok,,,,,,,0
+MESA_e1_proteome_T2D,oa_Organismal_gen2_loghaz,2976,305,False,,,,0.8627742175384725,0.9952106199621226,ok,,,,,,,0
+MESA_e1_proteome_AF,oa_Conventional_gen1_years,3286,61,False,,,,0.972548745349186,1.018714777352367,ok,,,,,,,0
+MESA_e1_proteome_AF,oa_Conventional_gen2_loghaz,3286,61,False,,,,0.8624533072118943,0.9647596150379588,ok,,,,,,,0
+MESA_e1_proteome_AF,oa_Organismal_gen1_years,3286,61,False,,,,0.9770686726585248,1.0224611564006811,ok,,,,,,,0
+MESA_e1_proteome_AF,oa_Organismal_gen2_loghaz,3286,61,False,,,,0.8579750290524063,0.9687718182656984,ok,,,,,,,0
+MESA_e1_rnaPBMC_selected_T2D,tage_chronoage,1010,98,False,,,,0.9946602037546424,1.042396332559416,ok,,,,,,,0
+MESA_e1_rnaPBMC_selected_T2D,tage_mortality,1010,98,False,,,,0.8325314044282851,1.0110662321212789,ok,,,,,,,0
+MESA_e1_rnaPBMC_selected_T2D,pasta,1010,98,False,,,,0.9963860268703354,1.0281460378781868,ok,,,,,,,0
+MESA_e1_rnaPBMC_selected_T2D,pasta_reg,1010,98,False,,,,0.993381014951924,1.0410354406049391,ok,,,,,,,0

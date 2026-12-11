@@ -1,0 +1,81 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required:
+- tcga_normal
+properties:
+  tcga_normal:
+    type: object
+    additionalProperties: false
+    required:
+    - gdc_release
+    - cdr_url
+    - cdr_sha256
+    - cdr_rows
+    - sample_type
+    - expected_rna_cases
+    - expected_ambiguous_samples
+    - expected_selected_cases
+    - expected_cdr_matches
+    - expected_scoring_cases
+    - expected_scoring_events
+    - expected_projects
+    - screen_ledger_sha256
+    - screen_scores_sha256
+    - screen_sample_ids_sha256
+    - cdr_os_recommendation
+    properties:
+      gdc_release:
+        type: string
+        minLength: 1
+      cdr_url:
+        type: string
+        minLength: 1
+        pattern: ^https://[^/]+/.+
+      cdr_sha256:
+        type: string
+        pattern: ^[0-9a-f]{64}$
+      cdr_rows:
+        type: integer
+        minimum: 1
+      sample_type:
+        type: string
+        minLength: 1
+      expected_rna_cases:
+        type: integer
+        minimum: 1
+      expected_ambiguous_samples:
+        type: integer
+        minimum: 0
+      expected_selected_cases:
+        type: integer
+        minimum: 1
+      expected_cdr_matches:
+        type: integer
+        minimum: 1
+      expected_scoring_cases:
+        type: integer
+        minimum: 1
+      expected_scoring_events:
+        type: integer
+        minimum: 0
+      expected_projects:
+        type: integer
+        minimum: 1
+      screen_ledger_sha256:
+        type: string
+        pattern: ^[0-9a-f]{64}$
+      screen_scores_sha256:
+        type: string
+        pattern: ^[0-9a-f]{64}$
+      screen_sample_ids_sha256:
+        type: string
+        pattern: ^[0-9a-f]{64}$
+      cdr_os_recommendation:
+        type: object
+        minProperties: 33
+        maxProperties: 33
+        propertyNames:
+          pattern: ^TCGA-[A-Z0-9]+$
+        additionalProperties:
+          enum: [recommended, caution, not_recommended]

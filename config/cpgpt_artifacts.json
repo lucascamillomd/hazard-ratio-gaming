@@ -1,0 +1,52 @@
+{
+  "repositories": [
+    {
+      "repo_id": "lucascamillomd/cpgpt-models",
+      "revision": "159217abe074b1693c1bdb8cfae309b934592742",
+      "resource": {
+        "model": "proteins"
+      },
+      "artifacts": [
+        {
+          "filename": "config/proteins.yaml",
+          "size": 3804,
+          "sha256": "4b370ff9d068d8156cdb4b1aaf6ef9d50afa9507132840f9e3f1211f0aae077e"
+        },
+        {
+          "filename": "vocab/proteins.json",
+          "size": 70524,
+          "sha256": "016deab0085c0b1d6e5e35dc929e998bb237e1209e1d7afa1a22f4cc39b65dac"
+        },
+        {
+          "filename": "weights/proteins.ckpt",
+          "size": 35213083,
+          "sha256": "bce5ba3db05ae2faabd18bfebf55658fd26672e123be6290f8e4977907feb3d8"
+        }
+      ]
+    },
+    {
+      "repo_id": "lucascamillomd/cpgpt-human-dependencies",
+      "revision": "e66bbe467b3404c1a783b1361e565c5fe6c7235f",
+      "resource": {
+        "species": "human"
+      },
+      "artifacts": [
+        {
+          "filename": "dna_embeddings/homo_sapiens/nucleotide-transformer-v2-500m-multi-species/2001bp_dna_embeddings.mmap",
+          "size": 5242880000,
+          "sha256": "70c78e3e04aba7ba4ce9bc5fd6478f940feb209731e2302fe50328573f2f180b"
+        },
+        {
+          "filename": "ensembl_metadata.db",
+          "size": 930480128,
+          "sha256": "fd3a4001f627cbfc4c4f2d614ab8a0e077ba4bd8a4443b019e40a109a6029e8d"
+        },
+        {
+          "filename": "illumina_metadata.db",
+          "size": 31731712,
+          "sha256": "622aa9e40b4bd987e56b08d68319a17d3792df3183bbff12ab9e8b4a50d845ad"
+        }
+      ]
+    }
+  ]
+}

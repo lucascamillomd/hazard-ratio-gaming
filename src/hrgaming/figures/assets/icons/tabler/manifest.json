@@ -1,0 +1,87 @@
+{
+  "upstream_revision": "ed177a085b652fe04ec4f37ced867c94621e7840",
+  "license_file": "LICENSE",
+  "license_sha256": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db",
+  "icons": [
+    {
+      "name": "clipboard-list",
+      "path": "clipboard-list.svg",
+      "source_url": "https://github.com/tabler/tabler-icons/blob/ed177a085b652fe04ec4f37ced867c94621e7840/icons/outline/clipboard-list.svg",
+      "download_url": "https://raw.githubusercontent.com/tabler/tabler-icons/ed177a085b652fe04ec4f37ced867c94621e7840/icons/outline/clipboard-list.svg",
+      "author": "Paweł Kuna and Tabler Icons contributors",
+      "license": "MIT",
+      "retrieved_on": "2026-11-04",
+      "sha256": "78d1a4356bcba66c7f87916b4901800e6fc429dbbdae8d309ebd353ca1460068"
+    },
+    {
+      "name": "stethoscope",
+      "path": "stethoscope.svg",
+      "source_url": "https://github.com/tabler/tabler-icons/blob/ed177a085b652fe04ec4f37ced867c94621e7840/icons/outline/stethoscope.svg",
+      "download_url": "https://raw.githubusercontent.com/tabler/tabler-icons/ed177a085b652fe04ec4f37ced867c94621e7840/icons/outline/stethoscope.svg",
+      "author": "Paweł Kuna and Tabler Icons contributors",
+      "license": "MIT",
+      "retrieved_on": "2026-11-04",
+      "sha256": "56338f40a275333f74f1b59f84e5dbe77818aabd7b243584c8b6f54681be7982"
+    },
+    {
+      "name": "calculator",
+      "path": "calculator.svg",
+      "source_url": "https://github.com/tabler/tabler-icons/blob/ed177a085b652fe04ec4f37ced867c94621e7840/icons/outline/calculator.svg",
+      "download_url": "https://raw.githubusercontent.com/tabler/tabler-icons/ed177a085b652fe04ec4f37ced867c94621e7840/icons/outline/calculator.svg",
+      "author": "Paweł Kuna and Tabler Icons contributors",
+      "license": "MIT",
+      "retrieved_on": "2026-11-04",
+      "sha256": "44ec05c7a5e8ad6b9cb6d0e5f58049746c51d163a0eface1cbb7d780976800ed"
+    },
+    {
+      "name": "chart-line",
+      "path": "chart-line.svg",
+      "source_url": "https://github.com/tabler/tabler-icons/blob/ed177a085b652fe04ec4f37ced867c94621e7840/icons/outline/chart-line.svg",
+      "download_url": "https://raw.githubusercontent.com/tabler/tabler-icons/ed177a085b652fe04ec4f37ced867c94621e7840/icons/outline/chart-line.svg",
+      "author": "Paweł Kuna and Tabler Icons contributors",
+      "license": "MIT",
+      "retrieved_on": "2026-11-04",
+      "sha256": "91ae4d96cfc8926df2c715438bd539da2703dc158828336c227ce23e62ca7cb4"
+    },
+    {
+      "name": "alert-triangle",
+      "path": "alert-triangle.svg",
+      "source_url": "https://github.com/tabler/tabler-icons/blob/ed177a085b652fe04ec4f37ced867c94621e7840/icons/outline/alert-triangle.svg",
+      "download_url": "https://raw.githubusercontent.com/tabler/tabler-icons/ed177a085b652fe04ec4f37ced867c94621e7840/icons/outline/alert-triangle.svg",
+      "author": "Paweł Kuna and Tabler Icons contributors",
+      "license": "MIT",
+      "retrieved_on": "2026-11-04",
+      "sha256": "25b1f0c39f34647017df84a0cdc9e691c697737094a5956c360ab448a7fd5bef"
+    },
+    {
+      "name": "user",
+      "path": "user.svg",
+      "source_url": "https://github.com/tabler/tabler-icons/blob/ed177a085b652fe04ec4f37ced867c94621e7840/icons/outline/user.svg",
+      "download_url": "https://raw.githubusercontent.com/tabler/tabler-icons/ed177a085b652fe04ec4f37ced867c94621e7840/icons/outline/user.svg",
+      "author": "Paweł Kuna and Tabler Icons contributors",
+      "license": "MIT",
+      "retrieved_on": "2026-11-04",
+      "sha256": "63554429f551522ea578a9bf72d1d350bd0ffdb8ede3af92a05e92d71cab6b9c"
+    },
+    {
+      "name": "clock",
+      "path": "clock.svg",
+      "source_url": "https://github.com/tabler/tabler-icons/blob/ed177a085b652fe04ec4f37ced867c94621e7840/icons/outline/clock.svg",
+      "download_url": "https://raw.githubusercontent.com/tabler/tabler-icons/ed177a085b652fe04ec4f37ced867c94621e7840/icons/outline/clock.svg",
+      "author": "Paweł Kuna and Tabler Icons contributors",
+      "license": "MIT",
+      "retrieved_on": "2026-11-04",
+      "sha256": "971b0b2d3b5b17ae240cd3aac1a09710ab680d8c41900f1a37a0e430994d7fda"
+    },
+    {
+      "name": "calendar",
+      "path": "calendar.svg",
+      "source_url": "https://github.com/tabler/tabler-icons/blob/ed177a085b652fe04ec4f37ced867c94621e7840/icons/outline/calendar.svg",
+      "download_url": "https://raw.githubusercontent.com/tabler/tabler-icons/ed177a085b652fe04ec4f37ced867c94621e7840/icons/outline/calendar.svg",
+      "author": "Paweł Kuna and Tabler Icons contributors",
+      "license": "MIT",
+      "retrieved_on": "2026-11-04",
+      "sha256": "4861f170e9b1fa72eaa7cdefc3c7ca64ca6a10b9c2e3a13e1aceb4725f266d8d"
+    }
+  ]
+}

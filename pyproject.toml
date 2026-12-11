@@ -1,0 +1,247 @@
+[project]
+name = "hrgaming"
+version = "0.1.0"
+description = "Ways the age-adjusted hazard ratio can be gamed as a mortality-prediction metric"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "pandas>=2.3.3,<3",
+  "numpy>=2.4.6,<3",
+  "scipy>=1.17.1,<2",
+  "scikit-learn>=1.9.1,<2",
+  "lifelines>=0.30.3,<0.31",
+  "statsmodels>=0.14.6,<0.15",
+  "matplotlib>=3.11.2,<4",
+  "seaborn>=0.13.2,<0.14",
+  "geoparse>=2.0.4,<3",
+  "requests>=2.34.2,<3",
+  "pyarrow>=24.0.0,<25",
+  "pyyaml>=6.0.3,<7",
+  "jsonschema>=4.26.0,<5",
+  "loguru>=0.7.3,<0.8",
+  "snakemake>=9.27,<10",
+  "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+# Heavy scoring stack is opt-in — see docs/PIPELINE.md. pyaging 0.6.2 scores every
+# aging clock; CpGPT 0.0.13 supplies the CpGPTGrimAge3 proxies. torch 2.13 wheels need
+# MACOSX_DEPLOYMENT_TARGET=14.0 when locking or syncing on macOS arm64.
+scoring = ["pyaging==0.6.2", "cpgpt==0.0.13", "torch==2.13.*", "pyreadr>=0.5"]
+
+[dependency-groups]
+# Linting/formatting/testing toolchain (see .pre-commit-config.yaml). Install with:
+#   uv sync --group dev
+dev = [
+  "coverage",
+  "pre-commit>=4.7.0,<5",
+  "pytest>=9.1.1,<10",
+  "ruff>=0.15.22,<0.16",
+  "ty",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hrgaming"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"config/schemas/dataset_contract.schema.json" = "hrgaming/schemas/dataset_contract.schema.json"
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [
+    "/data",
+    "/results",
+]
+
+[tool.ruff.lint]
+# PEP 8 via pycodestyle (E, W) + pyflakes (F) + import sorting (I) + PEP 257
+# docstring conventions via pydocstyle (D).
+select = ["E", "W", "F", "I", "D", "UP", "B", "RUF"]
+# E402 (import-not-at-top) is intentional in scoring scripts that must set torch
+# threads / warnings filters before heavy imports; E741 allows single-letter
+# survival-analysis names (s, t, a) that match the statistical notation; E731
+# allows short numeric helper lambdas (e.g. a z-score closure) where a def would
+# add noise without aiding readability.
+ignore = ["E402", "E741", "E731"]
+
+[tool.ruff.lint.pydocstyle]
+# PEP 257 under the Google docstring convention (Args:/Returns: sections).
+convention = "google"
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.ty]
+# Practical per-file exceptions for scientific deps with incomplete type info.
+
+[tool.ty.environment]
+python-version = "3.11"
+
+[tool.ty.src]
+include = ["src", "scripts", "tests"]
+
+# hrgaming.scoring imports pyaging and anndata lazily at run time; its annotations
+# name AnnData only for type checking, which the main ty environment cannot resolve.
+
+[[tool.ty.overrides]]
+include = ["src/hrgaming/scoring/*.py"]
+
+[tool.ty.overrides.rules]
+unresolved-import = "ignore"
+
+# --- Dynamic `_hrgaming_*` Figure/Axes attributes ---
+# Figure-part builders stash provenance/audit metadata on `fig._hrgaming_*` at plot-build
+# time and read it back in tests; matplotlib's `Figure` stub has no such attributes, so
+# every read/write is a false positive here, not a missing attribute at runtime.
+
+[[tool.ty.overrides]]
+include = [
+  "src/hrgaming/figures/extended_data_figure_2/data.py",
+  "src/hrgaming/figures/extended_data_figure_4/panels.py",
+  "src/hrgaming/figures/extended_data_figure_6/panels.py",
+  "src/hrgaming/figures/extended_data_figure_8/panels.py",
+  "src/hrgaming/figures/extended_data_figure_9/panels.py",
+  "src/hrgaming/figures/main_figure_2/panels.py",
+]
+
+[tool.ty.overrides.rules]
+invalid-argument-type = "ignore"
+unresolved-attribute = "ignore"
+
+[[tool.ty.overrides]]
+include = [
+  "src/hrgaming/figures/common/part_contract.py",
+]
+
+[tool.ty.overrides.rules]
+invalid-argument-type = "ignore"
+unresolved-attribute = "ignore"
+
+# --- pandas/matplotlib stub gaps: DataFrame(columns=...), read_csv overloads, RcParams ---
+# `pd.DataFrame(..., columns=<list[str] | tuple[Literal[...], ...]>)` is narrower in the
+# bundled stubs than the runtime API (see the inline `# ty: ignore[invalid-argument-type]`
+# fixes applied directly in core/diagnostics.py and geo_io.py for the same pattern
+# where only one or two call sites were involved); `pandas.read_csv` overload resolution
+# and `matplotlib.RcParams.__getitem__` keyed by a plain `str` are the same class of gap.
+
+[[tool.ty.overrides]]
+include = [
+  "scripts/04_analysis/calculate_forest_hr_ci.py",
+  "scripts/04_analysis/calculate_ph_tests.py",
+  "src/hrgaming/figure_source_data.py",
+  "src/hrgaming/core/null_calibration.py",
+  "src/hrgaming/figures/extended_data_figure_9/data.py",
+  "tests/test_diagnostics.py",
+  "tests/test_figure_data_validation.py",
+  "tests/test_figure_source_data.py",
+  "tests/test_main_figure_1_data.py",
+  "tests/test_main_figure_2_data.py",
+  "tests/test_ph_qvalues.py",
+]
+
+[tool.ty.overrides.rules]
+invalid-argument-type = "ignore"
+
+[[tool.ty.overrides]]
+include = [
+  "src/hrgaming/sensitivity/robust_validation.py",
+  "src/hrgaming/figures/extended_data_figure_6/source_builder.py",
+  "src/hrgaming/figures/extended_data_figure_9/source_builder.py",
+]
+
+[tool.ty.overrides.rules]
+invalid-argument-type = "ignore"
+no-matching-overload = "ignore"
+
+[[tool.ty.overrides]]
+include = [
+  "src/hrgaming/figures/common/source_data.py",
+  "tests/figure_fixtures.py",
+]
+
+[tool.ty.overrides.rules]
+invalid-argument-type = "ignore"
+not-iterable = "ignore"
+
+[[tool.ty.overrides]]
+include = [
+  "src/hrgaming/figures/extended_data_figure_2/panels.py",
+]
+
+[tool.ty.overrides.rules]
+invalid-return-type = "ignore"
+not-iterable = "ignore"
+unresolved-attribute = "ignore"
+
+# --- Main Figure 1/2 plotting layer: Axes|None branches ty can't correlate, plus the
+# `_hrgaming_*` attribute pattern and matplotlib legend()/FixedLocator overload strictness ---
+# `upper: Axes | None` is set in lockstep with a sibling `threshold: float | None` (both
+# None together or both set together), which ty's flow analysis does not track across the
+# two separately-assigned names, so later `upper`-typed uses look unsound even though every
+# call site is behind the matching `if threshold is not None` guard.
+
+[[tool.ty.overrides]]
+include = [
+  "src/hrgaming/figures/main_figure_2/effects.py",
+]
+
+[tool.ty.overrides.rules]
+invalid-argument-type = "ignore"
+invalid-assignment = "ignore"
+no-matching-overload = "ignore"
+unsupported-operator = "ignore"
+
+[[tool.ty.overrides]]
+include = [
+  "src/hrgaming/figures/main_figure_2/robust.py",
+]
+
+[tool.ty.overrides.rules]
+invalid-argument-type = "ignore"
+invalid-assignment = "ignore"
+no-matching-overload = "ignore"
+
+[[tool.ty.overrides]]
+include = [
+  "src/hrgaming/figures/main_figure_1/panels.py",
+]
+
+[tool.ty.overrides.rules]
+invalid-argument-type = "ignore"
+invalid-assignment = "ignore"
+not-iterable = "ignore"
+unresolved-attribute = "ignore"
+
+[[tool.ty.overrides]]
+include = [
+  "src/hrgaming/figures/extended_data_figure_7/panels.py",
+]
+
+[tool.ty.overrides.rules]
+invalid-argument-type = "ignore"
+invalid-assignment = "ignore"
+not-subscriptable = "ignore"
+unresolved-attribute = "ignore"
+
+# --- dict/Mapping subscript-assignment covariance in the export + source-data layer,
+# and pandas column-Hashable-not-iterable false positives elsewhere in the figures tree ---
+
+[[tool.ty.overrides]]
+include = [
+  "src/hrgaming/figures/common/export.py",
+  "tests/test_analysis_frames.py",
+]
+
+[tool.ty.overrides.rules]
+invalid-argument-type = "ignore"
+invalid-assignment = "ignore"

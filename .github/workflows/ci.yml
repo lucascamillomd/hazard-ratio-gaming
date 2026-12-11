@@ -1,0 +1,130 @@
+name: CI
+
+# The macOS job rebuilds 103 figure panels from committed sources using Arial.
+# It compares vector files byte for byte and raster files by their pixel tolerances.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint and format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Verify lockfile matches metadata
+        run: uv lock --check
+
+      - name: Sync environment
+        run: uv sync --locked --group dev
+
+      - name: Pre-commit checks
+        run: uv run --locked pre-commit run --all-files
+
+      - name: Type check
+        run: uv run --locked ty check
+
+      - name: Ruff check
+        run: uv run --locked ruff check . --no-cache
+
+      - name: Ruff format
+        run: uv run --locked ruff format --check .
+
+      - name: Compile
+        run: uv run --locked python -m compileall -q src scripts
+
+  test:
+    name: Test suite
+    needs: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Fetch the full history. The PRECOMPUTED_ADDITION provenance tests compare their
+      # fixture with the two commits that produced it and check the twelve pinned
+      # records against Git.
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      # data/ is git-ignored. Empty data roots let paths resolve as in a full checkout,
+      # and every test that needs the real processed checkpoint skips itself
+      # (tests/conftest.py).
+      - name: Provide empty data roots
+        run: mkdir -p data/raw data/external data/interim data/processed
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Verify lockfile matches metadata
+        run: uv lock --check
+
+      - name: Sync environment
+        run: uv sync --locked --group dev
+
+      # Mathtext requests Arial by name. Liberation Sans can replace Arial in plain
+      # text, but without Arial mathtext uses different glyph metrics.
+      - name: Install figure font
+        run: |
+          sudo apt-get update
+          echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" \
+            | sudo debconf-set-selections
+          sudo env DEBIAN_FRONTEND=noninteractive \
+            apt-get install --no-install-recommends -y ttf-mscorefonts-installer
+          uv run --locked python - <<'PY'
+          from hrgaming.figures.common.style import arial_font_substitution
+
+          raise SystemExit(arial_font_substitution())
+          PY
+
+      - name: Pytest
+        run: uv run --locked pytest -q
+
+  reproduce:
+    name: Figure reproducibility
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Verify lockfile matches metadata
+        run: uv lock --check
+
+      - name: Sync environment
+        run: uv sync --locked
+
+      # Rebuild in a detached worktree so the committed outputs in this checkout stay intact.
+      - name: Clean-room rebuild and verify figures
+        run: make verify-ci
+
+      - name: Capture the diff
+        if: failure()
+        run: git diff HEAD -- results/figures > figure-diff.patch || true
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: figure-diff
+          path: figure-diff.patch
+          if-no-files-found: ignore

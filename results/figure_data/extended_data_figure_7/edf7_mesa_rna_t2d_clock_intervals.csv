@@ -1,0 +1,13 @@
+dataset,modality,clock,endpoint,n,n_events,score_state,method,candidate,HR,CI_low,CI_high,p,fit_status,fit_error
+MESA_RNA_T2D,transcriptomic,tage_mortality,incident_treated_t2d,1010,98,original,original,identity,1.1223380180691669,0.8670070673880104,1.452863159003177,0.3808356553533792,ok,
+MESA_RNA_T2D,transcriptomic,tage_mortality,incident_treated_t2d,1010,98,monotone,monotone,log1p_x50,1.3708181365218,0.7920144638495824,2.372611169603568,0.2597930740513751,ok,
+MESA_RNA_T2D,transcriptomic,tage_mortality,incident_treated_t2d,1010,98,age_blend,age_blend,w=0.99,98652.30971173703,6.681012449232736e-07,1.4567070912400654e+16,0.3808356553533792,ok,
+MESA_RNA_T2D,transcriptomic,tage_chronoage,incident_treated_t2d,1010,98,original,original,identity,1.2773655565222224,0.9807550179846624,1.663680261705114,0.0693977818022122,ok,
+MESA_RNA_T2D,transcriptomic,tage_chronoage,incident_treated_t2d,1010,98,monotone,monotone,log1p_x50,48.067386051226535,0.915821741411332,2522.842052468726,0.0553080923016764,ok,
+MESA_RNA_T2D,transcriptomic,tage_chronoage,incident_treated_t2d,1010,98,age_blend,age_blend,w=0.99,39365856933.50394,0.1441927441205681,1.0747216869756838e+22,0.0693977818022122,ok,
+MESA_RNA_T2D,transcriptomic,pasta_reg,incident_treated_t2d,1010,98,original,original,identity,1.2952160406716895,1.0471365669431958,1.602068579182998,0.0171000254014148,ok,
+MESA_RNA_T2D,transcriptomic,pasta_reg,incident_treated_t2d,1010,98,monotone,monotone,log1p_x50,53.82220412914118,2.129938005449423,1360.0535085563208,0.0155709892334241,ok,
+MESA_RNA_T2D,transcriptomic,pasta_reg,incident_treated_t2d,1010,98,age_blend,age_blend,w=0.99,146802121439.00732,97.34545267600654,2.2138540904135043e+20,0.0171000254014148,ok,
+MESA_RNA_T2D,transcriptomic,pasta,incident_treated_t2d,1010,98,original,original,identity,1.433239237527539,1.1643625371862982,1.7642054311988338,0.000684993373594,ok,
+MESA_RNA_T2D,transcriptomic,pasta,incident_treated_t2d,1010,98,monotone,monotone,log1p_x50,713.2776688821476,6.311412223456239,80610.33171548127,0.006453909673624,ok,
+MESA_RNA_T2D,transcriptomic,pasta,incident_treated_t2d,1010,98,age_blend,age_blend,w=0.99,3437955165575496.5,3701842.628550036,3.192879035254072e+24,0.000684993373594,ok,

@@ -1,0 +1,16 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required:
+- quartiles
+properties:
+  quartiles:
+    type: object
+    additionalProperties: false
+    required:
+    - probabilities
+    properties:
+      probabilities:
+        type: array
+        items:
+          type: number

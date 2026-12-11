@@ -1,0 +1,46 @@
+# NHANES DNA-methylation cohort map (NHANES_DNAM): source files and columns.
+#
+# Read by hrgaming.nhanes_dnam (rule build_nhanes_dnam_cohort). Every value here sets
+# data/processed/NHANES_DNAM/NHANES_DNAM.csv, its follow-up origins, and its
+# attrition and missingness ledgers. Which clocks the cohort has, and the dnmepi
+# column of each, are declared once in config/analysis/pyaging.yaml (precomputed);
+# the Linked Mortality File layout, time, event, and linkage columns once in
+# config/schemas/nhanes_linage2_inputs.yaml (survival). This map names only this
+# cohort's own files under data/raw/NHANES_DNAM/.
+#
+# Sources
+# - dnmepi.sas7bdat: NCHS public-use NHANES DNA methylation epigenetic biomarkers
+#   (published 2024-07-31). One row per eligible participant aged 50 or older
+#   surveyed in 1999-2000 or 2001-2002 (about half of the eligible non-Hispanic
+#   White participants and every other eligible participant), keyed by SEQN. NCHS
+#   computed the clock scores from whole-blood Illumina EPIC v1 arrays; an eligible
+#   participant without DNA-methylation data is in the file with every score missing
+#   and subsample weight WTDN4YR 0. The weight is read only to report how the
+#   missing scores relate to it (missingness.csv); the analysis is unweighted.
+# - DEMO.xpt (1999-2000) and DEMO_B.xpt (2001-2002): a participant's cycle is the
+#   DEMO file that holds its SEQN; age is RIDAGEYR (public use top-codes 85 or older
+#   as 85) and sex RIAGENDR (1 male, 2 female).
+# - The NCHS 2019 public-use Linked Mortality Files of the two cycles, joined on SEQN
+#   within the cycle: event is MORTSTAT (all-cause, no cause-of-death recoding); time
+#   is PERMTH_EXM, or PERMTH_INT (from the household interview, time_origin
+#   interview) when only PERMTH_EXM is missing, with no 240-month cap.
+#
+# Eligibility, counted per step in attrition.csv: every dnmepi row; all four clock
+# scores present; SEQN in the cycle's DEMO file; LMF ELIGSTAT 1; follow-up time
+# present; follow-up longer than zero months. The last line,
+# follow_up_from_interview, counts retained participants timed from the interview
+# and is not an exclusion. A participant who reaches the mortality step without an
+# LMF record stops the build.
+schema_version: 1
+source:
+  file: dnmepi.sas7bdat
+  identifier: SEQN
+  weight: WTDN4YR
+demographics:
+  age_variable: RIDAGEYR
+  sex_variable: RIAGENDR
+  files: {1999: DEMO, 2001: DEMO_B}
+mortality_files:
+  1999: NHANES_1999_2000_MORT_2019_PUBLIC.dat
+  2001: NHANES_2001_2002_MORT_2019_PUBLIC.dat
+attrition_age_bands: [60, 70, 80]

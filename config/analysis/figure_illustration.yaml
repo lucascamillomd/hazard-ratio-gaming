@@ -1,0 +1,12 @@
+figure_illustration:
+  n: 39
+  age_min: 50.0
+  age_max: 90.0
+  age_center: 70.0
+  linear_coefficient: 0.035
+  quadratic_coefficient: 0.0009
+  sine_amplitude: 0.56
+  sine_frequency: 1.31
+  cosine_amplitude: 0.19
+  cosine_frequency: 0.57
+  selected_index: 22

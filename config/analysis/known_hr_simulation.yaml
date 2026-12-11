@@ -1,0 +1,27 @@
+known_hr_simulation:
+  seed: 42
+  replicates: 400
+  truth_cohort_n: 200000
+  target_event_fraction: 0.35
+  age_mean: 65.0
+  age_sd: 10.0
+  age_min: 40.0
+  age_max: 90.0
+  weibull_shape: 1.2
+  age_log_hazard_per_year: 0.08
+  base_linear: 1.0
+  base_quadratic: 0.15
+  high_collinearity_linear: 3.0
+  misspecified_logistic_amplitude: 2.0
+  misspecified_logistic_rate: 2.0
+  misspecified_gamma_shape: 2.0
+  misspecified_spread_log_slope: 0.3
+  misspecified_hazard_curvature: 0.002
+  misspecified_hazard_knot_age: 69.0
+  effect_sweep_n: 300
+  effect_sweep_true_hrs: [1.0, 1.25, 1.5, 2.0, 3.0]
+  size_sweep_true_hr: 1.5
+  size_sweep_ns: [100, 300, 1000, 3000]
+  stress_n: 300
+  stress_true_hr: 1.5
+  rejection_alpha: 0.05

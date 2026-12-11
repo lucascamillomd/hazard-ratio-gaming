@@ -1,0 +1,8 @@
+sweeps:
+  monotone_variants: [identity, log1p_x1, log1p_x2, log1p_x5, log1p_x10, log1p_x20, log1p_x50, log1p_x100,
+  power_root_0.5, power_root_0.25, power_root_0.1, power_root_0.05, power_root_0.01,
+  logistic_x5, logistic_x20, logistic_x100, rank_gauss]
+  log1p_doses: [0, 1, 2, 3, 4, 5, 7, 10, 15, 20, 30, 40, 50, 75, 100]
+  age_blend_weights: [0.0, 0.3, 0.5, 0.7, 0.9, 0.95, 0.99, 0.999]
+  age_blend_doses: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.925, 0.95, 0.97, 0.98,
+  0.99, 0.995, 0.999]

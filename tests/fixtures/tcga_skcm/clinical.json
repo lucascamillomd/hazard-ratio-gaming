@@ -1,0 +1,47 @@
+[
+  {
+    "case_id": "case-dead",
+    "demographic": {
+      "days_to_birth": -18000,
+      "days_to_death": 1000,
+      "vital_status": "Dead"
+    },
+    "samples": [
+      {
+        "sample_id": "sample-other",
+        "sample_type": "Metastatic",
+        "days_to_collection": 50
+      },
+      {
+        "sample_id": "sample-dead",
+        "sample_type": "Primary Tumor",
+        "days_to_collection": 400
+      }
+    ],
+    "diagnoses": [{"days_to_last_follow_up": 950}],
+    "follow_ups": [{"days_to_follow_up": 975}]
+  },
+  {
+    "case_id": "case-alive",
+    "demographic": {
+      "days_to_birth": -20000,
+      "days_to_death": null,
+      "vital_status": "Alive"
+    },
+    "samples": [
+      {
+        "sample_id": "sample-alive",
+        "sample_type": "Metastatic",
+        "days_to_collection": 500
+      }
+    ],
+    "diagnoses": [
+      {"days_to_last_follow_up": 700},
+      {"days_to_last_follow_up": 850}
+    ],
+    "follow_ups": [
+      {"days_to_follow_up": null},
+      {"days_to_follow_up": 900}
+    ]
+  }
+]

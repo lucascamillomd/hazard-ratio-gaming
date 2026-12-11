@@ -1,0 +1,5 @@
+dataset,modality,clock,endpoint,n,n_events
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,afib,3286,61
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,afib,3286,61
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,afib,3286,61
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,afib,3286,61

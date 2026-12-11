@@ -1,0 +1,19 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required:
+- figure_data
+properties:
+  figure_data:
+    type: object
+    additionalProperties: false
+    required:
+    - worked_quantile_count
+    - age_rank_bins
+    properties:
+      worked_quantile_count:
+        type: integer
+        minimum: 2
+      age_rank_bins:
+        type: integer
+        minimum: 2

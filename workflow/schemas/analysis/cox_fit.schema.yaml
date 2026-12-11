@@ -1,0 +1,48 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required:
+- cox_fit
+properties:
+  cox_fit:
+    type: object
+    additionalProperties: false
+    required:
+    - rungs
+    properties:
+      rungs:
+        type: array
+        items:
+          anyOf:
+          - type: object
+            additionalProperties: false
+            required:
+            - fit_options
+            - name
+            properties:
+              name:
+                type: string
+              fit_options:
+                type: 'null'
+          - type: object
+            additionalProperties: false
+            required:
+            - fit_options
+            - name
+            properties:
+              name:
+                type: string
+              fit_options:
+                type: object
+                additionalProperties: false
+                required:
+                - max_steps
+                - precision
+                - step_size
+                properties:
+                  step_size:
+                    type: number
+                  max_steps:
+                    type: integer
+                  precision:
+                    type: number

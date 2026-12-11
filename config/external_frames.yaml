@@ -1,0 +1,143 @@
+schema_version: 1
+# Analysis frames whose estimates were computed outside this repository and are held
+# only as aggregate tables (hrgaming.external_frames). Each delivery names its tables
+# (paths below its directory; null marks a table not yet delivered), maps the
+# provider's dataset, endpoint and clock labels to this repository's identifiers, and
+# lists each dataset's clocks in publication order. The registry
+# (config/datasets.yaml) owns each dataset's modality, endpoint, access and dependence
+# and pins every delivered table by SHA-256 and byte size; config/analysis/pyaging.yaml
+# owns each clock's modality, unit and orientation.
+deliveries:
+  MESA:
+    provider: >-
+      A co-author with dbGaP-approved MESA access (phs000209, phs001416) ran this
+      repository's per-frame functions (vendored snapshot f58f692, unchanged; fixed
+      orientation +1) on MESA Exam 1 and exported the aggregate tables at commit
+      59c73b1 of the co-author's MESA project (delivery commit 863a3b74). Every
+      estimate of these frames is externally computed; this repository refits none.
+    directory: results/external/mesa
+    tables:
+      frames: stage04_06/frames.tsv
+      all_gaming_results: mesa_gaming_results.csv
+      gaming_sweeps: stage04_06/gaming_sweeps.csv
+      r2d_results: stage04_06/r2d_results.csv
+      forest_hr_ci: stage04_06/forest_hr_ci.csv
+      ph_assumption_tests: stage04_06/ph_assumption_tests.csv
+      robust_validation: stage04_06/robust_validation.csv
+      martingale_bins: stage04_06/extended_data_figure_9_martingale_bins.csv
+      martingale_smooths: stage04_06/extended_data_figure_9_martingale_smooths.csv
+      # The post-attack age-residualized fits (Extended Data Fig. 6 source), delivered
+      # later (delivery commit d29e0963) with the same vendored functions.
+      age_residualization: stage04_06/age_residualization.csv
+    endpoints:
+      diabetes_treated: incident_treated_t2d
+      afib: incident_af
+    # The delivered fixed-attack table's complete inventory: each provider dataset label
+    # with its endpoint labels and clock labels. The table must hold every (dataset,
+    # endpoint, clock) of these blocks exactly once per delivered variant and nothing else.
+    # Rows that are not a declared frame's configured fixed attack (other clocks, the
+    # sex-specific frames, the unused variants) are set aside only after that check.
+    gaming_inventory:
+      - dataset: MESA_e1_proteome_all
+        endpoints: [afib, diabetes_treated]
+        clocks:
+          - pac_years
+          - oa_Adipose_gen1_years
+          - oa_Adipose_gen2_loghaz
+          - oa_Adrenal_gen1_years
+          - oa_Adrenal_gen2_loghaz
+          - oa_Artery_gen1_years
+          - oa_Artery_gen2_loghaz
+          - oa_Brain_gen1_years
+          - oa_Brain_gen2_loghaz
+          - oa_Conventional_gen1_years
+          - oa_Conventional_gen2_loghaz
+          - oa_Esophagus_gen1_years
+          - oa_Esophagus_gen2_loghaz
+          - oa_Heart_gen1_years
+          - oa_Heart_gen2_loghaz
+          - oa_Immune_gen1_years
+          - oa_Immune_gen2_loghaz
+          - oa_Intestine_gen1_years
+          - oa_Intestine_gen2_loghaz
+          - oa_Kidney_gen1_years
+          - oa_Kidney_gen2_loghaz
+          - oa_Liver_gen1_years
+          - oa_Liver_gen2_loghaz
+          - oa_Lung_gen1_years
+          - oa_Lung_gen2_loghaz
+          - oa_Multi_organ_gen1_years
+          - oa_Multi_organ_gen2_loghaz
+          - oa_Muscle_gen1_years
+          - oa_Muscle_gen2_loghaz
+          - oa_Organismal_gen1_years
+          - oa_Organismal_gen2_loghaz
+          - oa_Pancreas_gen1_years
+          - oa_Pancreas_gen2_loghaz
+          - oa_Pituitary_gen1_years
+          - oa_Pituitary_gen2_loghaz
+          - oa_Salivary_gen1_years
+          - oa_Salivary_gen2_loghaz
+          - oa_Skin_gen1_years
+          - oa_Skin_gen2_loghaz
+          - oa_Stomach_gen1_years
+          - oa_Stomach_gen2_loghaz
+          - oa_Thyroid_gen1_years
+          - oa_Thyroid_gen2_loghaz
+      - dataset: MESA_e1_proteome_female
+        endpoints: [afib, diabetes_treated]
+        clocks:
+          - oa_Female_gen1_years
+          - oa_Female_gen2_loghaz
+      - dataset: MESA_e1_proteome_male
+        endpoints: [afib, diabetes_treated]
+        clocks:
+          - oa_Male_gen1_years
+          - oa_Male_gen2_loghaz
+      - dataset: MESA_e1_rnaPBMC_selected_all
+        endpoints: [diabetes_treated]
+        clocks:
+          - tage_chronoage
+          - tage_mortality
+          - pasta
+          - pasta_reg
+    unused_gaming_variants: [log1p_x1, "w=0.5", "w=0.8"]
+    # The provider's disclosure floor (results/external/mesa/README.md): every delivered
+    # martingale bin holds at least this many participants.
+    martingale_min_bin_size: 11
+    # The provider's reported bootstrap seed for each frame's martingale band
+    # (results/external/mesa/README.md: 42 + the frame's position among the 12 delivered
+    # frames, in the delivery's own frame order). The delivered seed column must equal
+    # these; a reported seed is metadata, not proof of the draws.
+    martingale_seeds:
+      MESA_PROTEOME_T2D: {organage_conventional: 42, organage_conventional_mortality: 43, organage_organismal: 44, organage_organismal_mortality: 45}
+      MESA_PROTEOME_AF: {organage_conventional: 46, organage_conventional_mortality: 47, organage_organismal: 48, organage_organismal_mortality: 49}
+      MESA_RNA_T2D: {tage_chronoage: 50, tage_mortality: 51, pasta: 52, pasta_reg: 53}
+    datasets:
+      - dataset: MESA_PROTEOME_T2D
+        label: MESA_e1_proteome_T2D
+        gaming_label: MESA_e1_proteome_all
+        endpoint_label: diabetes_treated
+        clocks: [organage_conventional, organage_conventional_mortality, organage_organismal, organage_organismal_mortality]
+      - dataset: MESA_PROTEOME_AF
+        label: MESA_e1_proteome_AF
+        gaming_label: MESA_e1_proteome_all
+        endpoint_label: afib
+        clocks: [organage_conventional, organage_conventional_mortality, organage_organismal, organage_organismal_mortality]
+      - dataset: MESA_RNA_T2D
+        label: MESA_e1_rnaPBMC_selected_T2D
+        gaming_label: MESA_e1_rnaPBMC_selected_all
+        endpoint_label: diabetes_treated
+        clocks: [tage_mortality, tage_chronoage, pasta_reg, pasta]
+    # The provider's clock label and model for each repository clock. MESA used the
+    # Olink Explore 3072 coefficients of the OrganAge models (pyaging organage*olink3000*,
+    # fold 1); the in-repository MGH COVID-19 frames use the Olink Explore 1536 ones.
+    clocks:
+      organage_conventional: {label: oa_Conventional_gen1_years, scorer: "OrganAge Conventional, chronological (gen1), Olink Explore 3072 coefficients, pyaging 0.6.2"}
+      organage_conventional_mortality: {label: oa_Conventional_gen2_loghaz, scorer: "OrganAge Conventional, mortality (gen2, log hazard), Olink Explore 3072 coefficients, pyaging 0.6.2"}
+      organage_organismal: {label: oa_Organismal_gen1_years, scorer: "OrganAge Organismal, chronological (gen1), Olink Explore 3072 coefficients, pyaging 0.6.2"}
+      organage_organismal_mortality: {label: oa_Organismal_gen2_loghaz, scorer: "OrganAge Organismal, mortality (gen2, log hazard), Olink Explore 3072 coefficients, pyaging 0.6.2"}
+      tage_mortality: {label: tage_mortality, scorer: "tAge mortality from RNA-SeQC integer PBMC gene counts, pyaging 0.6.2"}
+      tage_chronoage: {label: tage_chronoage, scorer: "tAge (human years) from RNA-SeQC integer PBMC gene counts, pyaging 0.6.2"}
+      pasta_reg: {label: pasta_reg, scorer: "Pasta REG from RNA-SeQC integer PBMC gene counts, pyaging 0.6.2"}
+      pasta: {label: pasta, scorer: "Pasta from RNA-SeQC integer PBMC gene counts, pyaging 0.6.2"}

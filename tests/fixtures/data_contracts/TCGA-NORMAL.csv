@@ -1,0 +1,3 @@
+case_id,sample_id,project_id,age_years,female,time_days,event,tage_mortality,tage_chronoage,pasta_reg,pasta
+CASE_NORMAL_1,SAMPLE_NORMAL_1,TCGA-BRCA,50.0,1,82.0,0,0.1,48.0,0.2,0.3
+CASE_NORMAL_2,SAMPLE_NORMAL_2,TCGA-LUSC,60.0,0,198.0,1,0.2,58.0,0.4,0.5

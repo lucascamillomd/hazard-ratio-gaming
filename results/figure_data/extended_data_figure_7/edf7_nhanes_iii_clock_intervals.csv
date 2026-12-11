@@ -1,0 +1,7 @@
+dataset,modality,clock,endpoint,n,n_events,score_state,method,candidate,HR,CI_low,CI_high,p,fit_status,fit_error
+NHANES_III,bloodchem,phenoage,mortality,17014,7551,original,original,identity,2.7525380904337573,2.5798895739098606,2.9367404000189317,4.04787060358295e-206,ok,
+NHANES_III,bloodchem,phenoage,mortality,17014,7551,monotone,monotone,log1p_x50,33.48868259958406,23.708194201729235,47.30397653710313,2.4693101076639965e-88,ok,
+NHANES_III,bloodchem,phenoage,mortality,17014,7551,age_blend,age_blend,w=0.99,9.025477048907263e+43,1.391204532007466e+41,5.855302659401819e+46,4.04787060358295e-206,ok,
+NHANES_III,bloodchem,kdm,mortality,17014,7551,original,original,identity,1.5942742462792394,1.534172524674239,1.656730472923138,4.305977752537547e-125,ok,
+NHANES_III,bloodchem,kdm,mortality,17014,7551,monotone,monotone,log1p_x50,12.437790296039694,9.738434073032549,15.885369895006749,1.1134582968266855e-90,ok,
+NHANES_III,bloodchem,kdm,mortality,17014,7551,age_blend,age_blend,w=0.99,1.6690465894576718e+20,3.60058484849898e+18,7.736844526637394e+21,4.305977752537547e-125,ok,

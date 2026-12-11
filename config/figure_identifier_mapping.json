@@ -1,0 +1,591 @@
+{
+  "mapping_version": "5.4.0",
+  "selection_status": "atomic_inventory_not_final",
+  "assets": [
+    {
+      "key": "mf1_challenge_leaderboard",
+      "group": "main_figure_1",
+      "kind": "nonquantitative"
+    },
+    {
+      "key": "mf1_hr_context",
+      "group": "main_figure_1",
+      "kind": "quantitative"
+    },
+    {
+      "key": "mf1_monotone_schematic",
+      "group": "main_figure_1",
+      "kind": "nonquantitative"
+    },
+    {
+      "key": "mf1_monotone_before_after_schematic",
+      "group": "main_figure_1",
+      "kind": "nonquantitative"
+    },
+    {
+      "key": "mf1_nhanes_monotone_spacing",
+      "group": "main_figure_1",
+      "kind": "quantitative"
+    },
+    {
+      "key": "mf1_nhanes_monotone_hr_dose",
+      "group": "main_figure_1",
+      "kind": "quantitative"
+    },
+    {
+      "key": "mf1_age_blend_schematic",
+      "group": "main_figure_1",
+      "kind": "nonquantitative"
+    },
+    {
+      "key": "mf1_age_blend_before_after_schematic",
+      "group": "main_figure_1",
+      "kind": "nonquantitative"
+    },
+    {
+      "key": "mf1_nhanes_age_blend_residual",
+      "group": "main_figure_1",
+      "kind": "quantitative"
+    },
+    {
+      "key": "mf1_nhanes_age_blend_hr_dose",
+      "group": "main_figure_1",
+      "kind": "quantitative"
+    },
+    {
+      "key": "mf2_hr_ratio_settings",
+      "group": "main_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "mf2_hr_ratio_distribution",
+      "group": "main_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "mf2_hr_ratio_vs_delta_c",
+      "group": "main_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "mf2_robust_schematic",
+      "group": "main_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "mf2_robust_hr_comparison",
+      "group": "main_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "mf2_standard_vs_robust_original_hr",
+      "group": "main_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "mf2_recommendations",
+      "group": "main_figure_2",
+      "kind": "nonquantitative"
+    },
+    {
+      "key": "edf1_nhanes_monotone_candidate_search",
+      "group": "extended_data_figure_1",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf2_monotone_dnam_dose_hr",
+      "group": "extended_data_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf2_monotone_dnam_dose_c",
+      "group": "extended_data_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf2_monotone_transcriptomic_dose_hr",
+      "group": "extended_data_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf2_monotone_transcriptomic_dose_c",
+      "group": "extended_data_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf2_monotone_proteomic_dose_hr",
+      "group": "extended_data_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf2_monotone_proteomic_dose_c",
+      "group": "extended_data_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf2_monotone_bloodchem_dose_hr",
+      "group": "extended_data_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf2_monotone_bloodchem_dose_c",
+      "group": "extended_data_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf2_age_blend_dnam_dose_hr",
+      "group": "extended_data_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf2_age_blend_dnam_dose_c",
+      "group": "extended_data_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf2_age_blend_transcriptomic_dose_hr",
+      "group": "extended_data_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf2_age_blend_transcriptomic_dose_c",
+      "group": "extended_data_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf2_age_blend_proteomic_dose_hr",
+      "group": "extended_data_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf2_age_blend_proteomic_dose_c",
+      "group": "extended_data_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf2_age_blend_bloodchem_dose_hr",
+      "group": "extended_data_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf2_age_blend_bloodchem_dose_c",
+      "group": "extended_data_figure_2",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf3_monotone_dnam_dose_r2d",
+      "group": "extended_data_figure_3",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf3_monotone_transcriptomic_dose_r2d",
+      "group": "extended_data_figure_3",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf3_monotone_proteomic_dose_r2d",
+      "group": "extended_data_figure_3",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf3_monotone_bloodchem_dose_r2d",
+      "group": "extended_data_figure_3",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf3_age_blend_dnam_dose_r2d",
+      "group": "extended_data_figure_3",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf3_age_blend_transcriptomic_dose_r2d",
+      "group": "extended_data_figure_3",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf3_age_blend_proteomic_dose_r2d",
+      "group": "extended_data_figure_3",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf3_age_blend_bloodchem_dose_r2d",
+      "group": "extended_data_figure_3",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf3_monotone_hr_ratio_vs_delta_r2d",
+      "group": "extended_data_figure_3",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf3_age_blend_hr_ratio_vs_delta_r2d",
+      "group": "extended_data_figure_3",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf4_dnam_hr_matrix",
+      "group": "extended_data_figure_4",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf4_transcriptomic_hr_matrix",
+      "group": "extended_data_figure_4",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf4_proteomic_hr_matrix",
+      "group": "extended_data_figure_4",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf4_bloodchem_hr_matrix",
+      "group": "extended_data_figure_4",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf4_dnam_hr_pvalue_matrix",
+      "group": "extended_data_figure_4",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf4_transcriptomic_hr_pvalue_matrix",
+      "group": "extended_data_figure_4",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf4_proteomic_hr_pvalue_matrix",
+      "group": "extended_data_figure_4",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf4_bloodchem_hr_pvalue_matrix",
+      "group": "extended_data_figure_4",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf5_known_hr_original_recovery",
+      "group": "extended_data_figure_5",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf5_known_hr_monotone_ratio",
+      "group": "extended_data_figure_5",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf5_known_hr_age_blend_ratio",
+      "group": "extended_data_figure_5",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf5_known_hr_size_bias",
+      "group": "extended_data_figure_5",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf5_known_hr_size_monotone_ratio",
+      "group": "extended_data_figure_5",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf6_monotone_estimator_comparison",
+      "group": "extended_data_figure_6",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf6_age_blend_estimator_comparison",
+      "group": "extended_data_figure_6",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf7_gse224218_clock_intervals",
+      "group": "extended_data_figure_7",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf7_nhanes_dnam_clock_intervals",
+      "group": "extended_data_figure_7",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf7_tcga_skcm_clock_intervals",
+      "group": "extended_data_figure_7",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf7_tcga_normal_clock_intervals",
+      "group": "extended_data_figure_7",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf7_mesa_rna_t2d_clock_intervals",
+      "group": "extended_data_figure_7",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf7_mgh_covid19_clock_intervals",
+      "group": "extended_data_figure_7",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf7_mesa_proteome_t2d_clock_intervals",
+      "group": "extended_data_figure_7",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf7_mesa_proteome_af_clock_intervals",
+      "group": "extended_data_figure_7",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf7_nhanes_iii_clock_intervals",
+      "group": "extended_data_figure_7",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf7_nhanes_iv_clock_intervals",
+      "group": "extended_data_figure_7",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf8_dnam_ph_matrix",
+      "group": "extended_data_figure_8",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf8_transcriptomic_ph_matrix",
+      "group": "extended_data_figure_8",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf8_proteomic_ph_matrix",
+      "group": "extended_data_figure_8",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf8_bloodchem_ph_matrix",
+      "group": "extended_data_figure_8",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_gse224218_altumage_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_gse224218_pchorvath2013_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_gse224218_pcphenoage_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_gse224218_grimage2_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_gse224218_systemsage_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_gse224218_dunedinpace_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_gse224218_cpgptgrimage3_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_nhanes_dnam_horvath2013_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_nhanes_dnam_dnamphenoage_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_nhanes_dnam_grimage2_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_nhanes_dnam_dunedinpoam_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_tcga_skcm_altumage_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_tcga_skcm_pchorvath2013_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_tcga_skcm_pcphenoage_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_tcga_skcm_grimage2_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_tcga_skcm_systemsage_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_tcga_skcm_dunedinpace_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_tcga_skcm_cpgptgrimage3_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_tcga_normal_tage_mortality_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_tcga_normal_tage_chronoage_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_tcga_normal_pasta_reg_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_tcga_normal_pasta_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_mesa_rna_t2d_tage_mortality_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_mesa_rna_t2d_tage_chronoage_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_mesa_rna_t2d_pasta_reg_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_mesa_rna_t2d_pasta_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_mgh_covid19_organage_conventional_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_mgh_covid19_organage_conventional_mortality_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_mgh_covid19_organage_organismal_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_mgh_covid19_organage_organismal_mortality_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_mesa_proteome_t2d_organage_conventional_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_mesa_proteome_t2d_organage_conventional_mortality_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_mesa_proteome_t2d_organage_organismal_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_mesa_proteome_t2d_organage_organismal_mortality_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_mesa_proteome_af_organage_conventional_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_mesa_proteome_af_organage_conventional_mortality_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_mesa_proteome_af_organage_organismal_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_mesa_proteome_af_organage_organismal_mortality_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_nhanes_iii_phenoage_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_nhanes_iii_kdm_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_nhanes_iv_phenoage_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_nhanes_iv_kdm_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_nhanes_iv_hd_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    },
+    {
+      "key": "edf9_nhanes_iv_linage2_martingale",
+      "group": "extended_data_figure_9",
+      "kind": "quantitative"
+    }
+  ]
+}

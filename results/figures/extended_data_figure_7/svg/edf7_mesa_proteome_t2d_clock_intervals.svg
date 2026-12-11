@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="172.913386pt" height="96.377953pt" viewBox="0 0 172.913386 96.377953" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 96.377953
+L 172.913386 96.377953
+L 172.913386 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 72.283465 72.283465
+L 140.229921 72.283465
+L 140.229921 13.03937
+L 72.283465 13.03937
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="grid:value">
+    <path d="M 76.814453 72.283465
+L 76.814453 13.03937
+" clip-path="url(#p04dc2a80e7)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.4; stroke-linecap: square"/>
+   </g>
+   <g id="grid:value">
+    <path d="M 98.881557 72.283465
+L 98.881557 13.03937
+" clip-path="url(#p04dc2a80e7)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.4; stroke-linecap: square"/>
+   </g>
+   <g id="reference:unity">
+    <path d="M 115.574678 72.283465
+L 115.574678 13.03937
+" clip-path="url(#p04dc2a80e7)" style="fill: none; stroke: #999999; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m1eb2b1e286" d="M 0 0
+L 0 2
+" style="stroke: #000000; stroke-width: 0.5"/>
+      </defs>
+      <g>
+       <use xlink:href="#m1eb2b1e286" x="76.814453" y="72.283465" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="76.814453" y="79.787615" transform="rotate(-0 76.814453 79.787615)">0.2</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m1eb2b1e286" x="98.881557" y="72.283465" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="98.881557" y="79.787615" transform="rotate(-0 98.881557 79.787615)">0.5</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m1eb2b1e286" x="115.574678" y="72.283465" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="115.574678" y="79.787615" transform="rotate(-0 115.574678 79.787615)">1</text>
+     </g>
+    </g>
+    <g id="text_4">
+     <!-- Standard HR$_{\mathrm{SD}}$ -->
+     <g transform="translate(99.502441 88.580935)">
+      <text>
+       <tspan font-size="6" x="0" y="-0.625" style="font-family: 'Arial'">S</tspan>
+       <tspan font-size="6" x="4.001953" y="-0.625" style="font-family: 'Arial'">t</tspan>
+       <tspan font-size="6" x="5.668945" y="-0.625" style="font-family: 'Arial'">a</tspan>
+       <tspan font-size="6" x="9.005859" y="-0.625" style="font-family: 'Arial'">n</tspan>
+       <tspan font-size="6" x="12.342773" y="-0.625" style="font-family: 'Arial'">d</tspan>
+       <tspan font-size="6" x="15.679688" y="-0.625" style="font-family: 'Arial'">a</tspan>
+       <tspan font-size="6" x="19.016602" y="-0.625" style="font-family: 'Arial'">r</tspan>
+       <tspan font-size="6" x="21.014648" y="-0.625" style="font-family: 'Arial'">d</tspan>
+       <tspan font-size="6" x="24.351562" y="-0.625" style="font-family: 'Arial'"> </tspan>
+       <tspan font-size="6" x="26.018555" y="-0.625" style="font-family: 'Arial'">H</tspan>
+       <tspan font-size="6" x="30.351562" y="-0.625" style="font-family: 'Arial'">R</tspan>
+       <tspan font-size="5.04" x="34.749867" y="0.5625" style="font-family: 'Arial'">S</tspan>
+       <tspan font-size="5.04" x="38.111508" y="0.5625" style="font-family: 'Arial'">D</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <defs>
+       <path id="mcba91a87c0" d="M 0 0
+L -2 0
+" style="stroke: #000000; stroke-width: 0.5"/>
+      </defs>
+      <g>
+       <use xlink:href="#mcba91a87c0" x="72.283465" y="20.986749" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(43.712918 20.280584)">OrganAge</text>
+      <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(34.239168 25.956649)">(conventional)</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mcba91a87c0" x="72.283465" y="35.436528" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(21.405261 34.730363)">OrganAge mortality</text>
+      <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(34.239168 40.406428)">(conventional)</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mcba91a87c0" x="72.283465" y="49.886307" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(43.712918 49.180142)">OrganAge</text>
+      <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(38.221511 54.856207)">(organismal)</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#mcba91a87c0" x="72.283465" y="64.336086" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(21.405261 63.629921)">OrganAge mortality</text>
+      <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(38.221511 69.305986)">(organismal)</text>
+     </g>
+    </g>
+   </g>
+   <g id="interval:ci:organage_conventional:original">
+    <path d="M 110.120022 17.085308
+L 120.321754 17.085308
+" clip-path="url(#p04dc2a80e7)" style="fill: none; stroke: #b2b2b2; stroke-opacity: 0.86; stroke-width: 0.7"/>
+   </g>
+   <g id="interval:ci:organage_conventional:monotone">
+    <path d="M 113.039733 20.986749
+L 115.05005 20.986749
+" clip-path="url(#p04dc2a80e7)" style="fill: none; stroke: #0072b2; stroke-opacity: 0.86; stroke-width: 0.7"/>
+   </g>
+   <g id="interval:ci:organage_conventional:age_blend">
+    <path d="M 77.379449 24.888189
+L 140.229921 24.888189
+" clip-path="url(#p04dc2a80e7)" style="fill: none; stroke: #eaae80; stroke-opacity: 0.86; stroke-width: 0.7"/>
+   </g>
+   <g id="interval:ci:organage_conventional_mortality:original">
+    <path d="M 116.162993 31.535087
+L 122.748328 31.535087
+" clip-path="url(#p04dc2a80e7)" style="fill: none; stroke: #666666; stroke-opacity: 0.86; stroke-width: 0.7"/>
+   </g>
+   <g id="interval:ci:organage_conventional_mortality:monotone">
+    <path d="M 115.244493 35.436528
+L 132.52234 35.436528
+" clip-path="url(#p04dc2a80e7)" style="fill: none; stroke: #80b8d8; stroke-opacity: 0.86; stroke-width: 0.7"/>
+   </g>
+   <g id="interval:ci:organage_organismal:original">
+    <path d="M 110.956445 45.984867
+L 120.558619 45.984867
+" clip-path="url(#p04dc2a80e7)" style="fill: none; stroke: #b2b2b2; stroke-opacity: 0.86; stroke-width: 0.7"/>
+   </g>
+   <g id="interval:ci:organage_organismal:monotone">
+    <path d="M 100.500198 49.886307
+L 140.229921 49.886307
+" clip-path="url(#p04dc2a80e7)" style="fill: none; stroke: #80b8d8; stroke-opacity: 0.86; stroke-width: 0.7"/>
+   </g>
+   <g id="interval:ci:organage_organismal:age_blend">
+    <path d="M 77.379449 53.787747
+L 140.229921 53.787747
+" clip-path="url(#p04dc2a80e7)" style="fill: none; stroke: #eaae80; stroke-opacity: 0.86; stroke-width: 0.7"/>
+   </g>
+   <g id="interval:ci:organage_organismal_mortality:original">
+    <path d="M 117.439758 60.434646
+L 123.72258 60.434646
+" clip-path="url(#p04dc2a80e7)" style="fill: none; stroke: #666666; stroke-opacity: 0.86; stroke-width: 0.7"/>
+   </g>
+   <g id="interval:ci:organage_organismal_mortality:monotone">
+    <path d="M 118.233104 64.336086
+L 135.849531 64.336086
+" clip-path="url(#p04dc2a80e7)" style="fill: none; stroke: #0072b2; stroke-opacity: 0.86; stroke-width: 0.7"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 77.379449 24.888189
+Q 74.831457 24.888189 73.066088 24.888189
+" style="fill: none; opacity: 0.86; stroke: #eaae80; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 75.666088 26.188189
+L 73.066088 24.888189
+L 75.666088 23.588189
+z
+" style="fill: #eaae80; opacity: 0.86; stroke: #eaae80; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 77.379449 53.787747
+Q 74.831457 53.787747 73.066088 53.787747
+" style="fill: none; opacity: 0.86; stroke: #eaae80; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 75.666088 55.087747
+L 73.066088 53.787747
+L 75.666088 52.487747
+z
+" style="fill: #eaae80; opacity: 0.86; stroke: #eaae80; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 72.283465 72.283465
+L 72.283465 13.03937
+" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 72.283465 72.283465
+L 140.229921 72.283465
+" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="interval:point:organage_conventional:original">
+    <path d="M 115.220888 19.534798
+L 117.670378 17.085308
+L 115.220888 14.635818
+L 112.771398 17.085308
+L 115.220888 19.534798
+z
+" style="fill: none; stroke: #b2b2b2; stroke-width: 0.7"/>
+   </g>
+   <g id="interval:point:organage_conventional:monotone">
+    <defs>
+     <path id="m0fc5c06fb5" d="M -0 2.44949
+L 2.44949 0
+L 0 -2.44949
+L -2.44949 -0
+z
+" style="stroke: #0072b2; stroke-width: 0.7"/>
+    </defs>
+    <g>
+     <use xlink:href="#m0fc5c06fb5" x="114.044892" y="20.986749" style="fill: #0072b2; stroke: #0072b2; stroke-width: 0.7"/>
+    </g>
+   </g>
+   <g id="interval:point:organage_conventional:age_blend">
+    <path d="M 80.249276 27.337679
+L 82.698765 24.888189
+L 80.249276 22.438699
+L 77.799786 24.888189
+L 80.249276 27.337679
+z
+" style="fill: none; stroke: #eaae80; stroke-width: 0.7"/>
+   </g>
+   <g id="interval:point:organage_conventional_mortality:original">
+    <defs>
+     <path id="mce72b18fef" d="M -0 2.44949
+L 2.44949 0
+L 0 -2.44949
+L -2.44949 -0
+z
+" style="stroke: #666666; stroke-width: 0.7"/>
+    </defs>
+    <g>
+     <use xlink:href="#mce72b18fef" x="119.45566" y="31.535087" style="fill: #666666; stroke: #666666; stroke-width: 0.7"/>
+    </g>
+   </g>
+   <g id="interval:point:organage_conventional_mortality:monotone">
+    <path d="M 123.883416 37.886017
+L 126.332906 35.436528
+L 123.883416 32.987038
+L 121.433927 35.436528
+L 123.883416 37.886017
+z
+" style="fill: none; stroke: #80b8d8; stroke-width: 0.7"/>
+   </g>
+   <g id="interval:point:organage_organismal:original">
+    <path d="M 115.757532 48.434356
+L 118.207022 45.984867
+L 115.757532 43.535377
+L 113.308042 45.984867
+L 115.757532 48.434356
+z
+" style="fill: none; stroke: #b2b2b2; stroke-width: 0.7"/>
+   </g>
+   <g id="interval:point:organage_organismal:monotone">
+    <path d="M 124.198118 52.335797
+L 126.647608 49.886307
+L 124.198118 47.436817
+L 121.748628 49.886307
+L 124.198118 52.335797
+z
+" style="fill: none; stroke: #80b8d8; stroke-width: 0.7"/>
+   </g>
+   <g id="interval:point:organage_organismal:age_blend">
+    <path d="M 133.828807 56.237237
+L 136.278297 53.787747
+L 133.828807 51.338258
+L 131.379317 53.787747
+L 133.828807 56.237237
+z
+" style="fill: none; stroke: #eaae80; stroke-width: 0.7"/>
+   </g>
+   <g id="interval:point:organage_organismal_mortality:original">
+    <g>
+     <use xlink:href="#mce72b18fef" x="120.581169" y="60.434646" style="fill: #666666; stroke: #666666; stroke-width: 0.7"/>
+    </g>
+   </g>
+   <g id="interval:point:organage_organismal_mortality:monotone">
+    <g>
+     <use xlink:href="#m0fc5c06fb5" x="127.041318" y="64.336086" style="fill: #0072b2; stroke: #0072b2; stroke-width: 0.7"/>
+    </g>
+   </g>
+   <g id="axis_break:central:right">
+    <defs>
+     <path id="m9485b77969" d="M -1.732051 3
+L 1.732051 -3
+" style="stroke: #000000; stroke-width: 0.8"/>
+    </defs>
+    <g>
+     <use xlink:href="#m9485b77969" x="140.229921" y="72.283465" style="fill-opacity: 0; stroke: #000000; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="axis_break:central:right">
+    <g>
+     <use xlink:href="#m9485b77969" x="140.229921" y="13.03937" style="fill-opacity: 0; stroke: #000000; stroke-width: 0.8"/>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_7">
+    <path d="M 144.566929 72.283465
+L 168.661417 72.283465
+L 168.661417 13.03937
+L 144.566929 13.03937
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="grid:value">
+    <path d="M 160.241888 72.283465
+L 160.241888 13.03937
+" clip-path="url(#p0b6a648a9e)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.4; stroke-linecap: square"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_4">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m1eb2b1e286" x="160.241888" y="72.283465" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="154.277903" y="81.527215" transform="rotate(-0 154.277903 81.527215)">10</text>
+     </g>
+     <g id="text_10">
+      <text font-size="5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="160.644934" y="79.377215" transform="rotate(-0 160.644934 79.377215)">10</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4"/>
+   <g id="interval:ci_context:organage_conventional:age_blend:tail">
+    <path d="M 144.566929 24.888189
+L 157.859192 24.888189
+" clip-path="url(#p0b6a648a9e)" style="fill: none; stroke: #eaae80; stroke-opacity: 0.86; stroke-width: 0.7"/>
+   </g>
+   <g id="interval:ci:organage_conventional_mortality:age_blend">
+    <path d="M 145.571585 39.337968
+L 164.981325 39.337968
+" clip-path="url(#p0b6a648a9e)" style="fill: none; stroke: #d55e00; stroke-opacity: 0.86; stroke-width: 0.7"/>
+   </g>
+   <g id="interval:ci_context:organage_organismal:monotone:tail">
+    <path d="M 144.566929 49.886307
+L 144.79371 49.886307
+" clip-path="url(#p0b6a648a9e)" style="fill: none; stroke: #80b8d8; stroke-opacity: 0.86; stroke-width: 0.7"/>
+   </g>
+   <g id="interval:ci_context:organage_organismal:age_blend:tail">
+    <path d="M 144.566929 53.787747
+L 158.555945 53.787747
+" clip-path="url(#p0b6a648a9e)" style="fill: none; stroke: #eaae80; stroke-opacity: 0.86; stroke-width: 0.7"/>
+   </g>
+   <g id="interval:ci:organage_organismal_mortality:age_blend">
+    <path d="M 149.333321 68.237526
+L 167.846628 68.237526
+" clip-path="url(#p0b6a648a9e)" style="fill: none; stroke: #d55e00; stroke-opacity: 0.86; stroke-width: 0.7"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 144.566929 72.283465
+L 168.661417 72.283465
+" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="interval:point:organage_conventional_mortality:age_blend">
+    <defs>
+     <path id="m2a36a8b00a" d="M -0 2.44949
+L 2.44949 0
+L 0 -2.44949
+L -2.44949 -0
+z
+" style="stroke: #d55e00; stroke-width: 0.7"/>
+    </defs>
+    <g>
+     <use xlink:href="#m2a36a8b00a" x="155.276455" y="39.337968" style="fill: #d55e00; stroke: #d55e00; stroke-width: 0.7"/>
+    </g>
+   </g>
+   <g id="interval:point:organage_organismal_mortality:age_blend">
+    <g>
+     <use xlink:href="#m2a36a8b00a" x="158.589974" y="68.237526" style="fill: #d55e00; stroke: #d55e00; stroke-width: 0.7"/>
+    </g>
+   </g>
+   <g id="axis_break:tail:left">
+    <g>
+     <use xlink:href="#m9485b77969" x="144.566929" y="72.283465" style="fill-opacity: 0; stroke: #000000; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="axis_break:tail:left">
+    <g>
+     <use xlink:href="#m9485b77969" x="144.566929" y="13.03937" style="fill-opacity: 0; stroke: #000000; stroke-width: 0.8"/>
+    </g>
+   </g>
+  </g>
+  <g id="title:dataset">
+   <text font-size="6" style="font-weight: 700; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="11.905512" y="7.20281" transform="rotate(-0 11.905512 7.20281)">MESA proteomics, T2D</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p04dc2a80e7">
+   <rect x="72.283465" y="13.03937" width="67.946457" height="59.244094"/>
+  </clipPath>
+  <clipPath id="p0b6a648a9e">
+   <rect x="144.566929" y="13.03937" width="24.094488" height="59.244094"/>
+  </clipPath>
+ </defs>
+</svg>

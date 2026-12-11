@@ -1,0 +1,87 @@
+{
+  "retrieval_date": "2026-08-06",
+  "gdc_api_base": "https://api.gdc.cancer.gov",
+  "response_headers": {
+    "x_gdc_version": "1",
+    "x_gdc_tag": "8.5.0",
+    "x_gdc_data_release": "Data Release 45.0 - December 04, 2025",
+    "x_gdc_data_release_major": "45",
+    "x_gdc_data_release_minor": "0",
+    "x_gdc_commit": "8f7c2a51ab0084b216ad1b62a3fae8b945439c53"
+  },
+  "requests": [
+    {
+      "name": "rna_star_counts",
+      "endpoint": "/files",
+      "endpoint_version": "1",
+      "filter": {
+        "op": "and",
+        "content": [
+          {"op": "in", "content": {"field": "cases.project.project_id", "value": ["TCGA-SKCM"]}},
+          {"op": "in", "content": {"field": "access", "value": ["open"]}},
+          {"op": "in", "content": {"field": "data_type", "value": ["Gene Expression Quantification"]}},
+          {"op": "in", "content": {"field": "analysis.workflow_type", "value": ["STAR - Counts"]}}
+        ]
+      },
+      "fields": "file_id,file_name,file_size,md5sum,data_type,analysis.workflow_type,platform,associated_entities.entity_id,associated_entities.entity_type,cases.case_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type,cases.samples.portions.analytes.analyte_id,cases.samples.portions.analytes.aliquots.aliquot_id",
+      "expand": "cases.samples.portions.analytes.aliquots",
+      "size": 1000,
+      "pagination_total": 473,
+      "response_sha256": "87d31a5a9283e2170d952ef0aa5c048b525143f944db5ddd7078e71fb14e76c0"
+    },
+    {
+      "name": "dnam_450k",
+      "endpoint": "/files",
+      "endpoint_version": "1",
+      "filter": {
+        "op": "and",
+        "content": [
+          {"op": "in", "content": {"field": "cases.project.project_id", "value": ["TCGA-SKCM"]}},
+          {"op": "in", "content": {"field": "access", "value": ["open"]}},
+          {"op": "in", "content": {"field": "data_type", "value": ["Methylation Beta Value"]}},
+          {"op": "in", "content": {"field": "platform", "value": ["Illumina Human Methylation 450"]}}
+        ]
+      },
+      "fields": "file_id,file_name,file_size,md5sum,data_type,analysis.workflow_type,platform,associated_entities.entity_id,associated_entities.entity_type,cases.case_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type,cases.samples.portions.analytes.analyte_id,cases.samples.portions.analytes.aliquots.aliquot_id",
+      "expand": "cases.samples.portions.analytes.aliquots",
+      "size": 1000,
+      "pagination_total": 475,
+      "response_sha256": "f8ea8e67c85be347f2b64fae8c995a4bfc21ebf4a9e804505929f467800d2513"
+    },
+    {
+      "name": "clinical_cases",
+      "retrieval_date": "2026-08-18",
+      "response_headers": {
+        "x_gdc_version": "1",
+        "x_gdc_tag": "8.5.0",
+        "x_gdc_data_release": "Data Release 46.0 - August 10, 2026",
+        "x_gdc_data_release_major": "46",
+        "x_gdc_data_release_minor": "0",
+        "x_gdc_commit": "8f7c2a51ab0084b216ad1b62a3fae8b945439c53"
+      },
+      "endpoint": "/cases",
+      "endpoint_version": "1",
+      "filter": {
+        "op": "and",
+        "content": [
+          {"op": "in", "content": {"field": "project.project_id", "value": ["TCGA-SKCM"]}}
+        ]
+      },
+      "fields": "case_id,demographic.days_to_birth,demographic.days_to_death,demographic.vital_status,demographic.sex_at_birth,samples.sample_id,samples.sample_type,samples.days_to_collection,diagnoses.days_to_last_follow_up,follow_ups.days_to_follow_up",
+      "expand": "demographic,samples,diagnoses,follow_ups",
+      "size": 1000,
+      "pagination_total": 470,
+      "response_sha256": "00e88aeb2f313398697d119b794bafbca98791775ea83c5c1cea2870d2c2c183"
+    }
+  ],
+  "manifest": {
+    "path": "config/tcga_skcm_manifest.json",
+    "sha256": "e01ee170be66dff8bf163df1b6a9885fdccf7fd9827b3959bc418fb2965fc21c",
+    "rna_files": 473,
+    "dnam_files": 475,
+    "paired_samples": 473,
+    "dnam_only_samples": 2,
+    "rna_cases": 469,
+    "dnam_cases": 470
+  }
+}

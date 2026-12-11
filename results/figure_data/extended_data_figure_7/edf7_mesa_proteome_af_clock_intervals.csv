@@ -1,0 +1,13 @@
+dataset,modality,clock,endpoint,n,n_events,score_state,method,candidate,HR,CI_low,CI_high,p,fit_status,fit_error
+MESA_PROTEOME_AF,proteomic,organage_conventional,incident_af,3286,61,original,original,identity,1.6876799348853668,1.0871655524244377,2.6198986495321672,0.0196782721419502,ok,
+MESA_PROTEOME_AF,proteomic,organage_conventional,incident_af,3286,61,monotone,monotone,log1p_x50,102.38258122818256,1.7077582718695434,6137.983994344926,0.0266773819045531,ok,
+MESA_PROTEOME_AF,proteomic,organage_conventional,incident_af,3286,61,age_blend,age_blend,w=0.99,4.949060208274132e+22,4207.859983153714,5.820820332231016e+41,0.0196782721419502,ok,
+MESA_PROTEOME_AF,proteomic,organage_conventional_mortality,incident_af,3286,61,original,original,identity,1.725754485701395,1.3196231676895591,2.2568780374876782,6.723194464218871e-05,ok,
+MESA_PROTEOME_AF,proteomic,organage_conventional_mortality,incident_af,3286,61,monotone,monotone,log1p_x50,7.972869782483434,2.335092972429797,27.22232190279461,0.0009213118926861,ok,
+MESA_PROTEOME_AF,proteomic,organage_conventional_mortality,incident_af,3286,61,age_blend,age_blend,w=0.99,4.0797691274436e+23,1001471263344.8394,1.6620063642815223e+35,6.723194464218871e-05,ok,
+MESA_PROTEOME_AF,proteomic,organage_organismal,incident_af,3286,61,original,original,identity,1.5505632754561574,1.0199968610167984,2.3571116373795697,0.040109369598913,ok,
+MESA_PROTEOME_AF,proteomic,organage_organismal,incident_af,3286,61,monotone,monotone,log1p_x50,23.39496974601749,0.4974348095314982,1100.2941469507607,0.1085924372499427,ok,
+MESA_PROTEOME_AF,proteomic,organage_organismal,incident_af,3286,61,age_blend,age_blend,w=0.99,1.0386267113723128e+19,7.218000501048791,1.4945211564051762e+37,0.040109369598913,ok,
+MESA_PROTEOME_AF,proteomic,organage_organismal_mortality,incident_af,3286,61,original,original,identity,1.6604080088687465,1.2787798613785593,2.15592600351354,0.0001415331818387,ok,
+MESA_PROTEOME_AF,proteomic,organage_organismal_mortality,incident_af,3286,61,monotone,monotone,log1p_x50,8.022281356950991,2.137749923637612,30.105017176458635,0.0020289852255209,ok,
+MESA_PROTEOME_AF,proteomic,organage_organismal_mortality,incident_af,3286,61,age_blend,age_blend,w=0.99,8.621513460140375e+21,43443155018.454384,1.7109828766305482e+33,0.0001415331818387,ok,

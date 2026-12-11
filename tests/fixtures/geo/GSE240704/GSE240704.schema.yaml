@@ -1,0 +1,21 @@
+schema_version: 1
+dataset_id: GSE240704
+row_grain: One row per GSM sample in the joined phenotype and seven-clock table before exclusions.
+fields:
+  - {name: gsm, type: string, logical_type: identifier, unit: null, nullable: false, key: true, description: GEO sample accession.}
+  - {name: age, type: number, logical_type: continuous, unit: years, nullable: false, key: false, description: Chronological age., source: 'GEO sample characteristic: age at time of surgery (years)'}
+  - {name: sex, type: string, logical_type: categorical, unit: null, nullable: true, key: false, categories: [female, male], description: Sex decoded from the deposited sample characteristic; missing when not deposited., source: 'GEO sample characteristic: sex (0=male, 1=female)'}
+  - {name: OS_time, type: number, logical_type: continuous, unit: months, nullable: false, key: false, description: Overall-survival follow-up., source: 'GEO sample characteristic: overall survival [months]'}
+  - {name: OS_event, type: number, logical_type: categorical, unit: null, nullable: false, key: false, categories: [0.0, 1.0], description: Overall-survival status; 0 censored and 1 event., source: 'GEO sample characteristic: dead at last follow-up [0=no, 1=yes, 2=n/a] (2 is missing)'}
+  - {name: PFS_time, type: number, logical_type: continuous, unit: months, nullable: true, key: false, description: Progression-free-survival follow-up., source: 'GEO sample characteristic: progression-free survival [months]'}
+  - {name: PFS_event, type: number, logical_type: categorical, unit: null, nullable: true, key: false, categories: [0.0, 1.0], description: Progression-free-survival status; 0 censored and 1 event., source: 'GEO sample characteristic: tumor progression [0=no, 1=yes, 2=n/a] (2 is missing)'}
+  - {name: altumage, type: number, logical_type: continuous, unit: null, nullable: false, key: false, description: AltumAge score.}
+  - {name: pchorvath2013, type: number, logical_type: continuous, unit: null, nullable: false, key: false, description: PC Horvath 2013 score.}
+  - {name: pcphenoage, type: number, logical_type: continuous, unit: null, nullable: false, key: false, description: PC PhenoAge score.}
+  - {name: grimage2, type: number, logical_type: continuous, unit: null, nullable: false, key: false, description: GrimAge2 score.}
+  - {name: systemsage, type: number, logical_type: continuous, unit: null, nullable: false, key: false, description: SystemsAge score.}
+  - {name: dunedinpace, type: number, logical_type: continuous, unit: null, nullable: false, key: false, description: DunedinPACE score.}
+  - {name: cpgptgrimage3, type: number, logical_type: continuous, unit: null, nullable: false, key: false, description: CpGPT GrimAge3 score.}
+ordered_keys: []
+rules: []
+joins: []

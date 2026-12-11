@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="345.826772pt" height="85.03937pt" viewBox="0 0 345.826772 85.03937" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 85.03937
+L 345.826772 85.03937
+L 345.826772 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 162.992126 80.787402
+L 341.574803 80.787402
+L 341.574803 21.259843
+L 162.992126 21.259843
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="ph:cell:NHANES_III:phenoage:original">
+    <path d="M 162.992126 21.259843
+L 222.519685 21.259843
+L 222.519685 31.181102
+L 162.992126 31.181102
+z
+" clip-path="url(#pe7189532d7)" style="fill: #666666; stroke: #ffffff; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="ph:cell:NHANES_III:phenoage:monotone">
+    <path d="M 222.519685 21.259843
+L 282.047244 21.259843
+L 282.047244 31.181102
+L 222.519685 31.181102
+z
+" clip-path="url(#pe7189532d7)" style="fill: #0072b2; stroke: #ffffff; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="ph:cell:NHANES_III:phenoage:age_blend">
+    <path d="M 282.047244 21.259843
+L 341.574803 21.259843
+L 341.574803 31.181102
+L 282.047244 31.181102
+z
+" clip-path="url(#pe7189532d7)" style="fill: #d55e00; stroke: #ffffff; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="ph:cell:NHANES_III:kdm:original">
+    <path d="M 162.992126 31.181102
+L 222.519685 31.181102
+L 222.519685 41.102362
+L 162.992126 41.102362
+z
+" clip-path="url(#pe7189532d7)" style="fill: #f3f3f3; stroke: #ffffff; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="ph:cell:NHANES_III:kdm:monotone">
+    <path d="M 222.519685 31.181102
+L 282.047244 31.181102
+L 282.047244 41.102362
+L 222.519685 41.102362
+z
+" clip-path="url(#pe7189532d7)" style="fill: #2a89bf; stroke: #ffffff; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="ph:cell:NHANES_III:kdm:age_blend">
+    <path d="M 282.047244 31.181102
+L 341.574803 31.181102
+L 341.574803 41.102362
+L 282.047244 41.102362
+z
+" clip-path="url(#pe7189532d7)" style="fill: #fcf2eb; stroke: #ffffff; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="ph:cell:NHANES_IV:phenoage:original">
+    <path d="M 162.992126 41.102362
+L 222.519685 41.102362
+L 222.519685 51.023622
+L 162.992126 51.023622
+z
+" clip-path="url(#pe7189532d7)" style="fill: #666666; stroke: #ffffff; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="ph:cell:NHANES_IV:phenoage:monotone">
+    <path d="M 222.519685 41.102362
+L 282.047244 41.102362
+L 282.047244 51.023622
+L 222.519685 51.023622
+z
+" clip-path="url(#pe7189532d7)" style="fill: #0072b2; stroke: #ffffff; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="ph:cell:NHANES_IV:phenoage:age_blend">
+    <path d="M 282.047244 41.102362
+L 341.574803 41.102362
+L 341.574803 51.023622
+L 282.047244 51.023622
+z
+" clip-path="url(#pe7189532d7)" style="fill: #d55e00; stroke: #ffffff; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="ph:cell:NHANES_IV:kdm:original">
+    <path d="M 162.992126 51.023622
+L 222.519685 51.023622
+L 222.519685 60.944882
+L 162.992126 60.944882
+z
+" clip-path="url(#pe7189532d7)" style="fill: #fbfbfb; stroke: #ffffff; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="ph:cell:NHANES_IV:kdm:monotone">
+    <path d="M 222.519685 51.023622
+L 282.047244 51.023622
+L 282.047244 60.944882
+L 222.519685 60.944882
+z
+" clip-path="url(#pe7189532d7)" style="fill: #deedf5; stroke: #ffffff; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="ph:cell:NHANES_IV:kdm:age_blend">
+    <path d="M 282.047244 51.023622
+L 341.574803 51.023622
+L 341.574803 60.944882
+L 282.047244 60.944882
+z
+" clip-path="url(#pe7189532d7)" style="fill: #fefbf9; stroke: #ffffff; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="ph:cell:NHANES_IV:hd:original">
+    <path d="M 162.992126 60.944882
+L 222.519685 60.944882
+L 222.519685 70.866142
+L 162.992126 70.866142
+z
+" clip-path="url(#pe7189532d7)" style="fill: #989898; stroke: #ffffff; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="ph:cell:NHANES_IV:hd:monotone">
+    <path d="M 222.519685 60.944882
+L 282.047244 60.944882
+L 282.047244 70.866142
+L 222.519685 70.866142
+z
+" clip-path="url(#pe7189532d7)" style="fill: #a3cce3; stroke: #ffffff; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="ph:cell:NHANES_IV:hd:age_blend">
+    <path d="M 282.047244 60.944882
+L 341.574803 60.944882
+L 341.574803 70.866142
+L 282.047244 70.866142
+z
+" clip-path="url(#pe7189532d7)" style="fill: #e39354; stroke: #ffffff; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="ph:cell:NHANES_IV:linage2:original">
+    <path d="M 162.992126 70.866142
+L 222.519685 70.866142
+L 222.519685 80.787402
+L 162.992126 80.787402
+z
+" clip-path="url(#pe7189532d7)" style="fill: #666666; stroke: #ffffff; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="ph:cell:NHANES_IV:linage2:monotone">
+    <path d="M 222.519685 70.866142
+L 282.047244 70.866142
+L 282.047244 80.787402
+L 222.519685 80.787402
+z
+" clip-path="url(#pe7189532d7)" style="fill: #0072b2; stroke: #ffffff; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="ph:cell:NHANES_IV:linage2:age_blend">
+    <path d="M 282.047244 70.866142
+L 341.574803 70.866142
+L 341.574803 80.787402
+L 282.047244 80.787402
+z
+" clip-path="url(#pe7189532d7)" style="fill: #d55e00; stroke: #ffffff; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="ph:header:original">
+      <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #222222" x="192.755906" y="16.102264" transform="rotate(-0 192.755906 16.102264)">Original</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="ph:header:monotone">
+      <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #222222" x="252.283465" y="16.102372" transform="rotate(-0 252.283465 16.102372)">Monotone</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="ph:header:age_blend">
+      <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #222222" x="311.811024" y="16.102264" transform="rotate(-0 311.811024 16.102264)">Age blend</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4"/>
+     <g id="ph:clock:NHANES_III:phenoage">
+      <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #222222" x="160.492126" y="28.222548" transform="rotate(-0 160.492126 28.222548)">PhenoAge</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_5"/>
+     <g id="ph:clock:NHANES_III:kdm">
+      <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #222222" x="160.492126" y="38.143807" transform="rotate(-0 160.492126 38.143807)">KDM</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_6"/>
+     <g id="ph:clock:NHANES_IV:phenoage">
+      <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #222222" x="160.492126" y="48.065067" transform="rotate(-0 160.492126 48.065067)">PhenoAge</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_7"/>
+     <g id="ph:clock:NHANES_IV:kdm">
+      <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #222222" x="160.492126" y="57.986327" transform="rotate(-0 160.492126 57.986327)">KDM</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_8"/>
+     <g id="ph:clock:NHANES_IV:hd">
+      <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #222222" x="160.492126" y="67.907587" transform="rotate(-0 160.492126 67.907587)">HD</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_9"/>
+     <g id="ph:clock:NHANES_IV:linage2">
+      <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #222222" x="160.492126" y="77.828847" transform="rotate(-0 160.492126 77.828847)">LinAge2</text>
+     </g>
+    </g>
+   </g>
+   <g id="ph:header_rule:original">
+    <path d="M 173.707087 19.259843
+L 211.804724 19.259843
+" style="fill: none; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="ph:header_rule:monotone">
+    <path d="M 233.234646 19.259843
+L 271.332283 19.259843
+" style="fill: none; stroke: #0072b2; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="ph:header_rule:age_blend">
+    <path d="M 292.762205 19.259843
+L 330.859843 19.259843
+" style="fill: none; stroke: #d55e00; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="ph:quantity_header">
+    <!-- Proportional-hazards test $P$ -->
+    <g style="fill: #222222" transform="translate(215.923465 7.759843)">
+     <text>
+      <tspan font-size="6" x="0" y="-0.703125" style="font-family: 'Arial'; fill: #222222">P</tspan>
+      <tspan font-size="6" x="4.001953" y="-0.703125" style="font-family: 'Arial'; fill: #222222">r</tspan>
+      <tspan font-size="6" x="6" y="-0.703125" style="font-family: 'Arial'; fill: #222222">o</tspan>
+      <tspan font-size="6" x="9.336914" y="-0.703125" style="font-family: 'Arial'; fill: #222222">p</tspan>
+      <tspan font-size="6" x="12.673828" y="-0.703125" style="font-family: 'Arial'; fill: #222222">o</tspan>
+      <tspan font-size="6" x="16.010742" y="-0.703125" style="font-family: 'Arial'; fill: #222222">r</tspan>
+      <tspan font-size="6" x="18.008789" y="-0.703125" style="font-family: 'Arial'; fill: #222222">t</tspan>
+      <tspan font-size="6" x="19.675781" y="-0.703125" style="font-family: 'Arial'; fill: #222222">i</tspan>
+      <tspan font-size="6" x="21.008789" y="-0.703125" style="font-family: 'Arial'; fill: #222222">o</tspan>
+      <tspan font-size="6" x="24.345703" y="-0.703125" style="font-family: 'Arial'; fill: #222222">n</tspan>
+      <tspan font-size="6" x="27.682617" y="-0.703125" style="font-family: 'Arial'; fill: #222222">a</tspan>
+      <tspan font-size="6" x="31.019531" y="-0.703125" style="font-family: 'Arial'; fill: #222222">l</tspan>
+      <tspan font-size="6" x="32.352539" y="-0.703125" style="font-family: 'Arial'; fill: #222222">-</tspan>
+      <tspan font-size="6" x="34.350586" y="-0.703125" style="font-family: 'Arial'; fill: #222222">h</tspan>
+      <tspan font-size="6" x="37.6875" y="-0.703125" style="font-family: 'Arial'; fill: #222222">a</tspan>
+      <tspan font-size="6" x="41.024414" y="-0.703125" style="font-family: 'Arial'; fill: #222222">z</tspan>
+      <tspan font-size="6" x="44.024414" y="-0.703125" style="font-family: 'Arial'; fill: #222222">a</tspan>
+      <tspan font-size="6" x="47.361328" y="-0.703125" style="font-family: 'Arial'; fill: #222222">r</tspan>
+      <tspan font-size="6" x="49.359375" y="-0.703125" style="font-family: 'Arial'; fill: #222222">d</tspan>
+      <tspan font-size="6" x="52.696289" y="-0.703125" style="font-family: 'Arial'; fill: #222222">s</tspan>
+      <tspan font-size="6" x="55.696289" y="-0.703125" style="font-family: 'Arial'; fill: #222222"> </tspan>
+      <tspan font-size="6" x="57.363281" y="-0.703125" style="font-family: 'Arial'; fill: #222222">t</tspan>
+      <tspan font-size="6" x="59.030273" y="-0.703125" style="font-family: 'Arial'; fill: #222222">e</tspan>
+      <tspan font-size="6" x="62.367188" y="-0.703125" style="font-family: 'Arial'; fill: #222222">s</tspan>
+      <tspan font-size="6" x="65.367188" y="-0.703125" style="font-family: 'Arial'; fill: #222222">t</tspan>
+      <tspan font-size="6" x="67.03418" y="-0.703125" style="font-family: 'Arial'; fill: #222222"> </tspan>
+      <tspan font-size="6" x="68.701172" y="-0.703125" style="font-style: italic; font-family: 'Arial'; fill: #222222">P</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="ph:dataset:NHANES_III">
+    <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #222222" x="127.150145" y="32.604442" transform="rotate(-0 127.150145 32.604442)">NHANES III</text>
+   </g>
+   <g id="ph:dataset:NHANES_IV">
+    <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #222222" x="127.150145" y="62.368222" transform="rotate(-0 127.150145 62.368222)">NHANES IV</text>
+   </g>
+   <g id="ph:title">
+    <text font-size="6" style="font-weight: 700; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="11.905512" y="7.759843" transform="rotate(-0 11.905512 7.759843)">Blood chemistry</text>
+   </g>
+   <g id="ph:label:NHANES_III:phenoage:original">
+    <g id="text_1">
+     <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="176.107408" y="29.058832" transform="rotate(-0 176.107408 29.058832)">1.7 × 10</text>
+    </g>
+    <g id="text_2">
+     <text font-size="5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="196.38772" y="26.908832" transform="rotate(-0 196.38772 26.908832)">−19</text>
+    </g>
+   </g>
+   <g id="ph:label:NHANES_III:phenoage:monotone">
+    <g id="text_3">
+     <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="235.634967" y="29.058832" transform="rotate(-0 235.634967 29.058832)">1.0 × 10</text>
+    </g>
+    <g id="text_4">
+     <text font-size="5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="255.915279" y="26.908832" transform="rotate(-0 255.915279 26.908832)">−17</text>
+    </g>
+   </g>
+   <g id="ph:label:NHANES_III:phenoage:age_blend">
+    <g id="text_5">
+     <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="295.162526" y="29.058832" transform="rotate(-0 295.162526 29.058832)">1.7 × 10</text>
+    </g>
+    <g id="text_6">
+     <text font-size="5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="315.442838" y="26.908832" transform="rotate(-0 315.442838 26.908832)">−19</text>
+    </g>
+   </g>
+   <g id="ph:label:NHANES_IV:phenoage:original">
+    <g id="text_7">
+     <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="177.497642" y="48.89393" transform="rotate(-0 177.497642 48.89393)">4.2 × 10</text>
+    </g>
+    <g id="text_8">
+     <text font-size="5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="197.777955" y="46.74393" transform="rotate(-0 197.777955 46.74393)">−4</text>
+    </g>
+   </g>
+   <g id="ph:label:NHANES_IV:phenoage:monotone">
+    <g id="text_9">
+     <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="235.634967" y="48.901352" transform="rotate(-0 235.634967 48.901352)">1.2 × 10</text>
+    </g>
+    <g id="text_10">
+     <text font-size="5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="255.915279" y="46.751352" transform="rotate(-0 255.915279 46.751352)">−26</text>
+    </g>
+   </g>
+   <g id="ph:label:NHANES_IV:phenoage:age_blend">
+    <g id="text_11">
+     <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="296.55276" y="48.89393" transform="rotate(-0 296.55276 48.89393)">4.2 × 10</text>
+    </g>
+    <g id="text_12">
+     <text font-size="5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="316.833073" y="46.74393" transform="rotate(-0 316.833073 46.74393)">−4</text>
+    </g>
+   </g>
+   <g id="ph:label:NHANES_IV:linage2:original">
+    <g id="text_13">
+     <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="177.497642" y="78.633373" transform="rotate(-0 177.497642 78.633373)">1.3 × 10</text>
+    </g>
+    <g id="text_14">
+     <text font-size="5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="197.777955" y="76.483373" transform="rotate(-0 197.777955 76.483373)">−7</text>
+    </g>
+   </g>
+   <g id="ph:label:NHANES_IV:linage2:monotone">
+    <g id="text_15">
+     <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="235.634967" y="78.665131" transform="rotate(-0 235.634967 78.665131)">6.1 × 10</text>
+    </g>
+    <g id="text_16">
+     <text font-size="5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="255.915279" y="76.515131" transform="rotate(-0 255.915279 76.515131)">−34</text>
+    </g>
+   </g>
+   <g id="ph:label:NHANES_IV:linage2:age_blend">
+    <g id="text_17">
+     <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="296.55276" y="78.633373" transform="rotate(-0 296.55276 78.633373)">1.3 × 10</text>
+    </g>
+    <g id="text_18">
+     <text font-size="5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="316.833073" y="76.483373" transform="rotate(-0 316.833073 76.483373)">−7</text>
+    </g>
+   </g>
+   <g id="ph:q_marker:NHANES_III:phenoage:original">
+    <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #ffffff" x="220.818898" y="26.96478" transform="rotate(-0 220.818898 26.96478)">†</text>
+   </g>
+   <g id="ph:q_marker:NHANES_III:phenoage:monotone">
+    <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #ffffff" x="280.346457" y="26.96478" transform="rotate(-0 280.346457 26.96478)">†</text>
+   </g>
+   <g id="ph:q_marker:NHANES_III:phenoage:age_blend">
+    <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end" x="339.874016" y="26.96478" transform="rotate(-0 339.874016 26.96478)">†</text>
+   </g>
+   <g id="ph:label:NHANES_III:kdm:original">
+    <!-- $0.576$ -->
+    <g transform="translate(185.853406 37.565072)">
+     <text>
+      <tspan font-size="5.5" x="0" y="-0.046875" style="font-family: 'Arial'">0</tspan>
+      <tspan font-size="5.5" x="3.058838" y="-0.046875" style="font-family: 'Arial'">.</tspan>
+      <tspan font-size="5.5" x="4.586914" y="-0.046875" style="font-family: 'Arial'">5</tspan>
+      <tspan font-size="5.5" x="7.645752" y="-0.046875" style="font-family: 'Arial'">7</tspan>
+      <tspan font-size="5.5" x="10.70459" y="-0.046875" style="font-family: 'Arial'">6</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="ph:q_marker:NHANES_III:kdm:monotone">
+    <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end" x="280.346457" y="36.88604" transform="rotate(-0 280.346457 36.88604)">†</text>
+   </g>
+   <g id="ph:label:NHANES_III:kdm:monotone">
+    <!-- $0.003$ -->
+    <g transform="translate(243.113248 37.565072)">
+     <text>
+      <tspan font-size="5.5" x="0" y="-0.046875" style="font-family: 'Arial'">0</tspan>
+      <tspan font-size="5.5" x="3.058838" y="-0.046875" style="font-family: 'Arial'">.</tspan>
+      <tspan font-size="5.5" x="4.586914" y="-0.046875" style="font-family: 'Arial'">0</tspan>
+      <tspan font-size="5.5" x="7.645752" y="-0.046875" style="font-family: 'Arial'">0</tspan>
+      <tspan font-size="5.5" x="10.70459" y="-0.046875" style="font-family: 'Arial'">3</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="ph:label:NHANES_III:kdm:age_blend">
+    <!-- $0.576$ -->
+    <g transform="translate(304.908524 37.565072)">
+     <text>
+      <tspan font-size="5.5" x="0" y="-0.046875" style="font-family: 'Arial'">0</tspan>
+      <tspan font-size="5.5" x="3.058838" y="-0.046875" style="font-family: 'Arial'">.</tspan>
+      <tspan font-size="5.5" x="4.586914" y="-0.046875" style="font-family: 'Arial'">5</tspan>
+      <tspan font-size="5.5" x="7.645752" y="-0.046875" style="font-family: 'Arial'">7</tspan>
+      <tspan font-size="5.5" x="10.70459" y="-0.046875" style="font-family: 'Arial'">6</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="ph:q_marker:NHANES_IV:phenoage:original">
+    <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #ffffff" x="220.818898" y="46.8073" transform="rotate(-0 220.818898 46.8073)">†</text>
+   </g>
+   <g id="ph:q_marker:NHANES_IV:phenoage:monotone">
+    <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #ffffff" x="280.346457" y="46.8073" transform="rotate(-0 280.346457 46.8073)">†</text>
+   </g>
+   <g id="ph:q_marker:NHANES_IV:phenoage:age_blend">
+    <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end" x="339.874016" y="46.8073" transform="rotate(-0 339.874016 46.8073)">†</text>
+   </g>
+   <g id="ph:label:NHANES_IV:kdm:original">
+    <!-- $0.831$ -->
+    <g transform="translate(185.853406 57.407592)">
+     <text>
+      <tspan font-size="5.5" x="0" y="-0.046875" style="font-family: 'Arial'">0</tspan>
+      <tspan font-size="5.5" x="3.058838" y="-0.046875" style="font-family: 'Arial'">.</tspan>
+      <tspan font-size="5.5" x="4.586914" y="-0.046875" style="font-family: 'Arial'">8</tspan>
+      <tspan font-size="5.5" x="7.645752" y="-0.046875" style="font-family: 'Arial'">3</tspan>
+      <tspan font-size="5.5" x="10.70459" y="-0.046875" style="font-family: 'Arial'">1</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="ph:label:NHANES_IV:kdm:monotone">
+    <!-- $0.402$ -->
+    <g transform="translate(245.380965 57.407592)">
+     <text>
+      <tspan font-size="5.5" x="0" y="-0.046875" style="font-family: 'Arial'">0</tspan>
+      <tspan font-size="5.5" x="3.058838" y="-0.046875" style="font-family: 'Arial'">.</tspan>
+      <tspan font-size="5.5" x="4.586914" y="-0.046875" style="font-family: 'Arial'">4</tspan>
+      <tspan font-size="5.5" x="7.645752" y="-0.046875" style="font-family: 'Arial'">0</tspan>
+      <tspan font-size="5.5" x="10.70459" y="-0.046875" style="font-family: 'Arial'">2</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="ph:label:NHANES_IV:kdm:age_blend">
+    <!-- $0.831$ -->
+    <g transform="translate(304.908524 57.407592)">
+     <text>
+      <tspan font-size="5.5" x="0" y="-0.046875" style="font-family: 'Arial'">0</tspan>
+      <tspan font-size="5.5" x="3.058838" y="-0.046875" style="font-family: 'Arial'">.</tspan>
+      <tspan font-size="5.5" x="4.586914" y="-0.046875" style="font-family: 'Arial'">8</tspan>
+      <tspan font-size="5.5" x="7.645752" y="-0.046875" style="font-family: 'Arial'">3</tspan>
+      <tspan font-size="5.5" x="10.70459" y="-0.046875" style="font-family: 'Arial'">1</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="ph:p_marker:NHANES_IV:hd:original">
+    <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end" x="220.818898" y="66.64982" transform="rotate(-0 220.818898 66.64982)">*</text>
+   </g>
+   <g id="ph:label:NHANES_IV:hd:original">
+    <!-- $0.010$ -->
+    <g transform="translate(183.585689 67.328852)">
+     <text>
+      <tspan font-size="5.5" x="0" y="-0.046875" style="font-family: 'Arial'">0</tspan>
+      <tspan font-size="5.5" x="3.058838" y="-0.046875" style="font-family: 'Arial'">.</tspan>
+      <tspan font-size="5.5" x="4.586914" y="-0.046875" style="font-family: 'Arial'">0</tspan>
+      <tspan font-size="5.5" x="7.645752" y="-0.046875" style="font-family: 'Arial'">1</tspan>
+      <tspan font-size="5.5" x="10.70459" y="-0.046875" style="font-family: 'Arial'">0</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="ph:label:NHANES_IV:hd:monotone">
+    <!-- $0.082$ -->
+    <g transform="translate(245.380965 67.328852)">
+     <text>
+      <tspan font-size="5.5" x="0" y="-0.046875" style="font-family: 'Arial'">0</tspan>
+      <tspan font-size="5.5" x="3.058838" y="-0.046875" style="font-family: 'Arial'">.</tspan>
+      <tspan font-size="5.5" x="4.586914" y="-0.046875" style="font-family: 'Arial'">0</tspan>
+      <tspan font-size="5.5" x="7.645752" y="-0.046875" style="font-family: 'Arial'">8</tspan>
+      <tspan font-size="5.5" x="10.70459" y="-0.046875" style="font-family: 'Arial'">2</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="ph:p_marker:NHANES_IV:hd:age_blend">
+    <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end" x="339.874016" y="66.64982" transform="rotate(-0 339.874016 66.64982)">*</text>
+   </g>
+   <g id="ph:label:NHANES_IV:hd:age_blend">
+    <!-- $0.010$ -->
+    <g transform="translate(302.640807 67.328852)">
+     <text>
+      <tspan font-size="5.5" x="0" y="-0.046875" style="font-family: 'Arial'">0</tspan>
+      <tspan font-size="5.5" x="3.058838" y="-0.046875" style="font-family: 'Arial'">.</tspan>
+      <tspan font-size="5.5" x="4.586914" y="-0.046875" style="font-family: 'Arial'">0</tspan>
+      <tspan font-size="5.5" x="7.645752" y="-0.046875" style="font-family: 'Arial'">1</tspan>
+      <tspan font-size="5.5" x="10.70459" y="-0.046875" style="font-family: 'Arial'">0</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="ph:q_marker:NHANES_IV:linage2:original">
+    <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #ffffff" x="220.818898" y="76.57108" transform="rotate(-0 220.818898 76.57108)">†</text>
+   </g>
+   <g id="ph:q_marker:NHANES_IV:linage2:monotone">
+    <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #ffffff" x="280.346457" y="76.57108" transform="rotate(-0 280.346457 76.57108)">†</text>
+   </g>
+   <g id="ph:q_marker:NHANES_IV:linage2:age_blend">
+    <text font-size="5.5" style="font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end" x="339.874016" y="76.57108" transform="rotate(-0 339.874016 76.57108)">†</text>
+   </g>
+   <g id="ph:dataset_bracket:NHANES_III:spine">
+    <path d="M 129.984791 22.450394
+L 129.984791 39.911811
+" style="fill: none; stroke: #777777; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="ph:dataset_bracket:NHANES_III:top">
+    <path d="M 129.984791 22.450394
+L 132.252507 22.450394
+" style="fill: none; stroke: #777777; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="ph:dataset_bracket:NHANES_III:bottom">
+    <path d="M 129.984791 39.911811
+L 132.252507 39.911811
+" style="fill: none; stroke: #777777; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="ph:dataset_bracket:NHANES_IV:spine">
+    <path d="M 129.984791 42.292913
+L 129.984791 79.59685
+" style="fill: none; stroke: #777777; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="ph:dataset_bracket:NHANES_IV:top">
+    <path d="M 129.984791 42.292913
+L 132.252507 42.292913
+" style="fill: none; stroke: #777777; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="ph:dataset_bracket:NHANES_IV:bottom">
+    <path d="M 129.984791 79.59685
+L 132.252507 79.59685
+" style="fill: none; stroke: #777777; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="ph:dataset_separator:2">
+    <path d="M 162.992126 41.102362
+L 341.574803 41.102362
+" clip-path="url(#pe7189532d7)" style="fill: none; stroke: #555555; stroke-width: 0.55; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe7189532d7">
+   <rect x="162.992126" y="21.259843" width="178.582677" height="59.527559"/>
+  </clipPath>
+ </defs>
+</svg>

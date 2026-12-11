@@ -1,0 +1,397 @@
+dataset,modality,clock,method,dose,dose_label,HR,p,C,hr_estimator
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,log1p,0.0,log1p iterations,0.98541698592703,0.8918681256977282,0.5047468502154318,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,log1p,1.0,log1p iterations,1.0139287623123665,0.8869137345641444,0.5047468502154318,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,log1p,2.0,log1p iterations,0.9935003938349416,0.9418722065168528,0.5047468502154318,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,log1p,3.0,log1p iterations,0.972340211034366,0.7302508919679638,0.5047468502154318,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,log1p,4.0,log1p iterations,0.956988154330301,0.5410666147753626,0.5047468502154318,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,log1p,5.0,log1p iterations,0.9477038871309924,0.3919052974190314,0.5047468502154318,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,log1p,7.0,log1p iterations,0.9398598743523284,0.2082219862204318,0.5047468502154318,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,log1p,10.0,log1p iterations,0.9370488788652188,0.0936993177396244,0.5047468502154318,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,log1p,15.0,log1p iterations,0.936413972463807,0.035128361437472,0.5047468502154318,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,log1p,20.0,log1p iterations,0.936565288898578,0.0174124026099682,0.5047468502154318,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,log1p,30.0,log1p iterations,0.9372561344511,0.0069393107503041,0.5047468502154318,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,log1p,40.0,log1p iterations,0.9379294756317696,0.0040238959149617,0.5047468502154318,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,log1p,50.0,log1p iterations,0.9384542314254944,0.0028549566295545,0.5047468502154318,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,log1p,75.0,log1p iterations,0.9392380206816716,0.0018042542636937,0.5047468502154318,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,log1p,100.0,log1p iterations,0.9396183563620324,0.0014474373115948,0.5047468502154318,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,age_blend,0.0,age-blend weight w,0.98541698592703,0.8918681256977283,0.5047468502154318,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,age_blend,0.1,age-blend weight w,0.9840323565003,0.8918681256977266,0.5054114675965475,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,age_blend,0.2,age-blend weight w,0.9822512226427949,0.8918681256977292,0.5057277297743918,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,age_blend,0.3,age-blend weight w,0.9799033602465496,0.8918681256977248,0.5063334126906326,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,age_blend,0.4,age-blend weight w,0.9767070598274432,0.8918681256977335,0.5065924909322616,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,age_blend,0.5,age-blend weight w,0.9721593880008929,0.8918681256977417,0.5072016749058216,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,age_blend,0.6,age-blend weight w,0.9652648469853322,0.8918681256977268,0.5076323049560968,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,age_blend,0.7,age-blend weight w,0.9537346828780344,0.8918681256977493,0.5083605248785134,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,age_blend,0.8,age-blend weight w,0.9308727395789796,0.8918681256977882,0.508829666559301,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,age_blend,0.85,age-blend weight w,0.9084567977290215,0.8918681256977672,0.5089720428902862,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,age_blend,0.9,age-blend weight w,0.8651360522033008,0.8918681256977677,0.509131924507868,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,age_blend,0.925,age-blend weight w,0.8238364203761931,0.8918681256977864,0.5092007786351478,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,age_blend,0.95,age-blend weight w,0.7470176886439331,0.8918681256976292,0.5091494297944646,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,age_blend,0.97,age-blend weight w,0.6141621374095271,0.8918681256984906,0.5091062500875264,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,age_blend,0.98,age-blend weight w,0.4807945282088848,0.8918681256953209,0.5091085841257393,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,age_blend,0.99,age-blend weight w,0.230659193431738,0.8918681256968555,0.5091085841257393,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,age_blend,0.995,age-blend weight w,0.0530859617954946,0.8918681257276913,0.5091085841257393,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen1_years,age_blend,0.999,age-blend weight w,0.204380976775225,0.9882376281672862,0.5091085841257393,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,log1p,0.0,log1p iterations,1.1748608839132777,0.0208793316355458,0.5306406701490517,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,log1p,1.0,log1p iterations,1.1813097085831052,0.0243433684652084,0.5306406701490517,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,log1p,2.0,log1p iterations,1.1798769033392515,0.0287711741559213,0.5306406701490517,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,log1p,3.0,log1p iterations,1.1786633538553175,0.0324693796252023,0.5306406701490517,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,log1p,4.0,log1p iterations,1.1782222971340497,0.0355326290150812,0.5306406701490517,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,log1p,5.0,log1p iterations,1.1784669733498294,0.0381232652243076,0.5306406701490517,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,log1p,7.0,log1p iterations,1.1805653673577785,0.0423019253871346,0.5306406701490517,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,log1p,10.0,log1p iterations,1.1866964708510983,0.0468638138074757,0.5306406701490517,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,log1p,15.0,log1p iterations,1.2026066238617266,0.0515660892241314,0.5306406701490517,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,log1p,20.0,log1p iterations,1.2236481393641874,0.0542478065795047,0.5306406701490517,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,log1p,30.0,log1p iterations,1.2766469599162646,0.0570241181860722,0.5306406701490517,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,log1p,40.0,log1p iterations,1.3402473106077573,0.0584825675586868,0.5306406701490517,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,log1p,50.0,log1p iterations,1.411994328374831,0.0594226830486177,0.5306406701490517,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,log1p,75.0,log1p iterations,1.6217413265230518,0.0606464134529016,0.5306406701490517,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,log1p,100.0,log1p iterations,1.8724203118043108,0.0613142730842097,0.5306406701490517,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.0,age-blend weight w,1.1748608839132777,0.0208793316355458,0.5306406701490517,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.1,age-blend weight w,1.1888919272116667,0.0208793316355458,0.5285721287828924,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.2,age-blend weight w,1.2082847549916849,0.0208793316355458,0.5264668263148804,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.3,age-blend weight w,1.2357418610256117,0.0208793316355461,0.524202809248393,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.4,age-blend weight w,1.2759652548537714,0.0208793316355473,0.5222317139776212,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.5,age-blend weight w,1.3379426676636446,0.0208793316355461,0.5197658026057203,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.6,age-blend weight w,1.4413128969733129,0.0208793316355484,0.5176219885071959,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.7,age-blend weight w,1.6386949062358096,0.0208793316355432,0.515827113121496,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.8,age-blend weight w,2.131459985803612,0.0208793316355479,0.5140322377357962,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.85,age-blend weight w,2.7806043434602463,0.0208793316355654,0.5129807535208967,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.9,age-blend weight w,4.745493721491098,0.0208793316355553,0.5117192058668385,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.925,age-blend weight w,8.109807445685757,0.0208793316356581,0.5112138865937513,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.95,age-blend weight w,23.715774085071136,0.020879331635387,0.5106677216519389,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.97,age-blend weight w,6.457357664975103,0.4351100683227032,0.5104739964802704,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.98,age-blend weight w,16.573591024799843,0.4351100683319343,0.5104739964802704,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.99,age-blend weight w,6.276539405480111,0.8016674092787477,0.5104763305184833,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.995,age-blend weight w,39.65988487501141,0.8016674091949282,0.5104763305184833,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.999,age-blend weight w,100806376.66490304,0.8016674106633308,0.5104763305184833,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,log1p,0.0,log1p iterations,1.0076215317993436,0.9404954779878556,0.504336059489966,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,log1p,1.0,log1p iterations,1.0551750896829974,0.5708559760470728,0.504336059489966,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,log1p,2.0,log1p iterations,1.0656143637374116,0.4892790452715279,0.504336059489966,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,log1p,3.0,log1p iterations,1.0705387032367344,0.4595474440121614,0.504336059489966,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,log1p,4.0,log1p iterations,1.074295274247696,0.4476850930112439,0.504336059489966,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,log1p,5.0,log1p iterations,1.077936927359544,0.4440069829546939,0.504336059489966,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,log1p,7.0,log1p iterations,1.0860557096126873,0.4467604988015725,0.504336059489966,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,log1p,10.0,log1p iterations,1.100861322131591,0.4574949497007066,0.504336059489966,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,log1p,15.0,log1p iterations,1.1314093224043236,0.4699578485748235,0.504336059489966,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,log1p,20.0,log1p iterations,1.166811904546943,0.4743033881986102,0.504336059489966,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,log1p,30.0,log1p iterations,1.2463298980531412,0.4756817484869511,0.504336059489966,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,log1p,40.0,log1p iterations,1.334625520641341,0.4756350564076597,0.504336059489966,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,log1p,50.0,log1p iterations,1.4305664047504263,0.4757148182218323,0.504336059489966,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,log1p,75.0,log1p iterations,1.70528286257478,0.4758493626988568,0.504336059489966,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,log1p,100.0,log1p iterations,2.0352189776008647,0.4759912885772144,0.504336059489966,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,age_blend,0.0,age-blend weight w,1.0076215317993436,0.9404954779878556,0.504336059489966,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,age_blend,0.1,age-blend weight w,1.008338738531266,0.940495477987855,0.5048291250624355,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,age_blend,0.2,age-blend weight w,1.0092676244618233,0.9404954779878548,0.5056997213158374,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,age_blend,0.3,age-blend weight w,1.0105007844178684,0.94049547798786,0.5061443555953898,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,age_blend,0.4,age-blend weight w,1.0121925344182077,0.9404954779878574,0.506609996218858,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,age_blend,0.5,age-blend weight w,1.0146210247075191,0.940495477987851,0.5069881104093437,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,age_blend,0.6,age-blend weight w,1.0183444355706677,0.940495477987868,0.507664981491077,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,age_blend,0.7,age-blend weight w,1.024673555712784,0.940495477987858,0.5083535227638747,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,age_blend,0.8,age-blend weight w,1.0375890223461064,0.9404954779878352,0.5089346982788803,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,age_blend,0.85,age-blend weight w,1.0507361254454597,0.9404954779878892,0.5091587659473161,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,age_blend,0.9,age-blend weight w,1.077601211040771,0.940495477987848,0.5092649646860018,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,age_blend,0.925,age-blend weight w,1.1051879896299808,0.9404954779879686,0.5092684657433212,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,age_blend,0.95,age-blend weight w,1.162534396012708,0.9404954779878504,0.5093653283291554,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,age_blend,0.97,age-blend weight w,1.2863558519917064,0.9404954779872148,0.5092474593994053,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,age_blend,0.98,age-blend weight w,1.4598667048187284,0.9404954779871256,0.5092462923802988,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,age_blend,0.99,age-blend weight w,2.1339288896504938,0.940495477986508,0.5092462923802988,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,age_blend,0.995,age-blend weight w,4.559542514503074,0.9404954779878114,0.5092462923802988,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen1_years,age_blend,0.999,age-blend weight w,12.745399950075972,0.980051872164249,0.5092462923802988,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,log1p,0.0,log1p iterations,1.2310705338488437,0.0017864711475717,0.5376649581506948,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,log1p,1.0,log1p iterations,1.2467802198651494,0.0023098657175722,0.5376649581506948,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,log1p,2.0,log1p iterations,1.2509725009238777,0.0028797283511386,0.5376649581506948,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,log1p,3.0,log1p iterations,1.2542672145641731,0.0034018197125477,0.5376649581506948,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,log1p,4.0,log1p iterations,1.2578750486125037,0.0038871751597605,0.5376649581506948,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,log1p,5.0,log1p iterations,1.2619529799333926,0.0043451146890942,0.5376649581506948,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,log1p,7.0,log1p iterations,1.2714042125382383,0.005192635823239,0.5376649581506948,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,log1p,10.0,log1p iterations,1.288215922571836,0.0062815248788605,0.5376649581506948,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,log1p,15.0,log1p iterations,1.3206576889731376,0.0076605315707559,0.5376649581506948,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,log1p,20.0,log1p iterations,1.3566396188933674,0.0085962195970237,0.5376649581506948,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,log1p,30.0,log1p iterations,1.4351041659468409,0.0097099176457341,0.5376649581506948,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,log1p,40.0,log1p iterations,1.519897593675236,0.0103249874717903,0.5376649581506948,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,log1p,50.0,log1p iterations,1.609829723198565,0.0107258805232307,0.5376649581506948,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,log1p,75.0,log1p iterations,1.8568173605292195,0.0112994693170209,0.5376649581506948,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,log1p,100.0,log1p iterations,2.13820522885652,0.011607566291752,0.5376649581506948,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.0,age-blend weight w,1.2310705338488437,0.0017864711475717,0.5376649581506948,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.1,age-blend weight w,1.2493696673726102,0.0017864711475718,0.5356150890902386,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.2,age-blend weight w,1.274964233104917,0.0017864711475718,0.5334642728770755,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.3,age-blend weight w,1.311653663714872,0.0017864711475718,0.5309225052632561,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.4,age-blend weight w,1.3661370478991477,0.0017864711475717,0.5282173549745356,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.5,age-blend weight w,1.451446188725981,0.0017864711475718,0.5251772702022678,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.6,age-blend weight w,1.5967664666509085,0.001786471147572,0.5221010078377003,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.7,age-blend weight w,1.8832649001813164,0.0017864711475718,0.5192674854472717,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.8,age-blend weight w,2.6423601209524525,0.0017864711475735,0.5164374641141625,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.85,age-blend weight w,3.7225701320260303,0.0017864711475739,0.5145317219133512,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.9,age-blend weight w,7.416835043987105,0.0017864711475739,0.5129679163107258,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.925,age-blend weight w,14.80466453316833,0.0017864711475649,0.5119887872804254,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.95,age-blend weight w,59.10444435250789,0.0017854821098809,0.5112488971669444,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.97,age-blend weight w,11.55358836126922,0.2902636168544862,0.5107844235625826,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.98,age-blend weight w,4.848246750512439,0.6553252585822096,0.5107435778938573,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.99,age-blend weight w,11.230173181396925,0.7340390113761095,0.510748245970283,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.995,age-blend weight w,127.31464283448298,0.7340390113485821,0.510748245970283,cox_newton_raphson
+MESA_e1_proteome_T2D,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.999,age-blend weight w,34748375063.027054,0.7340390108658351,0.510748245970283,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,log1p,0.0,log1p iterations,1.6876799348853668,0.0196782721419502,0.7049076127898217,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,log1p,1.0,log1p iterations,2.039128393883744,0.0187988689201554,0.7049076127898217,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,log1p,2.0,log1p iterations,2.2110502870079567,0.0212923044767258,0.7049076127898217,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,log1p,3.0,log1p iterations,2.3600513244484653,0.022751703094896,0.7049076127898217,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,log1p,4.0,log1p iterations,2.5142376919700467,0.0236424098524585,0.7049076127898217,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,log1p,5.0,log1p iterations,2.682557349040539,0.0242369830386466,0.7049076127898217,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,log1p,7.0,log1p iterations,3.075868135956184,0.0249675301737203,0.7049076127898217,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,log1p,10.0,log1p iterations,3.8337862608020736,0.025551295723668,0.7049076127898217,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,log1p,15.0,log1p iterations,5.659370919288631,0.0260291936176598,0.7049076127898217,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,log1p,20.0,log1p iterations,8.465331352527297,0.0262494344647798,0.7049076127898217,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,log1p,30.0,log1p iterations,19.23106760858936,0.026486919687965,0.7049076127898217,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,log1p,40.0,log1p iterations,44.1939904520023,0.0266058060871563,0.7049076127898217,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,log1p,50.0,log1p iterations,102.38258122818256,0.0266773819045531,0.7049076127898217,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,log1p,75.0,log1p iterations,857.7180990826071,0.0267715811935799,0.7049076127898217,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,log1p,100.0,log1p iterations,7358.204458662241,0.0268188589477938,0.7049076127898217,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,age_blend,0.0,age-blend weight w,1.6876799348853666,0.0196782721419501,0.7049076127898217,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,age_blend,0.1,age-blend weight w,1.7743505641930843,0.019678272141949,0.7089907508161044,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,age_blend,0.2,age-blend weight w,1.892620705619645,0.0196782721419462,0.7122499372227338,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,age_blend,0.3,age-blend weight w,2.061029552643743,0.0196782721419521,0.7143686699589855,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,age_blend,0.4,age-blend weight w,2.3154101422576763,0.0196782721419493,0.7164717083786725,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,age_blend,0.5,age-blend weight w,2.7341961750325248,0.0196782721419495,0.7173139700343183,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,age_blend,0.6,age-blend weight w,3.523237314921673,0.0196782721419478,0.7169582321921821,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,age_blend,0.7,age-blend weight w,5.405839880175916,0.0196782721419641,0.7151324600318072,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,age_blend,0.8,age-blend weight w,12.830818101749651,0.0196782721419554,0.7124173432660919,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,age_blend,0.85,age-blend weight w,30.576369295906574,0.0196782721419458,0.711130409307776,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,age_blend,0.9,age-blend weight w,174.32273158194522,0.0196783343544045,0.7091372311040428,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,age_blend,0.925,age-blend weight w,9.453310570303993,0.4690782799529275,0.7081275634050389,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,age_blend,0.95,age-blend weight w,29.4019468626041,0.4690782799558443,0.7075102536201557,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,age_blend,0.97,age-blend weight w,6.162546331995269,0.81901416298622,0.7071492843391647,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,age_blend,0.98,age-blend weight w,15.359532770514042,0.8190141629936328,0.7071440529003097,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,age_blend,0.99,age-blend weight w,237.84791532637288,0.8190141630098307,0.7071440529003097,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,age_blend,0.995,age-blend weight w,57041.74342509682,0.8190141629860415,0.7071440529003097,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen1_years,age_blend,0.999,age-blend weight w,6.243980711732624e+23,0.8190141657118751,0.7071440529003097,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,log1p,0.0,log1p iterations,1.725754485701395,6.723194464218871e-05,0.7241697706537206,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,log1p,1.0,log1p iterations,1.9879255233122517,0.0001167103079544,0.7241697706537206,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,log1p,2.0,log1p iterations,2.1200354003545634,0.0001969558686864,0.7241697706537206,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,log1p,3.0,log1p iterations,2.2084677063242064,0.000277867148195,0.7241697706537206,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,log1p,4.0,log1p iterations,2.277831602723465,0.000350635655962,0.7241697706537206,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,log1p,5.0,log1p iterations,2.337670771251003,0.0004136403871273,0.7241697706537206,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,log1p,7.0,log1p iterations,2.445103320526153,0.0005138288370093,0.7241697706537206,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,log1p,10.0,log1p iterations,2.601652895701091,0.0006180968674321,0.7241697706537206,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,log1p,15.0,log1p iterations,2.895075918070058,0.0007242157698464,0.7241697706537206,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,log1p,20.0,log1p iterations,3.2592384828691534,0.0007867646015232,0.7241697706537206,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,log1p,30.0,log1p iterations,4.270093081132407,0.0008579235807656,0.7241697706537206,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,log1p,40.0,log1p iterations,5.776590722831849,0.0008968351360927,0.7241697706537206,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,log1p,50.0,log1p iterations,7.972869782483434,0.0009213118926861,0.7241697706537206,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,log1p,75.0,log1p iterations,18.69637758217763,0.0009553061712196,0.7241697706537206,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,log1p,100.0,log1p iterations,45.27798359764533,0.0009733117925681,0.7241697706537206,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.0,age-blend weight w,1.725754485701395,6.723194464218871e-05,0.7241697706537206,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.1,age-blend weight w,1.7962195437460495,6.723194464217439e-05,0.7292887335732819,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.2,age-blend weight w,1.897014269591771,6.723194464217155e-05,0.7340284171758601,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.3,age-blend weight w,2.046576708359084,6.723194464217242e-05,0.7380200050221813,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.4,age-blend weight w,2.280581650378545,6.723194464218347e-05,0.7406409558885075,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.5,age-blend weight w,2.677375000633892,6.723194464219668e-05,0.7405572528668285,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.6,age-blend weight w,3.4440419957180386,6.723194464219813e-05,0.7383338913534778,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.7,age-blend weight w,5.317800781203487,6.723194464217758e-05,0.732929815016322,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.8,age-blend weight w,12.950376388247662,6.723194464221389e-05,0.7250355737842136,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.85,age-blend weight w,31.852272743133017,6.729998606449692e-05,0.7203115844982004,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.9,age-blend weight w,194.5910864082045,6.729996584261049e-05,0.7151638486649368,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.925,age-blend weight w,16.459445630690055,0.1619072847691836,0.712856784129907,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.95,age-blend weight w,4.1221664316356055,0.6559956514856567,0.7105130995228928,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.97,age-blend weight w,10.775649090186718,0.6559956514854626,0.7094511174353394,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.98,age-blend weight w,35.82928204860025,0.6559956514985363,0.7091686197371725,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.99,age-blend weight w,1317.6973344448295,0.6559956514912599,0.7091738511760275,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.995,age-blend weight w,1782849.355796573,0.6559956516063767,0.7091738511760275,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Conventional_gen2_loghaz,age_blend,0.999,age-blend weight w,2.0037762294866968e+31,0.6559956525956259,0.7091738511760275,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,log1p,0.0,log1p iterations,1.5505632754561574,0.040109369598913,0.6955276429229095,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,log1p,1.0,log1p iterations,1.6597198483881,0.0722578930326981,0.6955276429229095,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,log1p,2.0,log1p iterations,1.7033267876528493,0.0864255839871147,0.6955276429229095,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,log1p,3.0,log1p iterations,1.748552531434597,0.0931713105266135,0.6955276429229095,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,log1p,4.0,log1p iterations,1.800142607758505,0.0969789243363446,0.6955276429229095,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,log1p,5.0,log1p iterations,1.859319124217074,0.0993987326615326,0.6955276429229095,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,log1p,7.0,log1p iterations,2.002072497459193,0.1022858524193113,0.6955276429229095,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,log1p,10.0,log1p iterations,2.2805429930663084,0.10445220803182,0.6955276429229095,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,log1p,15.0,log1p iterations,2.92976401538135,0.1061957160981211,0.6955276429229095,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,log1p,20.0,log1p iterations,3.855395573106853,0.1070815350718483,0.6955276429229095,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,log1p,30.0,log1p iterations,6.911639668169125,0.1079085267632657,0.6955276429229095,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,log1p,40.0,log1p iterations,12.653625005208063,0.1083366554629816,0.6955276429229095,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,log1p,50.0,log1p iterations,23.39496974601749,0.1085924372499427,0.6955276429229095,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,log1p,75.0,log1p iterations,110.741736845181,0.1089902294709045,0.6955276429229095,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,log1p,100.0,log1p iterations,531.6203495219814,0.1090999082374147,0.6955276429229095,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,age_blend,0.0,age-blend weight w,1.5505632754561574,0.040109369598913,0.6955276429229095,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,age_blend,0.1,age-blend weight w,1.615660789025828,0.040109369598915,0.7004007282162886,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,age_blend,0.2,age-blend weight w,1.7039661658923262,0.0401093695989186,0.7045806478613877,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,age_blend,0.3,age-blend weight w,1.8285477130733243,0.0401093695989123,0.7085565413911442,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,age_blend,0.4,age-blend weight w,2.014112507003676,0.040109369598911,0.7119098936971625,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,age_blend,0.5,age-blend weight w,2.3132103678849663,0.0401093695989115,0.7137304344186826,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,age_blend,0.6,age-blend weight w,2.858417022034168,0.0401093695989209,0.7141646438436428,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,age_blend,0.7,age-blend weight w,4.088663410733004,0.0401093695989376,0.7128463212521972,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,age_blend,0.8,age-blend weight w,8.430316282995655,0.0401093695989628,0.7115175357830418,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,age_blend,0.85,age-blend weight w,17.447999587869607,0.040109369599016,0.7100684272202227,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,age_blend,0.9,age-blend weight w,75.01545774127428,0.0401094834123529,0.7086873273625178,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,age_blend,0.925,age-blend weight w,6.661642675366524,0.5197593162519873,0.7076881225412237,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,age_blend,0.95,age-blend weight w,17.383147797854043,0.51975931625229,0.7071702100945844,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,age_blend,0.97,age-blend weight w,4.646262464059345,0.8384039194234685,0.7064796601657319,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,age_blend,0.98,age-blend weight w,10.053265865215268,0.8384039194231983,0.706474428726877,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,age_blend,0.99,age-blend weight w,101.854773426216,0.838403919409945,0.706474428726877,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,age_blend,0.995,age-blend weight w,10456.288903227902,0.8384039195170123,0.706474428726877,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen1_years,age_blend,0.999,age-blend weight w,1.290211922056496e+20,0.838403922064996,0.706474428726877,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,log1p,0.0,log1p iterations,1.6604080088687465,0.0001415331818387,0.7145857746714657,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,log1p,1.0,log1p iterations,1.9161166630560955,0.0002549998273115,0.7145857746714657,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,log1p,2.0,log1p iterations,2.057861991031999,0.0004302774943015,0.7145857746714657,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,log1p,3.0,log1p iterations,2.163929235646962,0.0006080902510129,0.7145857746714657,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,log1p,4.0,log1p iterations,2.2550411724763184,0.0007684455539135,0.7145857746714657,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,log1p,5.0,log1p iterations,2.3388592282329097,0.0009073323075859,0.7145857746714657,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,log1p,7.0,log1p iterations,2.4972370364065384,0.0011281847168133,0.7145857746714657,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,log1p,10.0,log1p iterations,2.7310620035309845,0.001358278017113,0.7145857746714657,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,log1p,15.0,log1p iterations,3.1433291642219223,0.0015911708171262,0.7145857746714657,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,log1p,20.0,log1p iterations,3.6041271139625217,0.0017305290242183,0.7145857746714657,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,log1p,30.0,log1p iterations,4.719686286787122,0.0018878371126156,0.7145857746714657,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,log1p,40.0,log1p iterations,6.161674837829594,0.0019739026555021,0.7145857746714657,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,log1p,50.0,log1p iterations,8.022281356950991,0.0020289852255209,0.7145857746714657,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,log1p,75.0,log1p iterations,15.371712206213145,0.0021031871706725,0.7145857746714657,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,log1p,100.0,log1p iterations,29.149441547336338,0.0021420825283061,0.7145857746714657,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.0,age-blend weight w,1.6604080088687465,0.0001415331818387,0.7145857746714657,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.1,age-blend weight w,1.7213315532073334,0.0001415331818387,0.7221373566585754,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.2,age-blend weight w,1.8087021636190483,0.0001415331818387,0.7286661923495438,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.3,age-blend weight w,1.9383934203655675,0.0001415331818387,0.7338923997656316,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.4,age-blend weight w,2.140800149476934,0.0001415331818387,0.7368847827906587,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.5,age-blend weight w,2.4817828061838583,0.0001415331818387,0.7379990792667616,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.6,age-blend weight w,3.1323060521732824,0.0001415331818386,0.736037289696158,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.7,age-blend weight w,4.684873078798271,0.0001415331818386,0.7316638068134259,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.8,age-blend weight w,10.702080968947476,0.0001415331818387,0.7241462291788734,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.85,age-blend weight w,24.686606356628257,0.000141701400541,0.7199767724114841,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.9,age-blend weight w,132.63284991756188,0.0001416994673862,0.715053988448983,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.925,age-blend weight w,13.597084403754796,0.1827342470584463,0.7124591947769314,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.95,age-blend weight w,5.5688143364520215,0.5783454094760632,0.7104503222566335,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.97,age-blend weight w,9.178428379886194,0.6713026881741935,0.7088599648447309,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.98,age-blend weight w,28.16199041965623,0.6713026881747572,0.7086716330459529,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.99,age-blend weight w,813.836918340838,0.6713026881999306,0.7086820959236628,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.995,age-blend weight w,679869.9379690882,0.6713026881182034,0.7086820959236628,cox_newton_raphson
+MESA_e1_proteome_AF,proteomic,oa_Organismal_gen2_loghaz,age_blend,0.999,age-blend weight w,1.6138659630858873e+29,0.6713026911109519,0.7086820959236628,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,log1p,0.0,log1p iterations,1.2773655565222224,0.0693977818022122,0.5294798679301916,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,log1p,1.0,log1p iterations,1.3373690645344782,0.0490315270159851,0.5294798679301916,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,log1p,2.0,log1p iterations,1.3806883787031812,0.0506099731421325,0.5294798679301916,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,log1p,3.0,log1p iterations,1.4377922558137624,0.0519560653413687,0.5294798679301916,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,log1p,4.0,log1p iterations,1.5098931723714115,0.0526885500262427,0.5294798679301916,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,log1p,5.0,log1p iterations,1.596050201364315,0.053156884203716,0.5294798679301916,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,log1p,7.0,log1p iterations,1.8076289480036736,0.0537312513437049,0.5294798679301916,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,log1p,10.0,log1p iterations,2.2207293282549228,0.0542373926424332,0.5294798679301916,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,log1p,15.0,log1p iterations,3.2014342029127056,0.0546830075775512,0.5294798679301916,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,log1p,20.0,log1p iterations,4.672771453954099,0.0548871272183732,0.5294798679301916,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,log1p,30.0,log1p iterations,10.094843329795756,0.0551190548274465,0.5294798679301916,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,log1p,40.0,log1p iterations,21.971660668183624,0.0552786534668705,0.5294798679301916,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,log1p,50.0,log1p iterations,48.067386051226535,0.0553080923016764,0.5294798679301916,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,log1p,75.0,log1p iterations,342.2794323561422,0.0554038097224154,0.5294798679301916,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,log1p,100.0,log1p iterations,2449.964228455694,0.0554516948614964,0.5294798679301916,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,age_blend,0.0,age-blend weight w,1.2773655565222224,0.0693977818022122,0.5294798679301916,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,age_blend,0.1,age-blend weight w,1.3013634784745642,0.0693977818022126,0.5255242056515587,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,age_blend,0.2,age-blend weight w,1.3345602019048426,0.0693977818022115,0.5204429484155911,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,age_blend,0.3,age-blend weight w,1.381771601952429,0.0693977818022124,0.5146756142532481,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,age_blend,0.4,age-blend weight w,1.4515945976840523,0.0693977818022106,0.5101517945199605,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,age_blend,0.5,age-blend weight w,1.5610220174510852,0.0693977818022129,0.5051991767076883,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,age_blend,0.6,age-blend weight w,1.74891223046599,0.0693977818022098,0.5012971141889284,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,age_blend,0.7,age-blend weight w,2.126594142573128,0.0693977818022179,0.4978881694610008,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,age_blend,0.8,age-blend weight w,3.172142424188663,0.0693977818021961,0.4928069122250332,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,age_blend,0.85,age-blend weight w,4.751709977327321,0.0693977818022078,0.4901590840873033,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,age_blend,0.9,age-blend weight w,10.70502117227195,0.0693977818021671,0.4879722138844818,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,age_blend,0.925,age-blend weight w,24.16390318259827,0.0693977818022877,0.4866965395995026,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,age_blend,0.95,age-blend weight w,123.30442985127286,0.0694195950453658,0.4859354230093049,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,age_blend,0.97,age-blend weight w,14.748878597987048,0.5431835369588018,0.4855280648342695,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,age_blend,0.98,age-blend weight w,3.6962571175759593,0.8440815936666626,0.485485185026371,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,age_blend,0.99,age-blend weight w,13.783920783741497,0.8440815936537567,0.485485185026371,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,age_blend,0.995,age-blend weight w,191.7094566432279,0.8440815936276145,0.485485185026371,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,age_blend,0.999,age-blend weight w,268489871589.09543,0.8440815933914831,0.485485185026371,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,log1p,0.0,log1p iterations,1.1223380180691669,0.3808356553533792,0.5050169375241199,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,log1p,1.0,log1p iterations,1.1410000270463083,0.3173634939622095,0.5050169375241199,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,log1p,2.0,log1p iterations,1.1525371387433232,0.2835723133620831,0.5050169375241199,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,log1p,3.0,log1p iterations,1.160648300379479,0.2633802422893671,0.5050169375241199,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,log1p,4.0,log1p iterations,1.166922937012185,0.250461743613603,0.5050169375241199,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,log1p,5.0,log1p iterations,1.1721425130712686,0.2418665515089722,0.5050169375241199,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,log1p,7.0,log1p iterations,1.1809306222304623,0.2320922423492438,0.5050169375241199,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,log1p,10.0,log1p iterations,1.192459253354897,0.2268573236531676,0.5050169375241199,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,log1p,15.0,log1p iterations,1.2111246274721303,0.2280556356205742,0.5050169375241199,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,log1p,20.0,log1p iterations,1.2306901257698413,0.2334065850367634,0.5050169375241199,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,log1p,30.0,log1p iterations,1.2735135487147442,0.2451916633462307,0.5050169375241199,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,log1p,40.0,log1p iterations,1.3205564966996983,0.2540274470276352,0.5050169375241199,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,log1p,50.0,log1p iterations,1.3708181365218,0.2597930740513751,0.5050169375241199,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,log1p,75.0,log1p iterations,1.5077306362596743,0.2665253084764468,0.5050169375241199,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,log1p,100.0,log1p iterations,1.6579908768879523,0.2694324619729416,0.5050169375241199,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,age_blend,0.0,age-blend weight w,1.1223380180691669,0.3808356553533792,0.5050169375241199,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,age_blend,0.1,age-blend weight w,1.1319321274697338,0.3808356553533789,0.503258865400283,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,age_blend,0.2,age-blend weight w,1.1451366534978542,0.3808356553533786,0.5005895973586039,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,age_blend,0.3,age-blend weight w,1.1637259177659038,0.380835655353379,0.4974057716221431,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,age_blend,0.4,age-blend weight w,1.1907435019833252,0.3808356553533774,0.4954440204107885,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,age_blend,0.5,age-blend weight w,1.231899377188955,0.3808356553533758,0.4925389134256678,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,age_blend,0.6,age-blend weight w,1.299353529015728,0.3808356553533788,0.4909416405814502,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,age_blend,0.7,age-blend weight w,1.424464561423207,0.380835655353369,0.4897624458642425,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,age_blend,0.8,age-blend weight w,1.7196072327068652,0.3808356553533999,0.4876613352772179,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,age_blend,0.85,age-blend weight w,2.080289431919511,0.3808356553533925,0.4864821405600102,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,age_blend,0.9,age-blend weight w,3.050587451922166,0.3808356553532829,0.4857531838257364,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,age_blend,0.925,age-blend weight w,4.477780017776325,0.3808356553533074,0.4855923845461172,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,age_blend,0.95,age-blend weight w,9.656676910339517,0.3808356553535401,0.4849706273315896,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,age_blend,0.97,age-blend weight w,44.95994767026004,0.3808379962842728,0.4848955876677672,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,age_blend,0.98,age-blend weight w,6.776240369693256,0.7688864456750493,0.4848419879078942,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,age_blend,0.99,age-blend weight w,5.114761136536275,0.9005185243048293,0.4848419879078942,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,age_blend,0.995,age-blend weight w,12.006365986455055,0.9242936231851846,0.4848419879078942,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,age_blend,0.999,age-blend weight w,254075.68876311803,0.9242936224115323,0.4848419879078942,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,log1p,0.0,log1p iterations,1.433239237527539,0.000684993373594,0.5943998970884611,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,log1p,1.0,log1p iterations,1.498780985045834,0.0022522976098753,0.5943998970884611,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,log1p,2.0,log1p iterations,1.5774089680725416,0.0035321248326826,0.5943998970884611,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,log1p,3.0,log1p iterations,1.6977630896983482,0.0042878241097575,0.5943998970884611,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,log1p,4.0,log1p iterations,1.857870234396462,0.0047635805154157,0.5943998970884611,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,log1p,5.0,log1p iterations,2.0562327470791675,0.005086464599984,0.5943998970884611,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,log1p,7.0,log1p iterations,2.571794905829946,0.0054849807375213,0.5943998970884611,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,log1p,10.0,log1p iterations,3.6952003064551113,0.0058096018164962,0.5943998970884611,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,log1p,15.0,log1p iterations,6.964998849061018,0.0060774758493088,0.5943998970884611,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,log1p,20.0,log1p iterations,13.33954788480404,0.0062077114053785,0.5943998970884611,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,log1p,30.0,log1p iterations,49.81280124048554,0.0063441708133985,0.5943998970884611,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,log1p,40.0,log1p iterations,187.8669679585087,0.006419230656137,0.5943998970884611,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,log1p,50.0,log1p iterations,713.2776688821476,0.006453909673624,0.5943998970884611,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,log1p,75.0,log1p iterations,13.281007322380866,0.3856293775419518,0.5943998970884611,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,log1p,100.0,log1p iterations,766.5998696974602,0.1261396647013178,0.5943998970884611,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,age_blend,0.0,age-blend weight w,1.433239237527539,0.000684993373594,0.5943998970884611,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,age_blend,0.1,age-blend weight w,1.4580789015571745,0.000684993373594,0.5888898417735089,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,age_blend,0.2,age-blend weight w,1.4965658021133117,0.000684993373594,0.5803781999056644,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,age_blend,0.3,age-blend weight w,1.5569879724486675,0.000684993373594,0.5699691265383131,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,age_blend,0.4,age-blend weight w,1.654523725497764,0.000684993373594,0.5570944642168003,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,age_blend,0.5,age-blend weight w,1.8201378108425013,0.000684993373594,0.5434586853050898,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,age_blend,0.6,age-blend weight w,2.128185592901663,0.000684993373594,0.5299729857210239,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,age_blend,0.7,age-blend weight w,2.8097365523212496,0.000684993373594,0.5173341623429527,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,age_blend,0.8,age-blend weight w,5.016297300811261,0.0006849933735939,0.5057566142103683,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,age_blend,0.85,age-blend weight w,9.05380235682938,0.0006849933735939,0.4997963209124823,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,age_blend,0.9,age-blend weight w,29.787169161739712,0.0006849933735941,0.4945649843488701,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,age_blend,0.925,age-blend weight w,98.45576070858948,0.0006849938164286,0.4914883581321556,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,age_blend,0.95,age-blend weight w,11.011779389244063,0.2554076625392955,0.4887762102825779,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,age_blend,0.97,age-blend weight w,3.7141597522824767,0.7137823664552736,0.4870931778225633,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,age_blend,0.98,age-blend weight w,7.243700683474704,0.7137823664520583,0.486964538398868,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,age_blend,0.99,age-blend weight w,53.75441941961102,0.7137823664378812,0.486964538398868,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,age_blend,0.995,age-blend weight w,2960.9783906950875,0.7137823664227602,0.486964538398868,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,age_blend,0.999,age-blend weight w,2.511155071297337e+17,0.7137823650891176,0.486964538398868,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,log1p,0.0,log1p iterations,1.2952160406716895,0.0171000254014148,0.563033317610737,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,log1p,1.0,log1p iterations,1.37900650092583,0.0122346000434291,0.563033317610737,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,log1p,2.0,log1p iterations,1.4401691641912526,0.0132520016602482,0.563033317610737,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,log1p,3.0,log1p iterations,1.511339992336117,0.0139701230716907,0.563033317610737,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,log1p,4.0,log1p iterations,1.5947399897795318,0.0143635522381718,0.563033317610737,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,log1p,5.0,log1p iterations,1.6903664256286166,0.014609476064116,0.563033317610737,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,log1p,7.0,log1p iterations,1.9187501717446716,0.014893805438424,0.563033317610737,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,log1p,10.0,log1p iterations,2.359136975032474,0.0151201706383511,0.563033317610737,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,log1p,15.0,log1p iterations,3.407450742480074,0.0153052503325635,0.563033317610737,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,log1p,20.0,log1p iterations,4.993641210139897,0.0153931722573027,0.563033317610737,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,log1p,30.0,log1p iterations,10.928360132385396,0.0154858184106288,0.563033317610737,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,log1p,40.0,log1p iterations,24.192982862810208,0.015532433203089,0.563033317610737,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,log1p,50.0,log1p iterations,53.82220412914118,0.0155709892334241,0.563033317610737,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,log1p,75.0,log1p iterations,402.48814933937575,0.0155975619284609,0.563033317610737,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,log1p,100.0,log1p iterations,3030.4310582948287,0.0156163532066209,0.563033317610737,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,age_blend,0.0,age-blend weight w,1.2952160406716895,0.0171000254014148,0.563033317610737,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,age_blend,0.1,age-blend weight w,1.311693075491822,0.0171000254014149,0.5591205351400026,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,age_blend,0.2,age-blend weight w,1.3369157664163116,0.0171000254014148,0.5535997598730757,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,age_blend,0.3,age-blend weight w,1.375964952175991,0.0171000254014149,0.5456777153638351,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,age_blend,0.4,age-blend weight w,1.4378869633581446,0.0171000254014148,0.5356009605076969,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,age_blend,0.5,age-blend weight w,1.54045526355506,0.0171000254014145,0.525181167188371,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,age_blend,0.6,age-blend weight w,1.724197929674789,0.0171000254014152,0.5150829724282835,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,age_blend,0.7,age-blend weight w,2.105800387024647,0.0171000254014145,0.5067106899361091,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,age_blend,0.8,age-blend weight w,3.19459773961965,0.0171000254014137,0.4990137644183354,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,age_blend,0.85,age-blend weight w,4.8838055621500684,0.0171000254014124,0.4951653016594485,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,age_blend,0.9,age-blend weight w,11.494498632473809,0.0171000254014185,0.490973800437374,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,age_blend,0.925,age-blend weight w,27.14249731622345,0.0171000254013747,0.4893122078813087,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,age_blend,0.95,age-blend weight w,151.83371524981806,0.0170976080881011,0.4871467775824364,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,age_blend,0.97,age-blend weight w,17.498064839208542,0.4235199487911786,0.4856459843059903,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,age_blend,0.98,age-blend weight w,4.0463031085363,0.7960418678609043,0.4855280648342695,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,age_blend,0.99,age-blend weight w,16.649187312110733,0.7960418678506643,0.4855280648342695,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,age_blend,0.995,age-blend weight w,281.930284034172,0.7960418678151513,0.4855280648342695,cox_newton_raphson
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,age_blend,0.999,age-blend weight w,1906864242440.084,0.7960418672287449,0.4855280648342695,cox_newton_raphson

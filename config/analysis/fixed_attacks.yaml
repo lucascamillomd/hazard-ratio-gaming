@@ -1,0 +1,3 @@
+fixed_attacks:
+  monotone_variant: log1p_x50
+  age_blend_weight: 0.99

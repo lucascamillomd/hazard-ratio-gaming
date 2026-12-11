@@ -1,0 +1,17 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required:
+- fixed_attacks
+properties:
+  fixed_attacks:
+    type: object
+    additionalProperties: false
+    required:
+    - age_blend_weight
+    - monotone_variant
+    properties:
+      monotone_variant:
+        type: string
+      age_blend_weight:
+        type: number

@@ -1,0 +1,4 @@
+sampleID,age,age_band,time,event,covid,organage_conventional,organage_conventional_mortality,organage_organismal,organage_organismal_mortality
+MGH_SYNTH_1,27.0,20-34,28,0,1,48.0,-0.4,47.0,-0.5
+MGH_SYNTH_2,42.5,36-49,7,1,0,58.0,0.3,57.0,0.2
+MGH_SYNTH_3,85.0,80+,28,1,1,79.0,1.1,80.0,1.0

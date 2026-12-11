@@ -1,0 +1,435 @@
+"""Reproduce the light analysis path from the accepted processed checkpoint."""
+
+import ast
+import functools
+import json
+import re
+import shlex
+from dataclasses import fields
+from pathlib import Path
+
+import yaml
+from snakemake.utils import validate
+
+from hrgaming.configuration import check_analysis_layout, validate_workflow_configuration
+from hrgaming.figure_source_data import SOURCE_FILENAMES
+from hrgaming.external_frames import EXTERNAL_FRAMES_PATH, declared_external_deliveries
+from hrgaming.figures.common.registry import publication_identifier_mapping
+from hrgaming.heavy_provenance import record_path
+from hrgaming.nhanes import NHANES_DATASETS
+from hrgaming.paths import ROOT
+from hrgaming.processed_checkpoint import resolve_adopted_analysis_inputs
+from hrgaming.tcga_skcm.outputs import COHORT_FILES as TCGA_SKCM_COHORT_FILES
+from hrgaming.tcga_normal.build import CohortArtifacts
+from hrgaming.producers.derived import _DERIVED_TABLE_COLUMNS
+from hrgaming.producers.external_merge import MERGED_TABLES
+from hrgaming.workflow import canonical_json
+
+
+configfile: "config/analysis/cox_fit.yaml"
+configfile: "config/analysis/cpgpt.yaml"
+configfile: "config/analysis/figure_data.yaml"
+configfile: "config/analysis/figure_illustration.yaml"
+configfile: "config/analysis/fixed_attacks.yaml"
+configfile: "config/analysis/known_hr_simulation.yaml"
+configfile: "config/analysis/martingale.yaml"
+configfile: "config/analysis/pyaging.yaml"
+configfile: "config/analysis/quartiles.yaml"
+configfile: "config/analysis/robust_hr.yaml"
+configfile: "config/analysis/run.yaml"
+configfile: "config/analysis/scope.yaml"
+configfile: "config/analysis/sweeps.yaml"
+configfile: "config/analysis/tcga_normal.yaml"
+configfile: "config/analysis/tcga_skcm.yaml"
+
+ANALYSIS_DIR = Path("config/analysis")
+ANALYSIS_SCHEMA_DIR = Path("workflow/schemas/analysis")
+DATASETS_PATH = Path("config/datasets.yaml")
+# Snakemake lists command-line --configfile entries before the files declared here.
+DECLARED_ANALYSIS_FILES = tuple(
+    Path(path) for path in workflow.configfiles[len(workflow.overwrite_configfiles):]
+)
+# Snakemake merges config files, and a later file overwrites an earlier file's keys.
+# The one-file-per-concern layout is therefore checked before schema validation.
+ANALYSIS_FILES = check_analysis_layout(
+    ANALYSIS_DIR, ANALYSIS_SCHEMA_DIR, declared=DECLARED_ANALYSIS_FILES
+)
+for concern, concern_path in ANALYSIS_FILES.items():
+    with concern_path.open(encoding="utf-8") as concern_file:
+        validate(
+            yaml.safe_load(concern_file),
+            schema=str(ROOT / ANALYSIS_SCHEMA_DIR / f"{concern}.schema.yaml"),
+        )
+with DATASETS_PATH.open(encoding="utf-8") as registry_file:
+    dataset_values = yaml.safe_load(registry_file)
+validate(dataset_values, schema=str(ROOT / "workflow/schemas/datasets.schema.yaml"))
+ANALYSIS = validate_workflow_configuration(
+    config, ANALYSIS_DIR, DATASETS_PATH, declared=DECLARED_ANALYSIS_FILES
+)
+ANALYSIS_VALUES = json.loads(ANALYSIS.canonical_json())
+
+ADOPTION = "results/reports/processed_checkpoint_adoption.json"
+POPULATION = "results/reports/analysis_population_golden.json"
+MANIFEST = "results/reports/configuration_manifest.json"
+
+
+@functools.cache
+def _adopted_frame_paths():
+    return tuple(
+        identity.identifier
+        for identity in resolve_adopted_analysis_inputs(ROOT, ROOT / ADOPTION)
+    )
+
+
+def adopted_frames(wildcards):
+    """Return the adopted checkpoint files, checked only when a light-path rule is planned.
+
+    Because the check is deferred, heavy acquisition and preprocessing targets can plan
+    in a checkout that has no processed checkpoint yet. Each adopted file is wrapped in
+    ``ancient()``. A newer upstream file therefore never re-plans the heavy producer of
+    an existing checkpoint file, or this rule. A missing file still plans its producer.
+    """
+    return [ancient(path) for path in _adopted_frame_paths()]
+
+
+# The rules in acquire.smk, preprocess.smk and score.smk share these values. They
+# cover the GEO and NHANES cohorts with registry downloads, the pinned NHANES_DNAM and
+# MGH COVID-19 downloads, the frozen TCGA-SKCM GDC snapshot and its cohort ledgers, and
+# the log levels from the run settings.
+GEO_DOWNLOADS = {
+    dataset: tuple(entry["downloads"])
+    for dataset, entry in dataset_values["datasets"].items()
+    if entry["source"]["name"] == "NCBI Gene Expression Omnibus" and "downloads" in entry
+}
+GEO_DATASET_PATTERN = "|".join(re.escape(dataset) for dataset in sorted(GEO_DOWNLOADS))
+NHANES_DOWNLOADS = {
+    dataset: tuple(dataset_values["datasets"][dataset]["downloads"])
+    for dataset in NHANES_DATASETS
+}
+MGH_DOWNLOADS = tuple(dataset_values["datasets"]["MGH_COVID19"]["pinned_downloads"])
+NHANES_DNAM_DOWNLOADS = tuple(dataset_values["datasets"]["NHANES_DNAM"]["pinned_downloads"])
+NHANES_DATASET_PATTERN = "|".join(re.escape(dataset) for dataset in sorted(NHANES_DOWNLOADS))
+TCGA_SKCM_FROZEN = {
+    "manifest": "config/tcga_skcm_manifest.json",
+    "audit": "config/tcga_skcm_manifest_audit.json",
+}
+TCGA_NORMAL_COHORT_FILES = tuple(f"{field.name}.csv" for field in fields(CohortArtifacts))
+TCGA_NORMAL_FROZEN = {"manifest": "config/tcga_normal_manifest.json"}
+LOG_LEVELS = (
+    f"--console-level {config['run']['console_level']} "
+    f"--file-level {config['run']['file_level']}"
+)
+
+
+def pinned_arguments(downloads):
+    """Return the ``--pinned NAME URL SHA256 SIZE`` arguments for a registry entry."""
+    return " ".join(
+        "--pinned "
+        + " ".join(shlex.quote(str(download[field])) for field in ("name", "url", "sha256", "size"))
+        for download in downloads
+    )
+
+
+def record_step(
+    stage,
+    *,
+    dataset="{wildcards.dataset}",
+    producer=None,
+    implementation=(),
+    sections=(),
+    inputs=(),
+    outputs=(),
+    pyaging_pins=None,
+    pyaging_modality=None,
+    pyaging_clocks=(),
+    cpgpt_pins=None,
+):
+    """Return the shell step that records a heavy rule's outputs (hrgaming.heavy_provenance).
+
+    Every acquisition, build, scoring, CpGPT and repeatability rule appends this step,
+    and its ``provenance`` output is ``record_path(stage, dataset)``. ``inputs``,
+    ``outputs`` and the pin arguments name keys of the rule's own input and output.
+    """
+    parts = [
+        " && .venv/bin/python -m hrgaming.heavy_provenance",
+        f"--stage {stage} --dataset {dataset}",
+        *((f"--producer {producer}",) if producer else ()),
+        *(f"--implementation {path}" for path in implementation),
+        *(f"--section {section}" for section in sections),
+        *(f"--input {{input.{name}:q}}" for name in inputs),
+        *(f"--output {{output.{name}:q}}" for name in outputs),
+        *((f"--pyaging-pins {{input.{pyaging_pins}:q}}",) if pyaging_pins else ()),
+        *((f"--pyaging-modality {pyaging_modality}",) if pyaging_modality else ()),
+        *(f"--pyaging-clock {clock}" for clock in pyaging_clocks),
+        *((f"--cpgpt-pins {{input.{cpgpt_pins}:q}}",) if cpgpt_pins else ()),
+        "--record {output.provenance:q}",
+    ]
+    return " ".join(parts)
+
+
+FIGURE_MAPPING = publication_identifier_mapping()
+MAIN_GROUPS = tuple(group.key for group in FIGURE_MAPPING.groups if group.key != "extended_data_figure_9")
+MAIN_ATOMIC_DATA = tuple(
+    path for asset in FIGURE_MAPPING.assets if asset.group in MAIN_GROUPS
+    for path in asset.source_data_paths
+)
+MARTINGALE_ATOMIC_DATA = tuple(
+    path for asset in FIGURE_MAPPING.assets if asset.group == "extended_data_figure_9"
+    for path in asset.source_data_paths
+)
+FIGURE_EXPORTS = tuple(
+    path for asset in FIGURE_MAPPING.assets for path in asset.format_paths.values()
+)
+SHARED_FIGURE_SOURCES = tuple(
+    f"results/interim/figure_sources/{name}" for name in SOURCE_FILENAMES
+)
+MARTINGALE_SOURCES = tuple(
+    f"results/interim/figure_sources/{name}"
+    for name in (
+        "extended_data_figure_9_martingale_bins.csv",
+        "extended_data_figure_9_martingale_smooths.csv",
+        "extended_data_figure_9_martingale_effective_config.json",
+    )
+)
+MAIN_READMES = tuple(f"results/figure_data/{group}/README.md" for group in MAIN_GROUPS)
+MARTINGALE_README = "results/figure_data/extended_data_figure_9/README.md"
+
+
+def implementation_sources(*modules):
+    """Return the local source files that the given modules import, directly or not."""
+    pending = list(modules)
+    visited = set()
+    found = set()
+    while pending:
+        module_name = pending.pop()
+        if module_name in visited or not module_name.startswith("hrgaming."):
+            continue
+        visited.add(module_name)
+        relative = module_name.removeprefix("hrgaming.").replace(".", "/")
+        source = Path("src/hrgaming") / f"{relative}.py"
+        package_source = Path("src/hrgaming") / relative / "__init__.py"
+        if not source.is_file():
+            source = package_source
+        if not source.is_file():
+            continue
+        found.add(str(source))
+        if module_name in IMPLEMENTATION_IMPORT_BARRIERS:
+            continue
+        tree = ast.parse(source.read_text(encoding="utf-8"), filename=str(source))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                pending.extend(alias.name for alias in node.names)
+            elif isinstance(node, ast.ImportFrom):
+                if node.level:
+                    package = module_name.split(".") if source.name == "__init__.py" else module_name.split(".")[:-1]
+                    ancestor = package[: len(package) - node.level + 1]
+                    suffix = tuple(node.module.split(".")) if node.module else ()
+                    base = ".".join((*ancestor, *suffix))
+                else:
+                    base = node.module or ""
+                if base.startswith("hrgaming."):
+                    pending.append(base)
+                    pending.extend(f"{base}.{alias.name}" for alias in node.names)
+    return tuple(sorted(found))
+
+
+# The traversal stops at these shared modules. Without the stop, importing the shared
+# CLI or provenance code would make every stage depend on every producer.
+IMPLEMENTATION_IMPORT_BARRIERS = frozenset({
+    "hrgaming.workflow_cli", "hrgaming.workflow", "hrgaming.configuration",
+    "hrgaming.data_contracts", "hrgaming.producer_provenance",
+    "hrgaming.stage_provenance", "hrgaming.stage_logging",
+    "hrgaming.producers.analysis", "hrgaming.paths", "hrgaming.io",
+})
+COMMON_CODE = implementation_sources(
+    "hrgaming.workflow_cli", "hrgaming.workflow", "hrgaming.configuration",
+    "hrgaming.data_contracts", "hrgaming.producer_provenance",
+    "hrgaming.stage_provenance", "hrgaming.stage_logging",
+    "hrgaming.paths", "hrgaming.io",
+)
+FRAME_CODE = implementation_sources("hrgaming.analysis_frames")
+ANALYSIS_DISPATCH_CODE = implementation_sources("hrgaming.producers.analysis")
+GAMING_CODE = implementation_sources("hrgaming.analysis.gaming")
+SWEEPS_CODE = implementation_sources("hrgaming.producers.sweeps")
+FOREST_CODE = implementation_sources("hrgaming.producers.forest")
+R2D_CODE = implementation_sources("hrgaming.producers.r2d")
+PH_CODE = implementation_sources("hrgaming.producers.ph")
+VALIDATION_CODE = implementation_sources("hrgaming.sensitivity.robust_validation")
+KNOWN_HR_CODE = implementation_sources("hrgaming.sensitivity.known_hr_simulation")
+DERIVED_CODE = implementation_sources("hrgaming.producers.derived")
+MERGE_CODE = implementation_sources("hrgaming.producers.external_merge")
+MERGED_TABLE_NAMES = tuple(table.filename for table in MERGED_TABLES)
+# The external-frame declaration and every delivered table it names. The readers check
+# each table's bytes against its registry pin before use. Parsing the declaration reads
+# no table, so the heavy rules still plan in a checkout without results/.
+EXTERNAL_FRAME_INPUTS = (
+    EXTERNAL_FRAMES_PATH.relative_to(ROOT).as_posix(),
+    *(
+        f"{delivery.directory}/{relative}"
+        for delivery in declared_external_deliveries()
+        for relative in delivery.tables.values()
+        if relative is not None
+    ),
+)
+REPEATABILITY_CODE = implementation_sources("hrgaming.producers.cpgpt_repeatability")
+DIAGNOSTICS_CODE = implementation_sources(
+    "hrgaming.producers.frame_diagnostics", "hrgaming.processed_checkpoint"
+)
+FIGURE_SOURCE_CODE = implementation_sources("hrgaming.figure_source_data")
+MARTINGALE_CODE = implementation_sources(
+    "hrgaming.martingale_figure_data", "hrgaming.figures.atomic_data"
+)
+FIGURE_EXPORT_CODE = implementation_sources("hrgaming.figures.production")
+FIGURE_MAPPING_PATH = "config/figure_identifier_mapping.json"
+
+
+def code_inputs(*groups):
+    """Return each local source file in the groups once, in sorted order."""
+    return tuple(sorted({path for group in groups for path in group}))
+
+
+def authenticated_manifest(wildcards):
+    """Make each producer wait for the configuration manifest without re-running when it changes."""
+    return ancient(checkpoints.configuration_manifest.get().output[0])
+
+
+def declared_parameters(*sections):
+    """Return the named config sections (plus ``run``) for Snakemake's params trigger."""
+    return canonical_json({
+        name: ANALYSIS_VALUES[name]
+        for name in (*sections, "run")
+    })
+
+
+def known_hr_parameters():
+    """Return the settings the data-free simulation reads (design, robust HR, attacks, Cox)."""
+    return declared_parameters("known_hr_simulation", "robust_hr", "fixed_attacks", "cox_fit")
+
+
+def sweep_parameters():
+    """Return the sweep settings, keeping only the two Stage 04 dose grids."""
+    values = json.loads(declared_parameters("tcga_skcm", "tcga_normal", "sweeps", "cox_fit", "pyaging"))
+    values["sweeps"] = {
+        name: values["sweeps"][name]
+        for name in ("log1p_doses", "age_blend_doses")
+    }
+    return canonical_json(values)
+
+
+def r2d_parameters():
+    """Return the R2_D settings, with the fixed states and only the two Stage 04 dose grids."""
+    values = json.loads(
+        declared_parameters("tcga_skcm", "tcga_normal", "fixed_attacks", "sweeps", "cox_fit", "pyaging")
+    )
+    values["sweeps"] = {
+        name: values["sweeps"][name]
+        for name in ("log1p_doses", "age_blend_doses")
+    }
+    return canonical_json(values)
+
+
+rule all:
+    input:
+        "results/reports/stage_07_export_all_figure_parts.json",
+        "results/tables/cross_dataset_gaming_summary.csv",
+        "results/tables/frame_diagnostics.csv",
+        "results/tables/known_hr_simulation_summary.csv",
+        "results/tables/r2d_results.csv",
+
+
+checkpoint configuration_manifest:
+    input:
+        analysis=tuple(str(path) for path in ANALYSIS_FILES.values()),
+        datasets="config/datasets.yaml",
+        analysis_schemas=tuple(
+            str(ANALYSIS_SCHEMA_DIR / f"{concern}.schema.yaml") for concern in ANALYSIS_FILES
+        ),
+        datasets_schema="workflow/schemas/datasets.schema.yaml",
+        code=COMMON_CODE,
+    output:
+        update(MANIFEST),
+    params:
+        analysis_dir=str(ANALYSIS_DIR),
+    shell:
+        ".venv/bin/python -m hrgaming.workflow_cli manifest "
+        "--analysis {params.analysis_dir:q} --datasets {input.datasets:q} "
+        "--output {output:q}"
+
+
+include: "rules/acquire.smk"
+include: "rules/preprocess.smk"
+include: "rules/score.smk"
+include: "rules/cpgpt.smk"
+include: "rules/analysis.smk"
+include: "rules/figures.smk"
+
+
+# Publish the CpGPT two-seed repeatability check from its heavy record as a results table.
+
+rule publish_cpgpt_repeatability:
+    input:
+        manifest=authenticated_manifest,
+        code=code_inputs(COMMON_CODE, REPEATABILITY_CODE),
+        source=f"data/processed/{REPEATABILITY_DATASET}_cpgpt_repeatability.csv",
+        record=record_path("03.cpgpt_repeatability", REPEATABILITY_DATASET),
+    output:
+        table=update("results/tables/cpgpt_repeatability.csv"),
+        note=update("results/tables/cpgpt_repeatability.md"),
+        report=update("results/reports/stage_03_publish_cpgpt_repeatability.json"),
+    params:
+        parameters=declared_parameters("cpgpt", "pyaging"),
+    log:
+        "results/logs/stage_03_publish_cpgpt_repeatability.log",
+    shell:
+        ".venv/bin/python -m hrgaming.workflow_cli cpgpt-repeatability "
+        "--parameters {params.parameters:q} --manifest {input.manifest:q} "
+        "--input source={input.source:q} --input record={input.record:q} "
+        "--output table={output.table:q} --output note={output.note:q} "
+        "--output report={output.report:q} --log {log:q}"
+
+
+def heavy_records():
+    """Return the provenance record of every heavy rule run, in cohort and stage order.
+
+    Each record is an output of the job that produces its data, so requesting the
+    records plans every acquisition, build, CpGPT and scoring job.
+    """
+    records = []
+    for dataset in GEO_DOWNLOADS:
+        stages = (
+            "01.acquire",
+            "01.build_phenotype",
+            "02.build_betas",
+            "03.score_cpgpt_proxies",
+            "03.score_pyaging_dnam",
+        )
+        records.extend(record_path(stage, dataset) for stage in stages)
+    records.extend(record_path(stage, "NHANES_DNAM") for stage in ("01.acquire", "01.build_cohort"))
+    for dataset in NHANES_DOWNLOADS:
+        stages = ("01.acquire", "01.build_cohort", "03.score_pyaging_bloodchem")
+        records.extend(record_path(stage, dataset) for stage in stages)
+    stages = (
+        "01.acquire",
+        "01.build_cohort",
+        "02.build_betas",
+        "03.score_cpgpt_proxies",
+        "03.score_pyaging_dnam",
+    )
+    records.extend(record_path(stage, "TCGA-SKCM") for stage in stages)
+    stages = ("01.acquire", "01.build_cohort", "02.build_rna_counts", "03.score_pyaging_transcriptomic")
+    records.extend(record_path(stage, "TCGA-NORMAL") for stage in stages)
+    stages = ("01.acquire", "01.build_cohort", "03.score_pyaging_proteomic")
+    records.extend(record_path(stage, "MGH_COVID19") for stage in stages)
+    records.append(record_path("03.cpgpt_repeatability", REPEATABILITY_DATASET))
+    return tuple(records)
+
+
+# The heavy path runs from the public downloads to a candidate processed checkpoint.
+# It builds every Stage 04 table with its fill reports, the CpGPT proxies, the
+# repeatability table and one provenance record per rule run. Snakemake plans it only
+# when asked (``make heavy``), and ``all`` remains the light path. The Makefile passes
+# ``--resources mem_mb=8000`` so the DNAm scoring and CpGPT jobs do not overlap.
+rule heavy:
+    input:
+        records=heavy_records(),
+        repeatability="results/tables/cpgpt_repeatability.csv",

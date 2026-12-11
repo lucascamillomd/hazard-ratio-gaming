@@ -1,0 +1,3 @@
+run:
+  console_level: INFO
+  file_level: DEBUG

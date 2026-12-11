@@ -1,0 +1,1737 @@
+{
+  "boundaries": [],
+  "canonical_config_sha256": "075e2456d3968919ddf00cd7fbe7b47a11d33d392ff03cc45f9b766bf061d383",
+  "configuration_snapshot": {
+    "consumed": {
+      "pyaging": {
+        "clocks": {
+          "altumage": {
+            "modality": "dnam",
+            "orientation": 1,
+            "pyaging_name": "altumage",
+            "unit": "years"
+          },
+          "cpgptgrimage3": {
+            "modality": "dnam",
+            "orientation": 1,
+            "pyaging_name": "cpgptgrimage3",
+            "unit": "years"
+          },
+          "dunedinpace": {
+            "modality": "dnam",
+            "orientation": 1,
+            "pyaging_name": "dunedinpace",
+            "unit": "biological years per chronological year"
+          },
+          "grimage2": {
+            "modality": "dnam",
+            "orientation": 1,
+            "pyaging_name": "grimage2",
+            "unit": "years"
+          },
+          "hd": {
+            "modality": "bloodchem",
+            "orientation": 1,
+            "pyaging_name": "homeostaticdysregulation",
+            "unit": "unitless log Mahalanobis distance"
+          },
+          "kdm": {
+            "modality": "bloodchem",
+            "orientation": 1,
+            "pyaging_name": "kdmage",
+            "unit": "years"
+          },
+          "linage2": {
+            "modality": "bloodchem",
+            "orientation": 1,
+            "pyaging_name": "linage2",
+            "unit": "years"
+          },
+          "organage_conventional": {
+            "modality": "proteomic",
+            "orientation": 1,
+            "pyaging_name": "organagechronologicalolink1500conventional",
+            "unit": "years"
+          },
+          "organage_conventional_mortality": {
+            "modality": "proteomic",
+            "orientation": 1,
+            "pyaging_name": "organagemortalityolink1500conventional",
+            "unit": "relative natural-log mortality hazard"
+          },
+          "organage_organismal": {
+            "modality": "proteomic",
+            "orientation": 1,
+            "pyaging_name": "organagechronologicalolink1500organismal",
+            "unit": "years"
+          },
+          "organage_organismal_mortality": {
+            "modality": "proteomic",
+            "orientation": 1,
+            "pyaging_name": "organagemortalityolink1500organismal",
+            "unit": "relative natural-log mortality hazard"
+          },
+          "pasta": {
+            "modality": "transcriptomic",
+            "orientation": 1,
+            "pyaging_name": "pasta",
+            "unit": "Pasta age score on the pyaging 0.5.7 scale (output constant -4.7635, biolearn/bioRxiv v1; 0.528x the scale of the current Pasta package)"
+          },
+          "pasta_reg": {
+            "modality": "transcriptomic",
+            "orientation": 1,
+            "pyaging_name": "reg",
+            "unit": "years"
+          },
+          "pchorvath2013": {
+            "modality": "dnam",
+            "orientation": 1,
+            "pyaging_name": "pchorvath2013",
+            "unit": "years"
+          },
+          "pcphenoage": {
+            "modality": "dnam",
+            "orientation": 1,
+            "pyaging_name": "pcphenoage",
+            "unit": "years"
+          },
+          "phenoage": {
+            "modality": "bloodchem",
+            "orientation": 1,
+            "pyaging_name": "phenoage",
+            "unit": "years"
+          },
+          "systemsage": {
+            "modality": "dnam",
+            "orientation": 1,
+            "pyaging_name": "systemsage",
+            "unit": "years"
+          },
+          "tage_chronoage": {
+            "modality": "transcriptomic",
+            "orientation": 1,
+            "pyaging_name": "tage",
+            "unit": "human years"
+          },
+          "tage_mortality": {
+            "modality": "transcriptomic",
+            "orientation": 1,
+            "pyaging_name": "tagemortality",
+            "unit": "log10 hazard ratio"
+          }
+        },
+        "cpgpt_proxy_features": {
+          "head": [
+            "age",
+            "grimage2timp1",
+            "grimage2packyrs",
+            "grimage2logcrp",
+            "grimage2adm",
+            "grimage2leptin",
+            "grimage2gdf15",
+            "cpgpt_s100a9",
+            "cpgpt_tnfrsf13c",
+            "cpgpt_tgfb1",
+            "cpgpt_tek",
+            "cpgpt_ccl14",
+            "cpgpt_tnfsf15",
+            "cpgpt_lilrb2",
+            "cpgpt_tnf",
+            "cpgpt_chit1",
+            "cpgpt_postn",
+            "cpgpt_il34",
+            "cpgpt_pdcd1",
+            "grimage2pai1",
+            "cpgpt_cst3",
+            "cpgpt_cxcl2",
+            "cpgpt_gzma",
+            "cpgpt_il5"
+          ]
+        },
+        "imputer_strategy": "median",
+        "modalities": {
+          "bloodchem": [
+            "phenoage",
+            "kdm",
+            "hd",
+            "linage2"
+          ],
+          "dnam": [
+            "altumage",
+            "pchorvath2013",
+            "pcphenoage",
+            "grimage2",
+            "systemsage",
+            "dunedinpace",
+            "cpgptgrimage3"
+          ],
+          "proteomic": [
+            "organage_conventional",
+            "organage_conventional_mortality",
+            "organage_organismal",
+            "organage_organismal_mortality"
+          ],
+          "transcriptomic": [
+            "tage_mortality",
+            "tage_chronoage",
+            "pasta_reg",
+            "pasta"
+          ]
+        },
+        "no_reference_clocks": [
+          "phenoage",
+          "cpgptgrimage3"
+        ],
+        "revision": "main",
+        "tage_human_max_lifespan_years": 122.5,
+        "tage_mouse_months_factor": 48
+      },
+      "run": {
+        "console_level": "INFO",
+        "file_level": "DEBUG"
+      }
+    },
+    "manifest": {
+      "computed": {
+        "effective_analysis_sha256": "075e2456d3968919ddf00cd7fbe7b47a11d33d392ff03cc45f9b766bf061d383",
+        "weak_identification_precision": 1e-12
+      },
+      "environment": [
+        {
+          "name": "HRGAMING_ROOT",
+          "present": false
+        },
+        {
+          "name": "NATURE_FIGURE_VALIDATOR",
+          "present": false
+        },
+        {
+          "name": "CUDA_VISIBLE_DEVICES",
+          "present": false
+        },
+        {
+          "name": "HF_TOKEN",
+          "present": false
+        }
+      ],
+      "schema_version": 1,
+      "sources": {
+        "analysis": {
+          "canonical_values_sha256": "075e2456d3968919ddf00cd7fbe7b47a11d33d392ff03cc45f9b766bf061d383",
+          "files": {
+            "config/analysis/cox_fit.yaml": "c37a47de77d4009b9161e828643cf3f2c4002b619e56c5b525757ceea59cf5ac",
+            "config/analysis/cpgpt.yaml": "65e409945b22989eca6af9ad787bd2c1e7674afc1506a6ca29345a9e6048f4f3",
+            "config/analysis/figure_data.yaml": "b3ce35495b1b384e4a5ea74c22d575359bec135f59957fc8f3b3a0b2874eeb9f",
+            "config/analysis/figure_illustration.yaml": "df8f275b6dc5709a97e023f1abcb4750c7b7e111f602f0b5ea8dc47f375cf1e7",
+            "config/analysis/fixed_attacks.yaml": "e7539b19b6d3e831c779acfca57abf2e99a26a6a3dab90a33abe8d89e29075b7",
+            "config/analysis/known_hr_simulation.yaml": "1b66655b7f12d8b6767de8e1de8e771bdf5c71627e9d96245e0af64cd03f6447",
+            "config/analysis/martingale.yaml": "1c02be06f241e5ab76466e05771c21a80785e44ac521e29b3ba96d7c44db5650",
+            "config/analysis/pyaging.yaml": "13402d954e5441cdbdd2e8518ceff6fcd88b3efe5dc9625e5ac48734617be739",
+            "config/analysis/quartiles.yaml": "1b7c2a4874d8aadd0d33be446b49929edaea8f07e44884e124b25762dfad5328",
+            "config/analysis/robust_hr.yaml": "a74304f34807589085b031a3b22cee833e3fbd1e9c6c8635040a8b9dd07745c9",
+            "config/analysis/run.yaml": "c916244cec6d7c80f56d1d348affc8ac1cdc82e86cb16e87498d860bf13e4995",
+            "config/analysis/scope.yaml": "c9c6db5d0041faa728df966225f18f277099b536a6fc14b20dbb0b620ebc62b4",
+            "config/analysis/sweeps.yaml": "7150e200bba19b8d4ab22617fc61f898af1503bf6e4eb58f029ad793d8d07b04",
+            "config/analysis/tcga_normal.yaml": "257cda8855ff8d4fc27e74ec75a814c4a663122d53161b6f4c7624b9e712d809",
+            "config/analysis/tcga_skcm.yaml": "7a84a414dac8360ad6b6474d1c5c425fdd0b0af7a76730a09bc1f20ab5880d4f"
+          },
+          "identifier": "config/analysis",
+          "values": {
+            "cox_fit": {
+              "rungs": [
+                {
+                  "fit_options": null,
+                  "name": "default"
+                },
+                {
+                  "fit_options": {
+                    "max_steps": 500,
+                    "precision": 1e-09,
+                    "step_size": 0.5
+                  },
+                  "name": "stable_step"
+                },
+                {
+                  "fit_options": {
+                    "max_steps": 200000,
+                    "precision": 1e-12,
+                    "step_size": 0.1
+                  },
+                  "name": "high_precision"
+                },
+                {
+                  "fit_options": {
+                    "max_steps": 500000,
+                    "precision": 1e-12,
+                    "step_size": 0.05
+                  },
+                  "name": "ultra_stable"
+                },
+                {
+                  "fit_options": {
+                    "max_steps": 1000000,
+                    "precision": 1e-12,
+                    "step_size": 0.01
+                  },
+                  "name": "micro_step"
+                }
+              ]
+            },
+            "cpgpt": {
+              "max_input_length": 10000,
+              "precision": "32",
+              "repeatability_dataset": "GSE224218",
+              "repeatability_seed": 7,
+              "seed": 42
+            },
+            "figure_data": {
+              "age_rank_bins": 16,
+              "worked_quantile_count": 201
+            },
+            "figure_illustration": {
+              "age_center": 70.0,
+              "age_max": 90.0,
+              "age_min": 50.0,
+              "cosine_amplitude": 0.19,
+              "cosine_frequency": 0.57,
+              "linear_coefficient": 0.035,
+              "n": 39,
+              "quadratic_coefficient": 0.0009,
+              "selected_index": 22,
+              "sine_amplitude": 0.56,
+              "sine_frequency": 1.31
+            },
+            "fixed_attacks": {
+              "age_blend_weight": 0.99,
+              "monotone_variant": "log1p_x50"
+            },
+            "known_hr_simulation": {
+              "age_log_hazard_per_year": 0.08,
+              "age_max": 90.0,
+              "age_mean": 65.0,
+              "age_min": 40.0,
+              "age_sd": 10.0,
+              "base_linear": 1.0,
+              "base_quadratic": 0.15,
+              "effect_sweep_n": 300,
+              "effect_sweep_true_hrs": [
+                1.0,
+                1.25,
+                1.5,
+                2.0,
+                3.0
+              ],
+              "high_collinearity_linear": 3.0,
+              "misspecified_gamma_shape": 2.0,
+              "misspecified_hazard_curvature": 0.002,
+              "misspecified_hazard_knot_age": 69.0,
+              "misspecified_logistic_amplitude": 2.0,
+              "misspecified_logistic_rate": 2.0,
+              "misspecified_spread_log_slope": 0.3,
+              "rejection_alpha": 0.05,
+              "replicates": 400,
+              "seed": 42,
+              "size_sweep_ns": [
+                100,
+                300,
+                1000,
+                3000
+              ],
+              "size_sweep_true_hr": 1.5,
+              "stress_n": 300,
+              "stress_true_hr": 1.5,
+              "target_event_fraction": 0.35,
+              "truth_cohort_n": 200000,
+              "weibull_shape": 1.2
+            },
+            "martingale": {
+              "base_seed": 42,
+              "bootstrap_interval_max": 97.5,
+              "bootstrap_interval_min": 2.5,
+              "grid_probability_max": 0.98,
+              "grid_probability_min": 0.02,
+              "lowess_delta_fraction": 0.01,
+              "lowess_fraction": 0.7,
+              "lowess_robust_iterations": 0,
+              "n_bins": 20,
+              "n_boot": 200,
+              "x_grid_size": 80
+            },
+            "pyaging": {
+              "clocks": {
+                "altumage": {
+                  "modality": "dnam",
+                  "orientation": 1,
+                  "pyaging_name": "altumage",
+                  "unit": "years"
+                },
+                "cpgptgrimage3": {
+                  "modality": "dnam",
+                  "orientation": 1,
+                  "pyaging_name": "cpgptgrimage3",
+                  "unit": "years"
+                },
+                "dunedinpace": {
+                  "modality": "dnam",
+                  "orientation": 1,
+                  "pyaging_name": "dunedinpace",
+                  "unit": "biological years per chronological year"
+                },
+                "grimage2": {
+                  "modality": "dnam",
+                  "orientation": 1,
+                  "pyaging_name": "grimage2",
+                  "unit": "years"
+                },
+                "hd": {
+                  "modality": "bloodchem",
+                  "orientation": 1,
+                  "pyaging_name": "homeostaticdysregulation",
+                  "unit": "unitless log Mahalanobis distance"
+                },
+                "kdm": {
+                  "modality": "bloodchem",
+                  "orientation": 1,
+                  "pyaging_name": "kdmage",
+                  "unit": "years"
+                },
+                "linage2": {
+                  "modality": "bloodchem",
+                  "orientation": 1,
+                  "pyaging_name": "linage2",
+                  "unit": "years"
+                },
+                "organage_conventional": {
+                  "modality": "proteomic",
+                  "orientation": 1,
+                  "pyaging_name": "organagechronologicalolink1500conventional",
+                  "unit": "years"
+                },
+                "organage_conventional_mortality": {
+                  "modality": "proteomic",
+                  "orientation": 1,
+                  "pyaging_name": "organagemortalityolink1500conventional",
+                  "unit": "relative natural-log mortality hazard"
+                },
+                "organage_organismal": {
+                  "modality": "proteomic",
+                  "orientation": 1,
+                  "pyaging_name": "organagechronologicalolink1500organismal",
+                  "unit": "years"
+                },
+                "organage_organismal_mortality": {
+                  "modality": "proteomic",
+                  "orientation": 1,
+                  "pyaging_name": "organagemortalityolink1500organismal",
+                  "unit": "relative natural-log mortality hazard"
+                },
+                "pasta": {
+                  "modality": "transcriptomic",
+                  "orientation": 1,
+                  "pyaging_name": "pasta",
+                  "unit": "Pasta age score on the pyaging 0.5.7 scale (output constant -4.7635, biolearn/bioRxiv v1; 0.528x the scale of the current Pasta package)"
+                },
+                "pasta_reg": {
+                  "modality": "transcriptomic",
+                  "orientation": 1,
+                  "pyaging_name": "reg",
+                  "unit": "years"
+                },
+                "pchorvath2013": {
+                  "modality": "dnam",
+                  "orientation": 1,
+                  "pyaging_name": "pchorvath2013",
+                  "unit": "years"
+                },
+                "pcphenoage": {
+                  "modality": "dnam",
+                  "orientation": 1,
+                  "pyaging_name": "pcphenoage",
+                  "unit": "years"
+                },
+                "phenoage": {
+                  "modality": "bloodchem",
+                  "orientation": 1,
+                  "pyaging_name": "phenoage",
+                  "unit": "years"
+                },
+                "systemsage": {
+                  "modality": "dnam",
+                  "orientation": 1,
+                  "pyaging_name": "systemsage",
+                  "unit": "years"
+                },
+                "tage_chronoage": {
+                  "modality": "transcriptomic",
+                  "orientation": 1,
+                  "pyaging_name": "tage",
+                  "unit": "human years"
+                },
+                "tage_mortality": {
+                  "modality": "transcriptomic",
+                  "orientation": 1,
+                  "pyaging_name": "tagemortality",
+                  "unit": "log10 hazard ratio"
+                }
+              },
+              "cpgpt_proxy_features": {
+                "head": [
+                  "age",
+                  "grimage2timp1",
+                  "grimage2packyrs",
+                  "grimage2logcrp",
+                  "grimage2adm",
+                  "grimage2leptin",
+                  "grimage2gdf15",
+                  "cpgpt_s100a9",
+                  "cpgpt_tnfrsf13c",
+                  "cpgpt_tgfb1",
+                  "cpgpt_tek",
+                  "cpgpt_ccl14",
+                  "cpgpt_tnfsf15",
+                  "cpgpt_lilrb2",
+                  "cpgpt_tnf",
+                  "cpgpt_chit1",
+                  "cpgpt_postn",
+                  "cpgpt_il34",
+                  "cpgpt_pdcd1",
+                  "grimage2pai1",
+                  "cpgpt_cst3",
+                  "cpgpt_cxcl2",
+                  "cpgpt_gzma",
+                  "cpgpt_il5"
+                ]
+              },
+              "imputer_strategy": "median",
+              "modalities": {
+                "bloodchem": [
+                  "phenoage",
+                  "kdm",
+                  "hd",
+                  "linage2"
+                ],
+                "dnam": [
+                  "altumage",
+                  "pchorvath2013",
+                  "pcphenoage",
+                  "grimage2",
+                  "systemsage",
+                  "dunedinpace",
+                  "cpgptgrimage3"
+                ],
+                "proteomic": [
+                  "organage_conventional",
+                  "organage_conventional_mortality",
+                  "organage_organismal",
+                  "organage_organismal_mortality"
+                ],
+                "transcriptomic": [
+                  "tage_mortality",
+                  "tage_chronoage",
+                  "pasta_reg",
+                  "pasta"
+                ]
+              },
+              "no_reference_clocks": [
+                "phenoage",
+                "cpgptgrimage3"
+              ],
+              "revision": "main",
+              "tage_human_max_lifespan_years": 122.5,
+              "tage_mouse_months_factor": 48
+            },
+            "quartiles": {
+              "probabilities": [
+                0.25,
+                0.5,
+                0.75
+              ]
+            },
+            "robust_hr": {
+              "age_basis_degree": 2,
+              "degeneracy_tolerance": 1e-12,
+              "plateau_tolerance": 1e-07,
+              "quantile_count": 39,
+              "quantile_max": 0.975,
+              "quantile_min": 0.025,
+              "solver_tolerance": 1e-09
+            },
+            "run": {
+              "console_level": "INFO",
+              "file_level": "DEBUG"
+            },
+            "scope": {
+              "expected_arms": 7,
+              "expected_biological_cohorts": 7,
+              "expected_frames": 35
+            },
+            "sweeps": {
+              "age_blend_doses": [
+                0.0,
+                0.1,
+                0.2,
+                0.3,
+                0.4,
+                0.5,
+                0.6,
+                0.7,
+                0.8,
+                0.85,
+                0.9,
+                0.925,
+                0.95,
+                0.97,
+                0.98,
+                0.99,
+                0.995,
+                0.999
+              ],
+              "age_blend_weights": [
+                0.0,
+                0.3,
+                0.5,
+                0.7,
+                0.9,
+                0.95,
+                0.99,
+                0.999
+              ],
+              "log1p_doses": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                7,
+                10,
+                15,
+                20,
+                30,
+                40,
+                50,
+                75,
+                100
+              ],
+              "monotone_variants": [
+                "identity",
+                "log1p_x1",
+                "log1p_x2",
+                "log1p_x5",
+                "log1p_x10",
+                "log1p_x20",
+                "log1p_x50",
+                "log1p_x100",
+                "power_root_0.5",
+                "power_root_0.25",
+                "power_root_0.1",
+                "power_root_0.05",
+                "power_root_0.01",
+                "logistic_x5",
+                "logistic_x20",
+                "logistic_x100",
+                "rank_gauss"
+              ]
+            },
+            "tcga_normal": {
+              "cdr_os_recommendation": {
+                "TCGA-ACC": "recommended",
+                "TCGA-BLCA": "recommended",
+                "TCGA-BRCA": "caution",
+                "TCGA-CESC": "recommended",
+                "TCGA-CHOL": "recommended",
+                "TCGA-COAD": "recommended",
+                "TCGA-DLBC": "not_recommended",
+                "TCGA-ESCA": "recommended",
+                "TCGA-GBM": "recommended",
+                "TCGA-HNSC": "recommended",
+                "TCGA-KICH": "caution",
+                "TCGA-KIRC": "recommended",
+                "TCGA-KIRP": "recommended",
+                "TCGA-LAML": "recommended",
+                "TCGA-LGG": "caution",
+                "TCGA-LIHC": "recommended",
+                "TCGA-LUAD": "recommended",
+                "TCGA-LUSC": "recommended",
+                "TCGA-MESO": "recommended",
+                "TCGA-OV": "recommended",
+                "TCGA-PAAD": "recommended",
+                "TCGA-PCPG": "not_recommended",
+                "TCGA-PRAD": "caution",
+                "TCGA-READ": "caution",
+                "TCGA-SARC": "recommended",
+                "TCGA-SKCM": "recommended",
+                "TCGA-STAD": "recommended",
+                "TCGA-TGCT": "not_recommended",
+                "TCGA-THCA": "caution",
+                "TCGA-THYM": "not_recommended",
+                "TCGA-UCEC": "recommended",
+                "TCGA-UCS": "recommended",
+                "TCGA-UVM": "recommended"
+              },
+              "cdr_rows": 11160,
+              "cdr_sha256": "ea594c0fbb6731477c7ac511fab449ca9c38b0d42d269591ed9f5c4090e75a5a",
+              "cdr_url": "https://api.gdc.cancer.gov/data/1b5f413e-a8d1-4d10-92eb-7c4ae739ed81",
+              "expected_ambiguous_samples": 0,
+              "expected_cdr_matches": 723,
+              "expected_projects": 23,
+              "expected_rna_cases": 740,
+              "expected_scoring_cases": 718,
+              "expected_scoring_events": 260,
+              "expected_selected_cases": 740,
+              "gdc_release": "46.0",
+              "sample_type": "Solid Tissue Normal",
+              "screen_ledger_sha256": "41e4b6724389600ba1bfd0977ce0c76103382d643beefac65245e520827cd361",
+              "screen_sample_ids_sha256": "383989137f4195724448d5ba082c87e84946d4bf3921340645ab2c7609fe8d06",
+              "screen_scores_sha256": "ec14fb86efa3fb0cbd040c29042c581329e2fe1017512868f4918eb6f7d0079d"
+            },
+            "tcga_skcm": {
+              "age_years_formula": "(-days_to_birth + days_to_collection) / 365.25",
+              "censor_time_days_formula": "latest_valid_follow_up_day - days_to_collection",
+              "death_time_days_formula": "days_to_death - days_to_collection",
+              "ensembl_duplicate_aggregation": "sum",
+              "expected_scoring_cases": 273,
+              "expected_scoring_events": 66,
+              "expected_selected_cases": 469,
+              "sample_type_precedence": [
+                "Primary Tumor",
+                "Metastatic",
+                "Additional Metastatic"
+              ]
+            }
+          }
+        },
+        "datasets": {
+          "canonical_values_sha256": "1cc594d83b886170ee65e46f46ea2b5de52557710b069d2ee66871a5616e80b2",
+          "identifier": "config/datasets.yaml",
+          "sha256": "73f0695209edf847f95986aba5fbb23129c5d96a330a33cd5367724fc5aef9e3",
+          "values": {
+            "datasets": {
+              "GSE224218": {
+                "access": {
+                  "classification": "public",
+                  "consent": "Source study consent is governed by the depositor and GEO.",
+                  "license": "NCBI GEO public-access terms.",
+                  "restrictions": "No repository-specific restriction beyond source terms."
+                },
+                "acquisition": {
+                  "manual_boundary": "Clock scores come from the pyaging scoring stage (cpgptgrimage3 from CpGPT protein proxies).",
+                  "method": "Snakemake rule acquire_geo downloads the configured files create-only with an acquisition manifest; rules build_geo_phenotype and build_geo_betas build the phenotype and beta matrix."
+                },
+                "dependence": null,
+                "downloads": [
+                  "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE224nnn/GSE224218/matrix/GSE224218-GPL13534_series_matrix.txt.gz",
+                  "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE224nnn/GSE224218/matrix/GSE224218-GPL21145_series_matrix.txt.gz",
+                  "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE224nnn/GSE224218/suppl/GSE224218_processed_data.txt.gz"
+                ],
+                "downstream_stages": [
+                  "01_data",
+                  "02_preprocessing",
+                  "03_scoring",
+                  "04_analysis",
+                  "05_sensitivity",
+                  "06_figure_data",
+                  "07_figures",
+                  "08_verification"
+                ],
+                "endpoint": "OS",
+                "expected_files": [
+                  {
+                    "name": "GSE224218_pheno.csv",
+                    "sha256": "241e85c9d40b98e119559d6acb22a03685d707be020b016ce99cf5bff548d7a6",
+                    "size_bytes": 6705
+                  },
+                  {
+                    "name": "GSE224218_clock_predictions.csv",
+                    "sha256": "ccd16c0ee48b0eef9450d1df69b6078b36db51150446053abff3b01d7787d0c8",
+                    "size_bytes": 23711
+                  }
+                ],
+                "id": "GSE224218",
+                "modalities": [
+                  "dnam"
+                ],
+                "received_form": "Two per-platform GEO series matrices with sample characteristics and one tab-separated processed beta and detection p-value matrix keyed by array barcode, downloaded from NCBI GEO.",
+                "release_identity": "GEO accession GSE224218 as retrieved on the dates its acquisition manifest records; GEO does not assign an immutable release number.",
+                "row_grains": {
+                  "analysis": "One joined GSM row before exclusions.",
+                  "processed": "One row per GSM sample in each phenotype or score artifact.",
+                  "raw": "One record per deposited GEO sample or assay row."
+                },
+                "schema": "schemas/GSE224218.schema.yaml",
+                "source": {
+                  "identifier": "GSE224218",
+                  "name": "NCBI Gene Expression Omnibus"
+                },
+                "title": "Adult intracranial ependymoma DNA-methylation cohort",
+                "upstream_source": "NCBI GEO accession GSE224218"
+              },
+              "GSE243240": {
+                "access": {
+                  "classification": "public",
+                  "consent": "Source study consent is governed by the depositor and GEO.",
+                  "license": "NCBI GEO public-access terms.",
+                  "restrictions": "No repository-specific restriction beyond source terms."
+                },
+                "acquisition": {
+                  "manual_boundary": "Clock scores come from the pyaging scoring stage (cpgptgrimage3 from CpGPT protein proxies).",
+                  "method": "Snakemake rule acquire_geo downloads the configured files create-only with an acquisition manifest; rule build_geo_phenotype builds the phenotype and rule build_geo_betas_sesame runs SeSAMe on the IDATs in the pinned R container."
+                },
+                "dependence": null,
+                "downloads": [
+                  "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE243nnn/GSE243240/matrix/GSE243240-GPL13534_series_matrix.txt.gz",
+                  "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE243nnn/GSE243240/matrix/GSE243240-GPL21145_series_matrix.txt.gz",
+                  "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE243nnn/GSE243240/suppl/GSE243240_RAW.tar"
+                ],
+                "downstream_stages": [
+                  "01_data",
+                  "02_preprocessing",
+                  "03_scoring",
+                  "04_analysis",
+                  "05_sensitivity",
+                  "06_figure_data",
+                  "07_figures",
+                  "08_verification"
+                ],
+                "endpoint": "OS",
+                "expected_files": [
+                  {
+                    "name": "GSE243240_pheno.csv",
+                    "sha256": "521170336a8a60bd0bc1bd5bd878e58e2f4b914ca3d5092448672d4328523b15",
+                    "size_bytes": 9727
+                  },
+                  {
+                    "name": "GSE243240_clock_predictions.csv",
+                    "sha256": "74b8648bdbb5a785098808a7af73b5bbf8d397ba0b469abf510937bfcdbab54c",
+                    "size_bytes": 40107
+                  }
+                ],
+                "id": "GSE243240",
+                "modalities": [
+                  "dnam"
+                ],
+                "received_form": "Two per-platform GEO series matrices with sample characteristics and one tar archive of per-sample IDAT files, downloaded from NCBI GEO.",
+                "release_identity": "GEO accession GSE243240 as retrieved on the dates its acquisition manifest records; GEO does not assign an immutable release number.",
+                "row_grains": {
+                  "analysis": "One joined GSM row before exclusions.",
+                  "processed": "One row per GSM sample in each phenotype or score artifact.",
+                  "raw": "One record per deposited GEO sample or assay row."
+                },
+                "schema": "schemas/GSE243240.schema.yaml",
+                "source": {
+                  "identifier": "GSE243240",
+                  "name": "NCBI Gene Expression Omnibus"
+                },
+                "title": "Ependymoma DNA-methylation cohort",
+                "upstream_source": "NCBI GEO accession GSE243240"
+              },
+              "MGH_COVID19": {
+                "access": {
+                  "classification": "public",
+                  "consent": "Public release of de-identified data under the source study's consent.",
+                  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) as stated on the Mendeley Data release.",
+                  "restrictions": "No re-identification or person-level linkage; ages are published as bands."
+                },
+                "acquisition": {
+                  "manual_boundary": "The study's enrollment, sampling, Olink measurement, and NPX normalisation are upstream of this repository; clock scores come from the pyaging scoring stage.",
+                  "method": "Snakemake rule acquire_mgh_covid19 downloads the three files create-only, checks each against its pinned byte size and SHA-256 (the sha256_hash Mendeley publishes) before it becomes visible, and writes an acquisition manifest."
+                },
+                "dependence": null,
+                "downstream_stages": [
+                  "01_data",
+                  "02_preprocessing",
+                  "03_scoring",
+                  "04_analysis",
+                  "05_sensitivity",
+                  "06_figure_data",
+                  "07_figures",
+                  "08_verification"
+                ],
+                "endpoint": "mortality_28d",
+                "expected_files": [
+                  {
+                    "name": "MGH_COVID19.csv",
+                    "sha256": "402aad9fae6e6d190e724b91d72fc660092a64374444cdeebef93997eae62538",
+                    "size_bytes": 36356
+                  }
+                ],
+                "id": "MGH_COVID19",
+                "modalities": [
+                  "proteomic"
+                ],
+                "pinned_downloads": [
+                  {
+                    "name": "clinical_metadata.xlsx",
+                    "sha256": "345055012aec785288ec8023ab7333c587ce327b0fa39942cb0ef4eda0ce61fa",
+                    "size": 173045,
+                    "url": "https://data.mendeley.com/public-files/datasets/nf853r8xsj/files/e81b51ed-8f29-4f2b-bccc-5b3364341e92/file_downloaded"
+                  },
+                  {
+                    "name": "olink_npx.xlsx",
+                    "sha256": "2bc99110e86067647ef62e47b1c36e0006fc37f9029d8eb6cb7b377f45deb3e5",
+                    "size": 9839547,
+                    "url": "https://data.mendeley.com/public-files/datasets/nf853r8xsj/files/430eabd8-9b62-4e5f-b7c4-75ac26567c2f/file_downloaded"
+                  },
+                  {
+                    "name": "olink_assays.xlsx",
+                    "sha256": "25cd29b49f6656899047f75f8af9519d769f640427eb87b1f6d3b94a87f5665a",
+                    "size": 1863123,
+                    "url": "https://data.mendeley.com/public-files/datasets/nf853r8xsj/files/5cf61188-4534-4e86-9114-72a833bfeddd/file_downloaded"
+                  }
+                ],
+                "received_form": "Three Excel workbooks from the Mendeley Data release nf853r8xsj version 2 (Massachusetts General Hospital emergency-department COVID-19 study) - Clinical Metadata (384 subjects), Olink Proteomics (Olink Explore NPX per sample and day), and the supplemental Olink assay table - downloaded from Mendeley Data under local names because every Mendeley file URL ends in file_downloaded.",
+                "release_identity": "Mendeley Data nf853r8xsj version 2 (CC BY 4.0), each file pinned by byte size and SHA-256 in pinned_downloads.",
+                "row_grains": {
+                  "analysis": "One patient row before the shared score intersection.",
+                  "processed": "One row per patient with a day-0 Olink sample.",
+                  "raw": "One row per subject in the clinical workbook and one row per sample (subject and day) in the Olink workbook."
+                },
+                "schema": "schemas/MGH_COVID19.schema.yaml",
+                "source": {
+                  "identifier": "nf853r8xsj version 2 (Filbin et al. 2021, Cell Reports Medicine)",
+                  "name": "Mendeley Data"
+                },
+                "title": "MGH COVID-19 Olink Explore proteomic mortality cohort",
+                "upstream_source": "Filbin et al. 2021, Cell Reports Medicine, Mendeley Data nf853r8xsj version 2"
+              },
+              "NHANES_III": {
+                "access": {
+                  "classification": "public",
+                  "consent": "Public-use release with source-study consent governed by NCHS.",
+                  "license": "NCHS public-use data terms (https://www.cdc.gov/nchs/policy/data-user-agreement.html), which govern the NHANES files and the NCHS public-use Linked Mortality Files (https://www.cdc.gov/nchs/linked-data/mortality-files/index.html), and the BioAge package's GPL-3.0 license.",
+                  "restrictions": "No re-identification or person-level linkage; mortality variables include public-use perturbation."
+                },
+                "acquisition": {
+                  "manual_boundary": "BioAge's construction of NHANES3 (data-raw/nhanes_all.R, including its outlier removal and creatinine calibration) and NCHS's public-use linkage and perturbation are upstream of this repository; BioAge's mortality columns are not used; clock scores come from the pyaging scoring stage.",
+                  "method": "Snakemake rule acquire_nhanes downloads NHANES3.rda and NHANES_III_MORT_2019_PUBLIC.dat create-only with an acquisition manifest; rule build_nhanes_cohort builds data/interim/NHANES_III/clock_inputs.parquet as config/schemas/nhanes_linage2_inputs.yaml declares, with all-cause mortality (MORTSTAT) and PERMTH_EXM follow-up from the LMF, or PERMTH_INT (from the interview) when PERMTH_EXM is missing."
+                },
+                "dependence": null,
+                "downloads": [
+                  "https://raw.githubusercontent.com/dayoonkwon/BioAge/b1f9fc02f086cd4aa74185f2335ab1366082e7fe/data/NHANES3.rda",
+                  "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/datalinkage/linked_mortality/NHANES_III_MORT_2019_PUBLIC.dat"
+                ],
+                "downstream_stages": [
+                  "01_data",
+                  "02_preprocessing",
+                  "03_scoring",
+                  "04_analysis",
+                  "05_sensitivity",
+                  "06_figure_data",
+                  "07_figures",
+                  "08_verification"
+                ],
+                "endpoint": "mortality",
+                "expected_files": [
+                  {
+                    "name": "NHANES_III.csv",
+                    "sha256": "d23432f275987a6c8fb91d7a27bdad10567e989c63e3a1194c7878a6aa64752d",
+                    "size_bytes": 961461
+                  }
+                ],
+                "id": "NHANES_III",
+                "modalities": [
+                  "bloodchem"
+                ],
+                "received_form": "The BioAge package data frame NHANES3, built by BioAge from the NHANES III adult, examination, and laboratory files, downloaded from GitHub at a pinned commit, and the NCHS 2019 public-use Linked Mortality File for NHANES III (fixed-width ASCII, follow-up through 2019-12-31) downloaded from the NCHS data-linkage site.",
+                "release_identity": "dayoonkwon/BioAge commit b1f9fc02f086cd4aa74185f2335ab1366082e7fe, file data/NHANES3.rda; mortality from the NCHS 2019 public-use Linked Mortality File NHANES_III_MORT_2019_PUBLIC.dat (follow-up through 2019-12-31) as retrieved on the date the acquisition manifest records.",
+                "row_grains": {
+                  "analysis": "One respondent row before the shared score intersection.",
+                  "processed": "One row per stable respondent identifier.",
+                  "raw": "One row per NHANES III respondent in the bundled source."
+                },
+                "schema": "schemas/NHANES_III.schema.yaml",
+                "source": {
+                  "identifier": "NHANES III 1988-1994 in dayoonkwon/BioAge commit b1f9fc02f086cd4aa74185f2335ab1366082e7fe and NCHS NHANES_III_MORT_2019_PUBLIC.dat",
+                  "name": "BioAge NHANES3 table with the NCHS 2019 public-use Linked Mortality File"
+                },
+                "title": "NHANES III blood-chemistry biological-age cohort",
+                "upstream_source": "BioAge NHANES3 table at commit b1f9fc02f086cd4aa74185f2335ab1366082e7fe and the NCHS 2019 public-use Linked Mortality File (https://www.cdc.gov/nchs/linked-data/mortality-files/index.html)"
+              },
+              "NHANES_IV": {
+                "access": {
+                  "classification": "public",
+                  "consent": "Public-use release with source-study consent governed by NCHS.",
+                  "license": "NCHS public-use data terms (https://www.cdc.gov/nchs/policy/data-user-agreement.html), which govern the NHANES files and the NCHS public-use Linked Mortality Files (https://www.cdc.gov/nchs/linked-data/mortality-files/index.html), and the BioAge package's GPL-3.0 license.",
+                  "restrictions": "No re-identification or person-level linkage; mortality variables include public-use perturbation."
+                },
+                "acquisition": {
+                  "manual_boundary": "BioAge's construction of NHANES4 (data-raw/nhanes_all.R, including its outlier removal and creatinine calibration) and NCHS's public-use linkage and perturbation are upstream of this repository; BioAge's mortality columns are not used; clock scores come from the pyaging scoring stage.",
+                  "method": "Snakemake rule acquire_nhanes downloads NHANES4.rda, the XPT files, and the six LMF files create-only with an acquisition manifest; rule build_nhanes_cohort builds data/interim/NHANES_IV/clock_inputs.parquet as config/schemas/nhanes_linage2_inputs.yaml declares, with all-cause mortality (MORTSTAT) and PERMTH_EXM follow-up from the LMF, or PERMTH_INT (from the interview) when PERMTH_EXM is missing."
+                },
+                "dependence": null,
+                "downloads": [
+                  "https://raw.githubusercontent.com/dayoonkwon/BioAge/b1f9fc02f086cd4aa74185f2335ab1366082e7fe/data/NHANES4.rda",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/BMX.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/BPQ.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/BPX.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/DEMO.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/DIQ.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/HUQ.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/KIQ.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/LAB06.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/LAB13.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/LAB16.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/LAB18.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/LAB25.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/MCQ.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/OSQ.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/PFQ.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/SSBNP_A.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/BMX_B.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/BPQ_B.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/BPX_B.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/DEMO_B.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/DIQ_B.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/HUQ_B.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/KIQ_U_B.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/L06_B.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/L13_B.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/L16_B.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/L25_B.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/L40FE_B.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/L40_B.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/MCQ_B.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/OSQ_B.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/PFQ_B.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/BMX_C.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/BPQ_C.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/BPX_C.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/DEMO_C.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/DIQ_C.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/HUQ_C.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/KIQ_U_C.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/L06COT_C.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/L06NB_C.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/L06TFR_C.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/L13_C.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/L16_C.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/L25_C.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/L40FE_C.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/L40_C.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/MCQ_C.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/OSQ_C.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/PFQ_C.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/ALB_CR_D.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/B12_D.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/BIOPRO_D.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/BMX_D.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/BPQ_D.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/BPX_D.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/CBC_D.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/COT_D.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/DEMO_D.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/DIQ_D.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/FERTIN_D.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/FETIB_D.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/FOLATE_D.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/HDL_D.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/HUQ_D.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/KIQ_U_D.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/MCQ_D.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/OSQ_D.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/PFQ_D.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/ALB_CR_E.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/BIOPRO_E.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/BMX_E.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/BPQ_E.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/BPX_E.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/CBC_E.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/COTNAL_E.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/DEMO_E.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/DIQ_E.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/FERTIN_E.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/FOLATE_E.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/HDL_E.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/HUQ_E.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/KIQ_U_E.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/MCQ_E.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/OSQ_E.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/PFQ_E.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/ALB_CR_F.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/BIOPRO_F.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/BMX_F.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/BPQ_F.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/BPX_F.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/CBC_F.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/COTNAL_F.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/DEMO_F.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/DIQ_F.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/FERTIN_F.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/FOLATE_F.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/HDL_F.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/HUQ_F.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/KIQ_U_F.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/MCQ_F.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/OSQ_F.xpt",
+                  "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/PFQ_F.xpt",
+                  "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/datalinkage/linked_mortality/NHANES_1999_2000_MORT_2019_PUBLIC.dat",
+                  "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/datalinkage/linked_mortality/NHANES_2001_2002_MORT_2019_PUBLIC.dat",
+                  "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/datalinkage/linked_mortality/NHANES_2003_2004_MORT_2019_PUBLIC.dat",
+                  "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/datalinkage/linked_mortality/NHANES_2005_2006_MORT_2019_PUBLIC.dat",
+                  "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/datalinkage/linked_mortality/NHANES_2007_2008_MORT_2019_PUBLIC.dat",
+                  "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/datalinkage/linked_mortality/NHANES_2009_2010_MORT_2019_PUBLIC.dat"
+                ],
+                "downstream_stages": [
+                  "01_data",
+                  "02_preprocessing",
+                  "03_scoring",
+                  "04_analysis",
+                  "05_sensitivity",
+                  "06_figure_data",
+                  "07_figures",
+                  "08_verification"
+                ],
+                "endpoint": "mortality",
+                "expected_files": [
+                  {
+                    "name": "NHANES_IV.csv",
+                    "sha256": "6010b6b5b884c864624452d169516573f9d2d9f1f5509a39bfde8e5b5d92e1be",
+                    "size_bytes": 3017995
+                  }
+                ],
+                "id": "NHANES_IV",
+                "modalities": [
+                  "bloodchem"
+                ],
+                "received_form": "The BioAge package data frame NHANES4 (NHANES 1999-2018) downloaded from GitHub at a pinned commit, 103 CDC NHANES 1999-2010 transport (XPT) files downloaded from the CDC NHANES website, and the six NCHS 2019 public-use Linked Mortality Files for the 1999-2010 cycles (fixed-width ASCII, follow-up through 2019-12-31) downloaded from the NCHS data-linkage site.",
+                "release_identity": "dayoonkwon/BioAge commit b1f9fc02f086cd4aa74185f2335ab1366082e7fe, file data/NHANES4.rda; mortality from the NCHS 2019 public-use Linked Mortality Files NHANES_1999_2000 through NHANES_2009_2010_MORT_2019_PUBLIC.dat (follow-up through 2019-12-31); CDC XPT and LMF files as retrieved on the dates the acquisition manifest records.",
+                "row_grains": {
+                  "analysis": "One respondent-cycle row before the shared score intersection.",
+                  "processed": "One row per respondent-cycle stable identifier.",
+                  "raw": "One row per respondent within each source wave."
+                },
+                "schema": "schemas/NHANES_IV.schema.yaml",
+                "source": {
+                  "identifier": "NHANES 1999-2010 cycles in dayoonkwon/BioAge commit b1f9fc02f086cd4aa74185f2335ab1366082e7fe, CDC NHANES XPT files, and NCHS NHANES_<cycle>_MORT_2019_PUBLIC.dat",
+                  "name": "BioAge NHANES4 table with the NCHS 2019 public-use Linked Mortality Files and CDC NHANES transport files"
+                },
+                "title": "NHANES IV pooled 1999-2010 blood-chemistry cohort",
+                "upstream_source": "BioAge NHANES4 table at commit b1f9fc02f086cd4aa74185f2335ab1366082e7fe, the NCHS 2019 public-use Linked Mortality Files (https://www.cdc.gov/nchs/linked-data/mortality-files/index.html), and CDC NHANES 1999-2010 public-use files"
+              },
+              "TCGA-NORMAL": {
+                "access": {
+                  "classification": "public",
+                  "consent": "Source consent and data sharing are governed by NIH and GDC.",
+                  "license": "NIH Genomic Data Sharing and GDC open-data terms.",
+                  "restrictions": "Open GDC data remain subject to NIH and GDC data-use policies."
+                },
+                "acquisition": {
+                  "manual_boundary": "Raw acquisition and transcriptomic scoring are explicit heavy targets outside automatic aggregates.",
+                  "method": "Explicit metered download from a frozen GDC manifest, with md5 verification and a SHA-256-pinned TCGA-CDR workbook."
+                },
+                "dependence": null,
+                "downstream_stages": [
+                  "01_data",
+                  "02_preprocessing",
+                  "03_scoring",
+                  "04_analysis",
+                  "05_sensitivity",
+                  "06_figure_data",
+                  "07_figures",
+                  "08_verification"
+                ],
+                "endpoint": "overall_survival_from_diagnosis",
+                "expected_files": [
+                  {
+                    "name": "selected_samples.csv",
+                    "sha256": "45118445b5265b9ea7f25d311fc22b2b00d8f047b52cd7286699f23e62acb002",
+                    "size_bytes": 200619
+                  },
+                  {
+                    "name": "phenotype.csv",
+                    "sha256": "3972082ed32d19da347827c38a66d516473ef4af6cf6d1a5c20f3732ccb3d0af",
+                    "size_bytes": 80764
+                  },
+                  {
+                    "name": "clinical_exclusions.csv",
+                    "sha256": "995aa9fc7eeebe83fd7a4446af68e454621c844dadb08fa084cae761f5a77996",
+                    "size_bytes": 10008
+                  },
+                  {
+                    "name": "TCGA-NORMAL_transcriptomic_scores.csv",
+                    "sha256": "ec14fb86efa3fb0cbd040c29042c581329e2fe1017512868f4918eb6f7d0079d",
+                    "size_bytes": 81507
+                  }
+                ],
+                "id": "TCGA-NORMAL",
+                "modalities": [
+                  "transcriptomic"
+                ],
+                "received_form": "Open GDC STAR - Counts gene-expression files with frozen file metadata and the TCGA-CDR clinical workbook.",
+                "release_identity": "GDC Data Release 46.0 and the pinned TCGA-CDR clinical workbook.",
+                "row_grains": {
+                  "analysis": "One diagnosis-origin patient row with four transcriptomic clocks and a descriptive project label.",
+                  "processed": "A 740-case selected ledger and 718-case phenotype and transcriptomic scores.",
+                  "raw": "One GDC RNA-file metadata record or TCGA-CDR case record."
+                },
+                "schema": "schemas/TCGA-NORMAL.schema.yaml",
+                "source": {
+                  "identifier": "TCGA Solid Tissue Normal Data Release 46.0 and Liu et al. 2018 TCGA-CDR",
+                  "name": "NCI Genomic Data Commons and TCGA-CDR"
+                },
+                "title": "Pan-TCGA Solid Tissue Normal transcriptomic cohort",
+                "upstream_source": "NCI GDC TCGA open Data Release 46.0 and Liu et al. 2018 TCGA-CDR"
+              },
+              "TCGA-SKCM": {
+                "access": {
+                  "classification": "public",
+                  "consent": "Source consent and data sharing are governed by NIH and GDC.",
+                  "license": "NIH Genomic Data Sharing and GDC open-data terms.",
+                  "restrictions": "Open GDC data remain subject to NIH and GDC data-use policies."
+                },
+                "acquisition": {
+                  "manual_boundary": "Raw assay acquisition is an explicit heavy target and is not part of automatic aggregates.",
+                  "method": "Explicit metered download and tracked selection, preprocessing, and scoring targets."
+                },
+                "dependence": null,
+                "downstream_stages": [
+                  "01_data",
+                  "02_preprocessing",
+                  "03_scoring",
+                  "04_analysis",
+                  "05_sensitivity",
+                  "06_figure_data",
+                  "07_figures",
+                  "08_verification"
+                ],
+                "endpoint": "post_collection_survival",
+                "expected_files": [
+                  {
+                    "name": "selected_samples.csv",
+                    "sha256": "62c8bd347d5aac24c6e2b2a37b09d5b8056f0ba5040f5d00541c7582fbfc2743",
+                    "size_bytes": 146333
+                  },
+                  {
+                    "name": "phenotype.csv",
+                    "sha256": "262f7c1bf61bdac7b079c13b036df45e04c182c3f58092eb0be950eb63334d8f",
+                    "size_bytes": 28952
+                  },
+                  {
+                    "name": "clinical_exclusions.csv",
+                    "sha256": "41c7e9b8139e36a3b7a53db3fac342bd3c4edb4a52d262370e53cbc4dea56b1a",
+                    "size_bytes": 34583
+                  },
+                  {
+                    "name": "TCGA-SKCM_clock_predictions.csv",
+                    "sha256": "9e8ff46db0074d5ffae89a76021824dbc9cd4c4f13b35d5b9d2446db1869ff23",
+                    "size_bytes": 45155
+                  }
+                ],
+                "id": "TCGA-SKCM",
+                "modalities": [
+                  "dnam"
+                ],
+                "received_form": "Open GDC assay and clinical files downloaded from a frozen metadata snapshot.",
+                "release_identity": "GDC Data Release 45.0 frozen metadata snapshot dated 2026-08-06.",
+                "row_grains": {
+                  "analysis": "One joined collection-origin patient row with seven DNA-methylation clocks before final assertions.",
+                  "processed": "A 469-row selected ledger and 273-row phenotype and score blocks.",
+                  "raw": "One row per GDC assay-file record or clinical record."
+                },
+                "schema": "schemas/TCGA-SKCM.schema.yaml",
+                "source": {
+                  "identifier": "TCGA-SKCM Data Release 45.0",
+                  "name": "NCI Genomic Data Commons"
+                },
+                "title": "TCGA skin cutaneous melanoma DNA-methylation cohort",
+                "upstream_source": "NCI GDC TCGA-SKCM open Data Release 45.0"
+              }
+            },
+            "schema_version": 1
+          }
+        }
+      }
+    }
+  },
+  "container_identity": null,
+  "effective_config_sha256": "075e2456d3968919ddf00cd7fbe7b47a11d33d392ff03cc45f9b766bf061d383",
+  "environment_identity": {
+    "lockfile": {
+      "path": "uv.lock",
+      "sha256": "72fcaa047d1d402fd9581974de22a28eca8dd2adc61fa7915c98628c584e36f3"
+    },
+    "package_versions": {
+      "hrgaming": "0.1.0"
+    },
+    "python_version": "3.11.17"
+  },
+  "inputs": [
+    {
+      "identifier": "config/analysis/cox_fit.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "c37a47de77d4009b9161e828643cf3f2c4002b619e56c5b525757ceea59cf5ac",
+      "size_bytes": 460
+    },
+    {
+      "identifier": "config/analysis/cpgpt.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "65e409945b22989eca6af9ad787bd2c1e7674afc1506a6ca29345a9e6048f4f3",
+      "size_bytes": 121
+    },
+    {
+      "identifier": "config/analysis/figure_data.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "b3ce35495b1b384e4a5ea74c22d575359bec135f59957fc8f3b3a0b2874eeb9f",
+      "size_bytes": 62
+    },
+    {
+      "identifier": "config/analysis/figure_illustration.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "df8f275b6dc5709a97e023f1abcb4750c7b7e111f602f0b5ea8dc47f375cf1e7",
+      "size_bytes": 257
+    },
+    {
+      "identifier": "config/analysis/fixed_attacks.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "e7539b19b6d3e831c779acfca57abf2e99a26a6a3dab90a33abe8d89e29075b7",
+      "size_bytes": 70
+    },
+    {
+      "identifier": "config/analysis/known_hr_simulation.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "1b66655b7f12d8b6767de8e1de8e771bdf5c71627e9d96245e0af64cd03f6447",
+      "size_bytes": 716
+    },
+    {
+      "identifier": "config/analysis/martingale.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "1c02be06f241e5ab76466e05771c21a80785e44ac521e29b3ba96d7c44db5650",
+      "size_bytes": 275
+    },
+    {
+      "identifier": "config/analysis/pyaging.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "13402d954e5441cdbdd2e8518ceff6fcd88b3efe5dc9625e5ac48734617be739",
+      "size_bytes": 3400
+    },
+    {
+      "identifier": "config/analysis/quartiles.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "1b7c2a4874d8aadd0d33be446b49929edaea8f07e44884e124b25762dfad5328",
+      "size_bytes": 46
+    },
+    {
+      "identifier": "config/analysis/robust_hr.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "a74304f34807589085b031a3b22cee833e3fbd1e9c6c8635040a8b9dd07745c9",
+      "size_bytes": 185
+    },
+    {
+      "identifier": "config/analysis/run.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "c916244cec6d7c80f56d1d348affc8ac1cdc82e86cb16e87498d860bf13e4995",
+      "size_bytes": 47
+    },
+    {
+      "identifier": "config/analysis/scope.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "c9c6db5d0041faa728df966225f18f277099b536a6fc14b20dbb0b620ebc62b4",
+      "size_bytes": 81
+    },
+    {
+      "identifier": "config/analysis/sweeps.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "7150e200bba19b8d4ab22617fc61f898af1503bf6e4eb58f029ad793d8d07b04",
+      "size_bytes": 515
+    },
+    {
+      "identifier": "config/analysis/tcga_normal.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "257cda8855ff8d4fc27e74ec75a814c4a663122d53161b6f4c7624b9e712d809",
+      "size_bytes": 2332
+    },
+    {
+      "identifier": "config/analysis/tcga_skcm.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "7a84a414dac8360ad6b6474d1c5c425fdd0b0af7a76730a09bc1f20ab5880d4f",
+      "size_bytes": 428
+    },
+    {
+      "identifier": "config/datasets.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "73f0695209edf847f95986aba5fbb23129c5d96a330a33cd5367724fc5aef9e3",
+      "size_bytes": 26975
+    },
+    {
+      "identifier": "config/pyaging_models.json",
+      "media_type": null,
+      "role": null,
+      "sha256": "1d6e1ee8a5c1d9a6c8eca2df771eba38ce2af3fb527720209e1491a08a8dfa0d",
+      "size_bytes": 15507
+    },
+    {
+      "identifier": "config/schemas/NHANES_IV.schema.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "5fecabcf10c28be34ccf03b1dab59f5fa966065af86a0329e284370086b8350f",
+      "size_bytes": 2536
+    },
+    {
+      "identifier": "data/interim/NHANES_IV/clock_inputs.parquet",
+      "media_type": null,
+      "role": null,
+      "sha256": "3c95b48d947a36420aea5ae31d7a3d2e45a84127a54453248b21249733af8912",
+      "size_bytes": 2010113
+    },
+    {
+      "identifier": "model-pin/pyaging/homeostaticdysregulation@8ab9eb75f3fb4593a9996004eaf27ec2e6c06db9/config.json",
+      "media_type": null,
+      "role": "pyaging_model_pin",
+      "sha256": "2f4c2215e3e3704d89fa5cfeafaf9eb099a444857fee9afe3bfa1b9cdb011707",
+      "size_bytes": 2005
+    },
+    {
+      "identifier": "model-pin/pyaging/homeostaticdysregulation@8ab9eb75f3fb4593a9996004eaf27ec2e6c06db9/homeostaticdysregulation.pt",
+      "media_type": null,
+      "role": "pyaging_model_pin",
+      "sha256": "8b44fe67439163e231f1764eb6d5b045e0d4d5c1e6383e19736db2162bd7e74a",
+      "size_bytes": 9557
+    },
+    {
+      "identifier": "model-pin/pyaging/kdmage@d0e4eec3b4b09802310f1edf37874d126c36e40e/config.json",
+      "media_type": null,
+      "role": "pyaging_model_pin",
+      "sha256": "040dd982e793dc5c7169beadb2a43b24c18bb74cc5d8553dc58a81348b6da61f",
+      "size_bytes": 1385
+    },
+    {
+      "identifier": "model-pin/pyaging/kdmage@d0e4eec3b4b09802310f1edf37874d126c36e40e/kdmage.pt",
+      "media_type": null,
+      "role": "pyaging_model_pin",
+      "sha256": "7f0d59dc615f4052bfb381958b90505666cf525cf09a9c2e2586f8a28310851b",
+      "size_bytes": 7103
+    },
+    {
+      "identifier": "model-pin/pyaging/linage2@ec1ae0c1aaaadcdc398ad51553cbd26a078f304f/config.json",
+      "media_type": null,
+      "role": "pyaging_model_pin",
+      "sha256": "fd7846c56f702a2e8381f07aea32723a2d86da574cdd36fa3c405b635b08c34a",
+      "size_bytes": 3993
+    },
+    {
+      "identifier": "model-pin/pyaging/linage2@ec1ae0c1aaaadcdc398ad51553cbd26a078f304f/linage2.pt",
+      "media_type": null,
+      "role": "pyaging_model_pin",
+      "sha256": "9d5684e0c43ff201e44446de17346c25e7d97ff7500b7ef9cdb6a5b47ab75a5d",
+      "size_bytes": 76839
+    },
+    {
+      "identifier": "model-pin/pyaging/phenoage@7d486793427f34058eb8bcfb4010777a10caa63b/config.json",
+      "media_type": null,
+      "role": "pyaging_model_pin",
+      "sha256": "6882606346f62118141e3d9bdf8c3351143d46b8c8dc003ca9379882cd85e126",
+      "size_bytes": 1517
+    },
+    {
+      "identifier": "model-pin/pyaging/phenoage@7d486793427f34058eb8bcfb4010777a10caa63b/phenoage.pt",
+      "media_type": null,
+      "role": "pyaging_model_pin",
+      "sha256": "86b0b7418082b7ebf1a9ca6054a827b26c5c3442448991c2d895f9790665e41d",
+      "size_bytes": 5229
+    },
+    {
+      "identifier": "results/reports/configuration_manifest.json",
+      "media_type": null,
+      "role": "configuration_manifest",
+      "sha256": "273f8e19a0bef4cfdcec3d7dc18817e56f5fdd7fce02b30c7243fd68528b7cd5",
+      "size_bytes": 51027
+    },
+    {
+      "identifier": "src/hrgaming/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "bb698530d5b52bdf4477f06ab8fa766f6ed6e91b079064c13c9b0c90fbec2940",
+      "size_bytes": 76
+    },
+    {
+      "identifier": "src/hrgaming/acquisition.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "e1ec435fda2eec9909206e3efa70fe2fa60e9f727a771726ad829b0abcd85d08",
+      "size_bytes": 15469
+    },
+    {
+      "identifier": "src/hrgaming/analysis_frames.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "ed13b3b525145b06b29c9fbab5b3ccf869d5c4f988d410715e5fc647b2d97fc0",
+      "size_bytes": 54791
+    },
+    {
+      "identifier": "src/hrgaming/arrays.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "deaf0287a7b718538ae58dc619552307af9f8aff4a59678765765387e4725090",
+      "size_bytes": 2991
+    },
+    {
+      "identifier": "src/hrgaming/configuration.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "21c46a1cee228c03df2ec2a76cc6c78a0617dd01dbe9ea9cc02bde9fffb76138",
+      "size_bytes": 63615
+    },
+    {
+      "identifier": "src/hrgaming/core/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "9e763a39cb17022dd95a727f1ee1fba1abe67f10dd4329507b04723c22553032",
+      "size_bytes": 70
+    },
+    {
+      "identifier": "src/hrgaming/core/hr_metrics.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "76d02ffc54403af5edfca1103dfee3426e18aecab548ad8af9d6333826468c84",
+      "size_bytes": 27675
+    },
+    {
+      "identifier": "src/hrgaming/credential_safety.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "5040042571b4b286ca41576773b0359510f9b2bd1dbb474646c9d6adca45c397",
+      "size_bytes": 1949
+    },
+    {
+      "identifier": "src/hrgaming/data_contracts.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "cca57bedf40b45cfe6e6bb1a9ffe761b7ad9a7cf90e2259c159628c493126a21",
+      "size_bytes": 70777
+    },
+    {
+      "identifier": "src/hrgaming/datasets.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "cbe9a55aca673ff4aa7faa194ed6bf9bcd2668a6d7510dea529668af19f84772",
+      "size_bytes": 2638
+    },
+    {
+      "identifier": "src/hrgaming/geo_cohorts.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "43a78dd6cd1ff0ba79c51c8aaf23e62c7fa9d6acc6afffac178340d524318b8e",
+      "size_bytes": 19590
+    },
+    {
+      "identifier": "src/hrgaming/geo_io.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "2e5d28e9c7d5f0e3d74883f05df9e145c19187325205e0436ffc11e54325674b",
+      "size_bytes": 7436
+    },
+    {
+      "identifier": "src/hrgaming/io.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "e9efc707f84d756a4637c1d4a069d828e80f43438d286ce26ed69fd4c483477c",
+      "size_bytes": 39604
+    },
+    {
+      "identifier": "src/hrgaming/mgh_covid.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "427061d4b1fba80c8f06c890f824632f3c643d87c0be9d0bd44d73cbb2c8c40e",
+      "size_bytes": 18260
+    },
+    {
+      "identifier": "src/hrgaming/nhanes.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "bcaf9bb4371765463cd25d2b01d8afe0516bdb0288d6efa12d251cd42a332f1d",
+      "size_bytes": 47468
+    },
+    {
+      "identifier": "src/hrgaming/paths.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "e4a89a15b0340e897a225364cdbf60915f0434c3069b262a21057b7e7126ee29",
+      "size_bytes": 9971
+    },
+    {
+      "identifier": "src/hrgaming/processed_checkpoint.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "941335e786d8931b2cbc141b9ab52d050223f7b8046de131f3a026489a8e3d81",
+      "size_bytes": 18722
+    },
+    {
+      "identifier": "src/hrgaming/producer_provenance.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "7e972f32f0c33baae07283addd5a9481ac7762d4785792d881359648f427f36f",
+      "size_bytes": 8948
+    },
+    {
+      "identifier": "src/hrgaming/rule_logging.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "4ad426f1d303225cba94fb84aaf29aaa80d834485107fdee573c80e54f639f70",
+      "size_bytes": 1271
+    },
+    {
+      "identifier": "src/hrgaming/score_contracts.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "36dfd2f2b7925acd32ab9b2afbf19a61e96acb96f8dd8aab2d6ed91cdc1eb50a",
+      "size_bytes": 1035
+    },
+    {
+      "identifier": "src/hrgaming/scoring/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "3de10f845d1f118ac2e5f920883d5d377b0746ca036b602219ffacccd959ace8",
+      "size_bytes": 404
+    },
+    {
+      "identifier": "src/hrgaming/scoring/models.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "7c550a107d8b6312d05ecc79c094414872f4ca41519c37682322980abcc68f15",
+      "size_bytes": 12361
+    },
+    {
+      "identifier": "src/hrgaming/scoring/pyaging.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "058c2fdf962e5dd78e6f7c231d8bc4daeb248481a582755f80ff8850a319dc76",
+      "size_bytes": 48554
+    },
+    {
+      "identifier": "src/hrgaming/stage_provenance.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "83dcaa4fe8b4b90d411cc4bcaf1c60858c2b85482e0d41fb76746474d98566bc",
+      "size_bytes": 41707
+    },
+    {
+      "identifier": "src/hrgaming/tcga_normal/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "5d0910722d7cc8826f07395ea117fe190557dd642cef0fb352b3a248cf4fdf4d",
+      "size_bytes": 65
+    },
+    {
+      "identifier": "src/hrgaming/tcga_normal/clinical.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "183f9b25a61e365af7d2ccf5b1ba3dcd37381ef228bb7d263cbcfb4e3440d02e",
+      "size_bytes": 3851
+    },
+    {
+      "identifier": "src/hrgaming/tcga_normal/contracts.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "b508f05bfef60827d1a2b31c2f9811aa0b7cfee45b863aa4684d0273af6a7049",
+      "size_bytes": 684
+    },
+    {
+      "identifier": "src/hrgaming/tcga_normal/selection.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "a86ce916099ae18347daaf7023d0b6461acee4572c69fbc0252ac4f7d2f91383",
+      "size_bytes": 2038
+    },
+    {
+      "identifier": "src/hrgaming/tcga_skcm/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "265ff452ad84bdfb5c9cd33f0b2944748bd39af963c57d06d287f3d93eea8a0c",
+      "size_bytes": 342
+    },
+    {
+      "identifier": "src/hrgaming/tcga_skcm/contracts.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "b8192147aa8117c554b26badd28cc46e7f73bfed1d5dba46b0ba43d5218b8f4b",
+      "size_bytes": 7085
+    },
+    {
+      "identifier": "src/hrgaming/tcga_skcm/manifest.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "946f537e49237b1461182c8dfebf62d1f83192f0698df0f25c6deb61dcbbb049",
+      "size_bytes": 13241
+    },
+    {
+      "identifier": "src/hrgaming/tcga_skcm/rna.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "87e3e326ea1c01a62629741786c846af9b3684b6fa4a53bd5bfe9594661187a5",
+      "size_bytes": 12431
+    },
+    {
+      "identifier": "src/hrgaming/tcga_skcm/selection.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "7558a93a85166230095c2f86045d9ef65158fb947c6fd0fa91815102b19a243d",
+      "size_bytes": 10826
+    },
+    {
+      "identifier": "src/hrgaming/workflow.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "5c80b22ecbd551a73fbb95271370271178cc26e4cc2a91d758d999e00cc88963",
+      "size_bytes": 17835
+    }
+  ],
+  "outputs": [
+    {
+      "destination": "data/processed/bloodchem/NHANES_IV.csv",
+      "media_type": "text/csv",
+      "schema_identifier": null,
+      "sha256": "16f135adc2262b5ebd32a77894a3d7b99068da5980e44d8dbcba7d700b31128c",
+      "size_bytes": 3005364
+    },
+    {
+      "destination": "data/processed/bloodchem/NHANES_IV_feature_fill_report.csv",
+      "media_type": "text/csv",
+      "schema_identifier": null,
+      "sha256": "7a4ea88eed382f164e18c64db2c719e07629186d7f40853c08c3bedd7fbd18da",
+      "size_bytes": 3933
+    },
+    {
+      "destination": "data/processed/bloodchem/NHANES_IV_fill_report.csv",
+      "media_type": "text/csv",
+      "schema_identifier": null,
+      "sha256": "7f329dd43674aa6562ed2c6432fb6577af6479d0fe28df71a9440ce077bbc099",
+      "size_bytes": 3667459
+    },
+    {
+      "destination": "data/processed/bloodchem/NHANES_IV_range_report.csv",
+      "media_type": "text/csv",
+      "schema_identifier": null,
+      "sha256": "d705d4e9f4456c62b015646dfbece8f4cc5f12b7a6da17e4343d32fb8e83e0a3",
+      "size_bytes": 6550
+    },
+    {
+      "destination": "data/processed/bloodchem/NHANES_IV_time_origin.csv",
+      "media_type": "text/csv",
+      "schema_identifier": null,
+      "sha256": "d41e638256cf13c3ac58716b43d7434ffbc89b167654eff9b82557d2a9fd2b15",
+      "size_bytes": 701349
+    }
+  ],
+  "override_ledger": [],
+  "producing_git_commit": "2c445840bb123826bf3e56e955fe9f0f9b5c496a",
+  "randomness_scope": "deterministic",
+  "schema_version": 1,
+  "seed": null,
+  "stage_identifier": "03.score_pyaging_bloodchem"
+}

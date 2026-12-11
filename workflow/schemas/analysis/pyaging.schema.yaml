@@ -1,0 +1,128 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required:
+- pyaging
+$defs:
+  clock_list:
+    type: array
+    minItems: 1
+    uniqueItems: true
+    items:
+      type: string
+      minLength: 1
+properties:
+  pyaging:
+    type: object
+    additionalProperties: false
+    required:
+    - clocks
+    - cpgpt_proxy_features
+    - imputer_strategy
+    - modalities
+    - no_reference_clocks
+    - precomputed
+    - revision
+    - tage_human_max_lifespan_years
+    - tage_mouse_months_factor
+    properties:
+      revision:
+        type: string
+        minLength: 1
+      imputer_strategy:
+        enum:
+        - median
+      no_reference_clocks:
+        $ref: '#/$defs/clock_list'
+      tage_human_max_lifespan_years:
+        type: number
+        exclusiveMinimum: 0
+      tage_mouse_months_factor:
+        type: number
+        exclusiveMinimum: 0
+      modalities:
+        type: object
+        additionalProperties: false
+        required:
+        - bloodchem
+        - dnam
+        - proteomic
+        - transcriptomic
+        properties:
+          dnam:
+            $ref: '#/$defs/clock_list'
+          transcriptomic:
+            $ref: '#/$defs/clock_list'
+          bloodchem:
+            $ref: '#/$defs/clock_list'
+          proteomic:
+            $ref: '#/$defs/clock_list'
+      clocks:
+        type: object
+        minProperties: 1
+        additionalProperties:
+          type: object
+          additionalProperties: false
+          required:
+          - modality
+          - orientation
+          - pyaging_name
+          - unit
+          properties:
+            pyaging_name:
+              type:
+              - string
+              - 'null'
+              minLength: 1
+            modality:
+              enum:
+              - dnam
+              - transcriptomic
+              - bloodchem
+              - proteomic
+            unit:
+              type: string
+              minLength: 1
+            orientation:
+              const: 1
+      precomputed:
+        type: object
+        additionalProperties:
+          type: object
+          additionalProperties: false
+          required:
+          - provider
+          - scores
+          properties:
+            provider:
+              type: string
+              minLength: 1
+            scores:
+              type: array
+              minItems: 1
+              items:
+                type: object
+                additionalProperties: false
+                required:
+                - clock
+                - column
+                properties:
+                  clock:
+                    type: string
+                    minLength: 1
+                  column:
+                    type: string
+                    minLength: 1
+      cpgpt_proxy_features:
+        type: object
+        additionalProperties: false
+        required:
+        - head
+        properties:
+          head:
+            type: array
+            minItems: 3
+            uniqueItems: true
+            items:
+              type: string
+              minLength: 1

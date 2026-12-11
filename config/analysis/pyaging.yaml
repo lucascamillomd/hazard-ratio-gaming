@@ -1,0 +1,74 @@
+pyaging:
+  revision: main
+  imputer_strategy: median
+  no_reference_clocks: [phenoage, cpgptgrimage3]
+  tage_human_max_lifespan_years: 122.5
+  tage_mouse_months_factor: 48
+  modalities:
+    dnam: [altumage, pchorvath2013, pcphenoage, grimage2, systemsage, dunedinpace, cpgptgrimage3]
+    transcriptomic: [tage_mortality, tage_chronoage, pasta_reg, pasta]
+    bloodchem: [phenoage, kdm, hd, linage2]
+    proteomic: [organage_conventional, organage_conventional_mortality, organage_organismal, organage_organismal_mortality]
+  clocks:
+    altumage: {pyaging_name: altumage, modality: dnam, unit: years, orientation: 1}
+    pchorvath2013: {pyaging_name: pchorvath2013, modality: dnam, unit: years, orientation: 1}
+    pcphenoage: {pyaging_name: pcphenoage, modality: dnam, unit: years, orientation: 1}
+    grimage2: {pyaging_name: grimage2, modality: dnam, unit: years, orientation: 1}
+    systemsage: {pyaging_name: systemsage, modality: dnam, unit: years, orientation: 1}
+    dunedinpace: {pyaging_name: dunedinpace, modality: dnam, unit: biological years per chronological year, orientation: 1}
+    cpgptgrimage3: {pyaging_name: cpgptgrimage3, modality: dnam, unit: years, orientation: 1}
+    tage_mortality: {pyaging_name: tagemortality, modality: transcriptomic, unit: log10 hazard ratio, orientation: 1}
+    tage_chronoage: {pyaging_name: tage, modality: transcriptomic, unit: human years, orientation: 1}
+    pasta_reg: {pyaging_name: reg, modality: transcriptomic, unit: years, orientation: 1}
+    pasta: {pyaging_name: pasta, modality: transcriptomic, unit: "Pasta age score on the pyaging 0.5.7 scale (output constant -4.7635, biolearn/bioRxiv v1; 0.528x the scale of the current Pasta package)", orientation: 1}
+    phenoage: {pyaging_name: phenoage, modality: bloodchem, unit: years, orientation: 1}
+    kdm: {pyaging_name: kdmage, modality: bloodchem, unit: years, orientation: 1}
+    hd: {pyaging_name: homeostaticdysregulation, modality: bloodchem, unit: unitless log Mahalanobis distance, orientation: 1}
+    linage2: {pyaging_name: linage2, modality: bloodchem, unit: years, orientation: 1}
+    organage_conventional: {pyaging_name: organagechronologicalolink1500conventional, modality: proteomic, unit: years, orientation: 1}
+    organage_conventional_mortality: {pyaging_name: organagemortalityolink1500conventional, modality: proteomic, unit: relative natural-log mortality hazard, orientation: 1}
+    organage_organismal: {pyaging_name: organagechronologicalolink1500organismal, modality: proteomic, unit: years, orientation: 1}
+    organage_organismal_mortality: {pyaging_name: organagemortalityolink1500organismal, modality: proteomic, unit: relative natural-log mortality hazard, orientation: 1}
+    horvath2013: {pyaging_name: null, modality: dnam, unit: years, orientation: 1}
+    dnamphenoage: {pyaging_name: null, modality: dnam, unit: years, orientation: 1}
+    dunedinpoam: {pyaging_name: null, modality: dnam, unit: biological years per chronological year, orientation: 1}
+  # Clock scores a provider published precomputed, per cohort: never scored with
+  # pyaging and pinned by the cohort's acquisition, not by config/pyaging_models.json.
+  # scores lists the cohort's clocks in its clock order, each with its source column;
+  # grimage2 here is NCHS's GrimAge2 (GrimAge2Mort), not pyaging's model.
+  precomputed:
+    NHANES_DNAM:
+      provider: "NCHS public-use NHANES 1999-2002 DNA methylation epigenetic biomarkers (dnmepi.sas7bdat, published 2024-07-31), computed by NCHS from whole-blood Illumina EPIC v1 arrays"
+      scores:
+        - {clock: horvath2013, column: HorvathAge}
+        - {clock: dnamphenoage, column: PhenoAge}
+        - {clock: grimage2, column: GrimAge2Mort}
+        - {clock: dunedinpoam, column: DunedinPoAm}
+  # CpGPT proxy feature contract: cpgptgrimage3's head inputs in pyaging 0.5.7's
+  # model-feature order (age, seven GrimAge2 proxies, 16 CpGPT protein z-scores).
+  cpgpt_proxy_features:
+    head:
+      - age
+      - grimage2timp1
+      - grimage2packyrs
+      - grimage2logcrp
+      - grimage2adm
+      - grimage2leptin
+      - grimage2gdf15
+      - cpgpt_s100a9
+      - cpgpt_tnfrsf13c
+      - cpgpt_tgfb1
+      - cpgpt_tek
+      - cpgpt_ccl14
+      - cpgpt_tnfsf15
+      - cpgpt_lilrb2
+      - cpgpt_tnf
+      - cpgpt_chit1
+      - cpgpt_postn
+      - cpgpt_il34
+      - cpgpt_pdcd1
+      - grimage2pai1
+      - cpgpt_cst3
+      - cpgpt_cxcl2
+      - cpgpt_gzma
+      - cpgpt_il5

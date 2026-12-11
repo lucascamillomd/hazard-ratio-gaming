@@ -1,0 +1,8 @@
+robust_hr:
+  age_basis_degree: 2
+  quantile_min: 0.025
+  quantile_max: 0.975
+  quantile_count: 39
+  solver_tolerance: 1.0e-9
+  plateau_tolerance: 1.0e-7
+  degeneracy_tolerance: 1.0e-12

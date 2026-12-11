@@ -1,0 +1,6 @@
+cpgpt:
+  seed: 42
+  max_input_length: 10000
+  precision: "32"
+  repeatability_dataset: GSE224218
+  repeatability_seed: 7

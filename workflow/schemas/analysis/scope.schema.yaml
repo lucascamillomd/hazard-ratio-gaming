@@ -1,0 +1,23 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required:
+- scope
+properties:
+  scope:
+    type: object
+    additionalProperties: false
+    required:
+    - expected_arms
+    - expected_biological_cohorts
+    - expected_frames
+    properties:
+      expected_frames:
+        type: integer
+        minimum: 1
+      expected_biological_cohorts:
+        type: integer
+        minimum: 1
+      expected_arms:
+        type: integer
+        minimum: 1

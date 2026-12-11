@@ -1,0 +1,13 @@
+dataset,modality,clock,endpoint,n,n_events,score_state,method,candidate,HR,CI_low,CI_high,p,fit_status,fit_error
+MESA_PROTEOME_T2D,proteomic,organage_conventional,incident_treated_t2d,2976,305,original,original,identity,0.98541698592703,0.7973247241092046,1.2178810048044042,0.8918681256977282,ok,
+MESA_PROTEOME_T2D,proteomic,organage_conventional,incident_treated_t2d,2976,305,monotone,monotone,log1p_x50,0.9384542314254944,0.900091988019162,0.9784514874069364,0.0028549566295545,ok,
+MESA_PROTEOME_T2D,proteomic,organage_conventional,incident_treated_t2d,2976,305,age_blend,age_blend,w=0.99,0.2306591934315807,1.508072742605159e-10,352792421.820445,0.8918681256977282,ok,
+MESA_PROTEOME_T2D,proteomic,organage_conventional_mortality,incident_treated_t2d,2976,305,original,original,identity,1.1748608839132777,1.0247293960665436,1.346987899291077,0.0208793316355458,ok,
+MESA_PROTEOME_T2D,proteomic,organage_conventional_mortality,incident_treated_t2d,2976,305,monotone,monotone,log1p_x50,1.411994328374831,0.9863833195671592,2.02125070833271,0.0594226830486177,ok,
+MESA_PROTEOME_T2D,proteomic,organage_conventional_mortality,incident_treated_t2d,2976,305,age_blend,age_blend,w=0.99,9399257.207252994,11.403711950437147,7747129744425.954,0.0208793316355458,ok,
+MESA_PROTEOME_T2D,proteomic,organage_organismal,incident_treated_t2d,2976,305,original,original,identity,1.0076215317993436,0.8255028719456504,1.2299183756352832,0.9404954779878556,ok,
+MESA_PROTEOME_T2D,proteomic,organage_organismal,incident_treated_t2d,2976,305,monotone,monotone,log1p_x50,1.4305664047504263,0.5347603901191951,3.826985461552984,0.4757148182218323,ok,
+MESA_PROTEOME_T2D,proteomic,organage_organismal,incident_treated_t2d,2976,305,age_blend,age_blend,w=0.99,2.13392888965729,4.8540385059866815e-09,938116271.7390456,0.9404954779878556,ok,
+MESA_PROTEOME_T2D,proteomic,organage_organismal_mortality,incident_treated_t2d,2976,305,original,original,identity,1.2310705338488437,1.080521269740016,1.4025958597515895,0.0017864711475717,ok,
+MESA_PROTEOME_T2D,proteomic,organage_organismal_mortality,incident_treated_t2d,2976,305,monotone,monotone,log1p_x50,1.609829723198565,1.116708612042083,2.3207054282087927,0.0107258805232307,ok,
+MESA_PROTEOME_T2D,proteomic,organage_organismal_mortality,incident_treated_t2d,2976,305,age_blend,age_blend,w=0.99,984012685.8356785,2239.6711718691995,432331753896457.6,0.0017864711475717,ok,

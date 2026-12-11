@@ -1,0 +1,12 @@
+martingale:
+  base_seed: 42
+  n_boot: 200
+  n_bins: 20
+  x_grid_size: 80
+  lowess_fraction: 0.7
+  lowess_robust_iterations: 0
+  lowess_delta_fraction: 0.01
+  grid_probability_min: 0.02
+  grid_probability_max: 0.98
+  bootstrap_interval_min: 2.5
+  bootstrap_interval_max: 97.5

@@ -1,0 +1,14 @@
+# Digests of the R image's base, resolved on 2026-07-25 with
+#   docker buildx imagetools inspect bioconductor/bioconductor_docker:RELEASE_3_19
+# docker/r/Dockerfile.r pins `index` in its FROM line. The two platform digests are
+# the manifests that the index resolves to.
+# The format is one `key=value` per line, and `#` starts a comment. The file sits at
+# a fixed tracked path so that tools can read the base image identity without
+# parsing the Dockerfile. tests/test_docker_r_environment.py reads it and requires
+# it to agree with the FROM line.
+repository=bioconductor/bioconductor_docker
+tag=RELEASE_3_19
+index=sha256:c74fd973f50818c4044225c8cfcf318fa11087d5df1b6a08a5a604abbe91195a
+linux/amd64=sha256:4ad625d91f659345aa3d60a9c9a4713517c0c1c7af265806fe6820eddab17ed4
+linux/arm64=sha256:0d30d92ae2f05516e0ebe87aca0867967df6e1f5865f59bf16db466b24209bcd
+resolved_on=2026-07-25

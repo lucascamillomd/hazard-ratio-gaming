@@ -1,0 +1,933 @@
+# NHANES clock-input map: pyaging feature -> source column, per cohort and cycle.
+#
+# Read by hrgaming.nhanes (rule build_nhanes_cohort). Every value here sets the
+# interim table data/interim/<dataset>/clock_inputs.parquet that pyaging scores.
+#
+# Sources
+# - BioAge tables NHANES3 and NHANES4 (dayoonkwon/BioAge, data/NHANES3.rda and
+#   data/NHANES4.rda at the commit below) supply identifiers, age, sex, and every
+#   PhenoAge, KDM, and HD input; no BioAge mortality column (status, time,
+#   eligstat, ucod_leading, permth_int) is read. BioAge set biomarker values
+#   more than 5 SD from their sex-specific mean to missing and calibrated NHANES III
+#   and 1999-2000/2005-2006 creatinine; those cleaned columns are used as shipped.
+# - CDC NHANES 1999-2010 transport (XPT) files supply the LinAge2-only inputs,
+#   joined on SEQN within each cycle. A cycle entry of null means the cycle did not
+#   collect that variable; the column is then missing for that cycle's respondents.
+#   Every factor converts the source unit to the pyaging 0.5.7 registry unit.
+# - NCHS public-use Linked Mortality Files, 2019 release (follow-up through
+#   2019-12-31): NHANES_III_MORT_2019_PUBLIC.dat and
+#   NHANES_<cycle>_MORT_2019_PUBLIC.dat for the six 1999-2010 cycles, joined on
+#   SEQN within each wave, supply the outcome (see survival below).
+#
+# Disclosures
+# - Age is the age at the screening interview in whole years, as BioAge ships it
+#   (NHANES III HSAGEIR; 1999-2010 RIDAGEYR, checked equal to the DEMO file). Public
+#   use top-codes it: 90 means 90 or older in NHANES III, 85 means 85 or older in
+#   1999-2006, and 80 means 80 or older in 2007-2010.
+# - The outcome is all-cause mortality from the 2019 public-use LMF: event is
+#   MORTSTAT (1 assumed deceased, 0 assumed alive) with no cause-of-death recoding,
+#   so deaths in every UCOD_LEADING group, including 4 (accidents), 8 (influenza
+#   and pneumonia), and 10 (all other causes), are events; time is PERMTH_EXM,
+#   person-months from the examination (MEC) date. There is no 240-month cap:
+#   NHANES III keeps its full follow-up and every later death. This replaces
+#   BioAge's status/time (2015 LMF, those three cause groups coded 0, NHANES III
+#   truncated at 240 months). Public-use LMF mortality includes NCHS perturbation.
+# - Examination participation: 1999-2010 requires DEMO RIDSTATR = 2 (interviewed and
+#   MEC-examined); NHANES III requires a record in the examination file, which
+#   BioAge marks by setting `pregnant` (0/1) for every examination-file row and
+#   leaving it missing otherwise. Linked mortality (LMF ELIGSTAT = 1) and follow-up
+#   (LMF PERMTH_EXM, or PERMTH_INT when PERMTH_EXM is missing; present, then > 0) are
+#   separate later steps. An examined adult without an LMF record stops the build.
+# - Follow-up origin: time is PERMTH_EXM (from the examination date). When an
+#   examined, linked respondent has no PERMTH_EXM but has PERMTH_INT, time is
+#   PERMTH_INT, person-months from the household interview, and the table's
+#   time_origin column (not a clock feature) says "interview"; otherwise it says
+#   "examination". The interview usually precedes the examination by days to
+#   weeks, so these times are slightly longer than examination-based ones. The
+#   2019 LMF leaves PERMTH_EXM missing for some examined, linked NHANES III adults,
+#   mostly aged 80+, most of which (412 of 454) BioAge's 2015 linkage timed; that they
+#   were examined at home rather than in the mobile examination center is
+#   unconfirmed. Respondents
+#   with neither time leave at examination_follow_up; attrition.csv counts the
+#   interview-timed respondents of the final cohort on the line
+#   follow_up_from_interview. The same rule applies to every 1999-2010 cycle.
+# - healthcare_visits_past_year: every 1999-2010 cycle publishes HUQ050 on the
+#   1999-2000 0-5 scale (HUQ051 starts later), so it is used as is; refused (77) and
+#   don't know (99) are kept for pyaging, which scores them as 0.
+# - systolic_blood_pressure is BioAge `sbp`, the mean of all four readings
+#   BPXSY1-BPXSY4, for every clock, whereas LinAge2 defines it as CDC's BPXSAR
+#   (first reading dropped); diastolic_blood_pressure follows CDC's averaging.
+# - diastolic_blood_pressure: BPXDAR where CDC publishes it (1999-2004); later
+#   cycles apply CDC's averaging rule to BPXDI1-BPXDI4 (derive
+#   cdc_blood_pressure_average), which reproduces 99.8-99.97% of published BPXDAR.
+# - told_overweight uses MCQ160J (1999-2004) and the same question MCQ080 for
+#   adults in 2005-2010. told_thyroid_disease is pyaging's MCQ160I ("ever told you
+#   had thyroid disease", 1999-2000 only); 2003-2010 use MCQ160M ("ever told you had
+#   a thyroid problem"), a differently worded question, and 2001-2002
+#   asked neither.
+# - CDC changed assays or published adjusted variables across cycles for some
+#   inputs, used as published without cross-cycle calibration: serum folate from
+#   2007 (LBXFOLSI), total bilirubin from 2001 (CDC's adjusted LBDSTB in 2001-2002),
+#   and LDH in 2001-2002 (adjusted LBDSLDSI).
+schema_version: 1
+pyaging_revision: main
+bioage:
+  repository: https://github.com/dayoonkwon/BioAge
+  commit: b1f9fc02f086cd4aa74185f2335ab1366082e7fe
+# All-cause mortality from the NCHS public-use Linked Mortality Files (LMF).
+survival:
+  release: NCHS public-use Linked Mortality Files, 2019 release (follow-up through 2019-12-31)
+  # NHANES record layout as published by NCHS (May 2022) in
+  # https://ftp.cdc.gov/pub/Health_Statistics/NCHS/datalinkage/linked_mortality/SAS_ReadInProgramAllSurveys.sas
+  # and R_ReadInProgramAllSurveys.R in the same directory (identical positions);
+  # 1-based inclusive columns. Every other column must be blank.
+  layout_source: NCHS SAS_ReadInProgramAllSurveys.sas and R_ReadInProgramAllSurveys.R, NHANES version, 2019 public-use LMF (https://ftp.cdc.gov/pub/Health_Statistics/NCHS/datalinkage/linked_mortality/)
+  layout:
+    SEQN: [1, 6]
+    ELIGSTAT: [15, 15]
+    MORTSTAT: [16, 16]
+    UCOD_LEADING: [17, 19]
+    DIABETES: [20, 20]
+    HYPERTEN: [21, 21]
+    PERMTH_INT: [43, 45]
+    PERMTH_EXM: [46, 48]
+  files:
+    NHANES_III: {1991: NHANES_III_MORT_2019_PUBLIC.dat}
+    NHANES_IV:
+      1999: NHANES_1999_2000_MORT_2019_PUBLIC.dat
+      2001: NHANES_2001_2002_MORT_2019_PUBLIC.dat
+      2003: NHANES_2003_2004_MORT_2019_PUBLIC.dat
+      2005: NHANES_2005_2006_MORT_2019_PUBLIC.dat
+      2007: NHANES_2007_2008_MORT_2019_PUBLIC.dat
+      2009: NHANES_2009_2010_MORT_2019_PUBLIC.dat
+  time: {column: PERMTH_EXM, unit: months, description: "Person-months from the examination (MEC) date to death or 2019-12-31 (2019 public-use LMF PERMTH_EXM); no 240-month cap. When PERMTH_EXM is missing, interview_time is used and time_origin is interview."}
+  interview_time: {column: PERMTH_INT, description: "Person-months from the household interview date to death or 2019-12-31 (2019 public-use LMF PERMTH_INT), used only for an examined, linked respondent without PERMTH_EXM (time_origin interview). The interview usually precedes the examination by days to weeks; why PERMTH_EXM is missing (possibly NHANES III home examination) is unconfirmed."}
+  event: {column: MORTSTAT, description: "All-cause mortality (2019 public-use LMF MORTSTAT): 1 assumed deceased from any cause, 0 assumed alive; no cause-of-death recoding."}
+  linkage: {column: ELIGSTAT, linked_code: 1}
+cohorts:
+  NHANES_III:
+    bioage_table: NHANES3
+    bioage_file: NHANES3.rda
+    wave_years: [1991]
+    examination: {record_column: pregnant}
+    absent: []
+  NHANES_IV:
+    bioage_table: NHANES4
+    bioage_file: NHANES4.rda
+    wave_years: [1999, 2001, 2003, 2005, 2007, 2009]
+    examination:
+      variable: RIDSTATR
+      examined_code: 2
+      age_variable: RIDAGEYR
+      sex_variable: RIAGENDR
+      files: {1999: DEMO, 2001: DEMO_B, 2003: DEMO_C, 2005: DEMO_D, 2007: DEMO_E, 2009: DEMO_F}
+    absent: []
+minimum_age: 20
+attrition_age_bands: [20, 30, 40, 50, 60, 70, 80]
+# Input feature lists of the pyaging main model files, verbatim and in order.
+clock_features:
+  phenoage:
+    - albumin
+    - creatinine
+    - glucose
+    - c_reactive_protein
+    - lymphocyte_percent
+    - mean_cell_volume
+    - red_cell_distribution_width
+    - alkaline_phosphatase
+    - white_blood_cell_count
+    - age
+  kdmage:
+    - forced_expiratory_volume
+    - systolic_blood_pressure
+    - total_cholesterol
+    - hemoglobin_a1c
+    - albumin
+    - creatinine
+    - c_reactive_protein
+    - alkaline_phosphatase
+    - blood_urea_nitrogen
+    - age
+    - female
+  homeostaticdysregulation:
+    - albumin
+    - lymphocyte_percent
+    - mean_cell_volume
+    - glucose
+    - red_cell_distribution_width
+    - creatinine
+    - c_reactive_protein
+    - alkaline_phosphatase
+    - white_blood_cell_count
+    - female
+  linage2:
+    - pulse
+    - systolic_blood_pressure
+    - diastolic_blood_pressure
+    - body_mass_index
+    - urine_albumin
+    - urine_creatinine
+    - iron
+    - total_iron_binding_capacity
+    - transferrin_saturation
+    - ferritin
+    - folate
+    - vitamin_b12
+    - cotinine
+    - white_blood_cell_count
+    - lymphocyte_percent
+    - monocyte_percent
+    - neutrophil_percent
+    - eosinophil_percent
+    - basophil_percent
+    - lymphocyte_count
+    - monocyte_count
+    - neutrophil_count
+    - eosinophil_count
+    - basophil_count
+    - red_blood_cell_count
+    - hemoglobin
+    - hematocrit
+    - mean_cell_volume
+    - mean_cell_hemoglobin
+    - mean_cell_hemoglobin_concentration
+    - red_cell_distribution_width
+    - platelet_count
+    - mean_platelet_volume
+    - c_reactive_protein
+    - hemoglobin_a1c
+    - nt_probnp
+    - albumin
+    - alanine_aminotransferase
+    - aspartate_aminotransferase
+    - alkaline_phosphatase
+    - blood_urea_nitrogen
+    - calcium
+    - bicarbonate
+    - glucose
+    - lactate_dehydrogenase
+    - phosphorus
+    - total_bilirubin
+    - total_protein
+    - uric_acid
+    - creatinine
+    - sodium
+    - potassium
+    - chloride
+    - globulin
+    - total_cholesterol
+    - hdl_cholesterol
+    - triglycerides
+    - told_high_blood_pressure
+    - told_diabetes
+    - general_health_condition
+    - health_compared_to_one_year_ago
+    - healthcare_visits_past_year
+    - hospital_overnight_past_year
+    - told_weak_or_failing_kidneys
+    - told_asthma
+    - treated_for_anemia_past_3_months
+    - told_arthritis
+    - told_congestive_heart_failure
+    - told_coronary_heart_disease
+    - told_angina
+    - told_heart_attack
+    - told_stroke
+    - told_emphysema
+    - told_thyroid_disease
+    - told_overweight
+    - told_chronic_bronchitis
+    - told_liver_condition
+    - told_cancer
+    - fractured_hip
+    - fractured_wrist
+    - fractured_spine
+    - told_osteoporosis
+    - confusion_or_memory_problems
+    - age
+    - female
+features:
+  albumin:
+    unit: "g/L"
+    bioage: {column: albumin_gL, factor: 1.0}
+  creatinine:
+    unit: "umol/L"
+    bioage: {column: creat_umol, factor: 1.0}
+  glucose:
+    unit: "mmol/L"
+    bioage: {column: glucose_mmol, factor: 1.0}
+  c_reactive_protein:
+    unit: "mg/dL"
+    bioage: {column: crp, factor: 1.0}
+  lymphocyte_percent:
+    unit: "%"
+    bioage: {column: lymph, factor: 1.0}
+  mean_cell_volume:
+    unit: "fL"
+    bioage: {column: mcv, factor: 1.0}
+  red_cell_distribution_width:
+    unit: "%"
+    bioage: {column: rdw, factor: 1.0}
+  alkaline_phosphatase:
+    unit: "U/L"
+    bioage: {column: alp, factor: 1.0}
+  white_blood_cell_count:
+    unit: "10^3 cells/uL"
+    bioage: {column: wbc, factor: 1.0}
+  age:
+    unit: "years"
+    description: "Age at the screening interview in whole years. Public use top-codes it: 90 = 90 or older (NHANES III), 85 = 85 or older (1999-2006), 80 = 80 or older (2007-2010)."
+    bioage: {column: age, factor: 1.0}
+  forced_expiratory_volume:
+    unit: "L"
+    bioage: {column: fev, factor: 0.001}
+  systolic_blood_pressure:
+    unit: "mmHg"
+    bioage: {column: sbp, factor: 1.0}
+  total_cholesterol:
+    unit: "mmol/L"
+    bioage: {column: totchol, factor: 0.02586}
+  hemoglobin_a1c:
+    unit: "%"
+    bioage: {column: hba1c, factor: 1.0}
+  blood_urea_nitrogen:
+    unit: "mmol/L"
+    bioage: {column: bun, factor: 0.357}
+  female:
+    unit: "indicator (1 = female, 0 = male)"
+    description: "BioAge gender 2 (female) -> 1, 1 (male) -> 0."
+    bioage: {column: gender, factor: 1.0, recode: bioage_gender}
+  pulse:
+    unit: "bpm"
+    cycles:
+      1999: {file: BPX, variable: BPXPLS, factor: 1.0}
+      2001: {file: BPX_B, variable: BPXPLS, factor: 1.0}
+      2003: {file: BPX_C, variable: BPXPLS, factor: 1.0}
+      2005: {file: BPX_D, variable: BPXPLS, factor: 1.0}
+      2007: {file: BPX_E, variable: BPXPLS, factor: 1.0}
+      2009: {file: BPX_F, variable: BPXPLS, factor: 1.0}
+  diastolic_blood_pressure:
+    unit: "mmHg"
+    description: "CDC BPXDAR where published (1999-2004); later cycles apply the same averaging rule to BPXDI1-BPXDI4."
+    cycles:
+      1999: {file: BPX, variable: BPXDAR, factor: 1.0}
+      2001: {file: BPX_B, variable: BPXDAR, factor: 1.0}
+      2003: {file: BPX_C, variable: BPXDAR, factor: 1.0}
+      2005: {file: BPX_D, derive: cdc_blood_pressure_average, variables: [BPXDI1, BPXDI2, BPXDI3, BPXDI4], factor: 1.0}
+      2007: {file: BPX_E, derive: cdc_blood_pressure_average, variables: [BPXDI1, BPXDI2, BPXDI3, BPXDI4], factor: 1.0}
+      2009: {file: BPX_F, derive: cdc_blood_pressure_average, variables: [BPXDI1, BPXDI2, BPXDI3, BPXDI4], factor: 1.0}
+  body_mass_index:
+    unit: "kg/m^2"
+    cycles:
+      1999: {file: BMX, variable: BMXBMI, factor: 1.0}
+      2001: {file: BMX_B, variable: BMXBMI, factor: 1.0}
+      2003: {file: BMX_C, variable: BMXBMI, factor: 1.0}
+      2005: {file: BMX_D, variable: BMXBMI, factor: 1.0}
+      2007: {file: BMX_E, variable: BMXBMI, factor: 1.0}
+      2009: {file: BMX_F, variable: BMXBMI, factor: 1.0}
+  urine_albumin:
+    unit: "mg/L"
+    cycles:
+      1999: {file: LAB16, variable: URXUMASI, factor: 1.0}
+      2001: {file: L16_B, variable: URXUMASI, factor: 1.0}
+      2003: {file: L16_C, variable: URXUMASI, factor: 1.0}
+      2005: {file: ALB_CR_D, variable: URXUMA, factor: 1.0}
+      2007: {file: ALB_CR_E, variable: URXUMA, factor: 1.0}
+      2009: {file: ALB_CR_F, variable: URXUMA, factor: 1.0}
+  urine_creatinine:
+    unit: "umol/L"
+    cycles:
+      1999: {file: LAB16, variable: URXUCRSI, factor: 1.0}
+      2001: {file: L16_B, variable: URXUCRSI, factor: 1.0}
+      2003: {file: L16_C, variable: URXUCRSI, factor: 1.0}
+      2005: {file: ALB_CR_D, variable: URXUCR, factor: 88.4}
+      2007: {file: ALB_CR_E, variable: URXUCR, factor: 88.4}
+      2009: {file: ALB_CR_F, variable: URXUCR, factor: 88.4}
+  iron:
+    unit: "umol/L"
+    cycles:
+      1999: {file: LAB06, variable: LBDIRNSI, factor: 1.0}
+      2001: {file: L40FE_B, variable: LBDIRNSI, factor: 1.0}
+      2003: {file: L40FE_C, variable: LBDIRNSI, factor: 1.0}
+      2005: {file: FETIB_D, variable: LBDIRNSI, factor: 1.0}
+      2007: null
+      2009: null
+  total_iron_binding_capacity:
+    unit: "umol/L"
+    cycles:
+      1999: {file: LAB06, variable: LBDTIBSI, factor: 1.0}
+      2001: {file: L40FE_B, variable: LBDTIBSI, factor: 1.0}
+      2003: {file: L40FE_C, variable: LBDTIBSI, factor: 1.0}
+      2005: {file: FETIB_D, variable: LBDTIBSI, factor: 1.0}
+      2007: null
+      2009: null
+  transferrin_saturation:
+    unit: "%"
+    cycles:
+      1999: {file: LAB06, variable: LBXPCT, factor: 1.0}
+      2001: {file: L40FE_B, variable: LBDPCT, factor: 1.0}
+      2003: {file: L40FE_C, variable: LBDPCT, factor: 1.0}
+      2005: {file: FETIB_D, variable: LBDPCT, factor: 1.0}
+      2007: null
+      2009: null
+  ferritin:
+    unit: "ug/L"
+    cycles:
+      1999: {file: LAB06, variable: LBDFERSI, factor: 1.0}
+      2001: {file: L06_B, variable: LBDFERSI, factor: 1.0}
+      2003: {file: L06TFR_C, variable: LBDFERSI, factor: 1.0}
+      2005: {file: FERTIN_D, variable: LBDFERSI, factor: 1.0}
+      2007: {file: FERTIN_E, variable: LBDFERSI, factor: 1.0}
+      2009: {file: FERTIN_F, variable: LBDFERSI, factor: 1.0}
+  folate:
+    unit: "nmol/L"
+    cycles:
+      1999: {file: LAB06, variable: LBDFOLSI, factor: 1.0}
+      2001: {file: L06_B, variable: LBDFOLSI, factor: 1.0}
+      2003: {file: L06NB_C, variable: LBDFOLSI, factor: 1.0}
+      2005: {file: FOLATE_D, variable: LBDFOLSI, factor: 1.0}
+      2007: {file: FOLATE_E, variable: LBXFOLSI, factor: 1.0}
+      2009: {file: FOLATE_F, variable: LBXFOLSI, factor: 1.0}
+  vitamin_b12:
+    unit: "pmol/L"
+    cycles:
+      1999: {file: LAB06, variable: LBDB12SI, factor: 1.0}
+      2001: {file: L06_B, variable: LBDB12SI, factor: 1.0}
+      2003: {file: L06NB_C, variable: LBDB12SI, factor: 1.0}
+      2005: {file: B12_D, variable: LBDB12SI, factor: 1.0}
+      2007: null
+      2009: null
+  cotinine:
+    unit: "ng/mL"
+    cycles:
+      1999: {file: LAB06, variable: LBXCOT, factor: 1.0}
+      2001: {file: L06_B, variable: LBXCOT, factor: 1.0}
+      2003: {file: L06COT_C, variable: LBXCOT, factor: 1.0}
+      2005: {file: COT_D, variable: LBXCOT, factor: 1.0}
+      2007: {file: COTNAL_E, variable: LBXCOT, factor: 1.0}
+      2009: {file: COTNAL_F, variable: LBXCOT, factor: 1.0}
+  monocyte_percent:
+    unit: "%"
+    cycles:
+      1999: {file: LAB25, variable: LBXMOPCT, factor: 1.0}
+      2001: {file: L25_B, variable: LBXMOPCT, factor: 1.0}
+      2003: {file: L25_C, variable: LBXMOPCT, factor: 1.0}
+      2005: {file: CBC_D, variable: LBXMOPCT, factor: 1.0}
+      2007: {file: CBC_E, variable: LBXMOPCT, factor: 1.0}
+      2009: {file: CBC_F, variable: LBXMOPCT, factor: 1.0}
+  neutrophil_percent:
+    unit: "%"
+    cycles:
+      1999: {file: LAB25, variable: LBXNEPCT, factor: 1.0}
+      2001: {file: L25_B, variable: LBXNEPCT, factor: 1.0}
+      2003: {file: L25_C, variable: LBXNEPCT, factor: 1.0}
+      2005: {file: CBC_D, variable: LBXNEPCT, factor: 1.0}
+      2007: {file: CBC_E, variable: LBXNEPCT, factor: 1.0}
+      2009: {file: CBC_F, variable: LBXNEPCT, factor: 1.0}
+  eosinophil_percent:
+    unit: "%"
+    cycles:
+      1999: {file: LAB25, variable: LBXEOPCT, factor: 1.0}
+      2001: {file: L25_B, variable: LBXEOPCT, factor: 1.0}
+      2003: {file: L25_C, variable: LBXEOPCT, factor: 1.0}
+      2005: {file: CBC_D, variable: LBXEOPCT, factor: 1.0}
+      2007: {file: CBC_E, variable: LBXEOPCT, factor: 1.0}
+      2009: {file: CBC_F, variable: LBXEOPCT, factor: 1.0}
+  basophil_percent:
+    unit: "%"
+    cycles:
+      1999: {file: LAB25, variable: LBXBAPCT, factor: 1.0}
+      2001: {file: L25_B, variable: LBXBAPCT, factor: 1.0}
+      2003: {file: L25_C, variable: LBXBAPCT, factor: 1.0}
+      2005: {file: CBC_D, variable: LBXBAPCT, factor: 1.0}
+      2007: {file: CBC_E, variable: LBXBAPCT, factor: 1.0}
+      2009: {file: CBC_F, variable: LBXBAPCT, factor: 1.0}
+  lymphocyte_count:
+    unit: "10^3 cells/uL"
+    cycles:
+      1999: {file: LAB25, variable: LBDLYMNO, factor: 1.0}
+      2001: {file: L25_B, variable: LBDLYMNO, factor: 1.0}
+      2003: {file: L25_C, variable: LBDLYMNO, factor: 1.0}
+      2005: {file: CBC_D, variable: LBDLYMNO, factor: 1.0}
+      2007: {file: CBC_E, variable: LBDLYMNO, factor: 1.0}
+      2009: {file: CBC_F, variable: LBDLYMNO, factor: 1.0}
+  monocyte_count:
+    unit: "10^3 cells/uL"
+    cycles:
+      1999: {file: LAB25, variable: LBDMONO, factor: 1.0}
+      2001: {file: L25_B, variable: LBDMONO, factor: 1.0}
+      2003: {file: L25_C, variable: LBDMONO, factor: 1.0}
+      2005: {file: CBC_D, variable: LBDMONO, factor: 1.0}
+      2007: {file: CBC_E, variable: LBDMONO, factor: 1.0}
+      2009: {file: CBC_F, variable: LBDMONO, factor: 1.0}
+  neutrophil_count:
+    unit: "10^3 cells/uL"
+    cycles:
+      1999: {file: LAB25, variable: LBDNENO, factor: 1.0}
+      2001: {file: L25_B, variable: LBDNENO, factor: 1.0}
+      2003: {file: L25_C, variable: LBDNENO, factor: 1.0}
+      2005: {file: CBC_D, variable: LBDNENO, factor: 1.0}
+      2007: {file: CBC_E, variable: LBDNENO, factor: 1.0}
+      2009: {file: CBC_F, variable: LBDNENO, factor: 1.0}
+  eosinophil_count:
+    unit: "10^3 cells/uL"
+    cycles:
+      1999: {file: LAB25, variable: LBDEONO, factor: 1.0}
+      2001: {file: L25_B, variable: LBDEONO, factor: 1.0}
+      2003: {file: L25_C, variable: LBDEONO, factor: 1.0}
+      2005: {file: CBC_D, variable: LBDEONO, factor: 1.0}
+      2007: {file: CBC_E, variable: LBDEONO, factor: 1.0}
+      2009: {file: CBC_F, variable: LBDEONO, factor: 1.0}
+  basophil_count:
+    unit: "10^3 cells/uL"
+    cycles:
+      1999: {file: LAB25, variable: LBDBANO, factor: 1.0}
+      2001: {file: L25_B, variable: LBDBANO, factor: 1.0}
+      2003: {file: L25_C, variable: LBDBANO, factor: 1.0}
+      2005: {file: CBC_D, variable: LBDBANO, factor: 1.0}
+      2007: {file: CBC_E, variable: LBDBANO, factor: 1.0}
+      2009: {file: CBC_F, variable: LBDBANO, factor: 1.0}
+  red_blood_cell_count:
+    unit: "10^6 cells/uL"
+    cycles:
+      1999: {file: LAB25, variable: LBXRBCSI, factor: 1.0}
+      2001: {file: L25_B, variable: LBXRBCSI, factor: 1.0}
+      2003: {file: L25_C, variable: LBXRBCSI, factor: 1.0}
+      2005: {file: CBC_D, variable: LBXRBCSI, factor: 1.0}
+      2007: {file: CBC_E, variable: LBXRBCSI, factor: 1.0}
+      2009: {file: CBC_F, variable: LBXRBCSI, factor: 1.0}
+  hemoglobin:
+    unit: "g/dL"
+    cycles:
+      1999: {file: LAB25, variable: LBXHGB, factor: 1.0}
+      2001: {file: L25_B, variable: LBXHGB, factor: 1.0}
+      2003: {file: L25_C, variable: LBXHGB, factor: 1.0}
+      2005: {file: CBC_D, variable: LBXHGB, factor: 1.0}
+      2007: {file: CBC_E, variable: LBXHGB, factor: 1.0}
+      2009: {file: CBC_F, variable: LBXHGB, factor: 1.0}
+  hematocrit:
+    unit: "%"
+    cycles:
+      1999: {file: LAB25, variable: LBXHCT, factor: 1.0}
+      2001: {file: L25_B, variable: LBXHCT, factor: 1.0}
+      2003: {file: L25_C, variable: LBXHCT, factor: 1.0}
+      2005: {file: CBC_D, variable: LBXHCT, factor: 1.0}
+      2007: {file: CBC_E, variable: LBXHCT, factor: 1.0}
+      2009: {file: CBC_F, variable: LBXHCT, factor: 1.0}
+  mean_cell_hemoglobin:
+    unit: "pg"
+    cycles:
+      1999: {file: LAB25, variable: LBXMCHSI, factor: 1.0}
+      2001: {file: L25_B, variable: LBXMCHSI, factor: 1.0}
+      2003: {file: L25_C, variable: LBXMCHSI, factor: 1.0}
+      2005: {file: CBC_D, variable: LBXMCHSI, factor: 1.0}
+      2007: {file: CBC_E, variable: LBXMCHSI, factor: 1.0}
+      2009: {file: CBC_F, variable: LBXMCHSI, factor: 1.0}
+  mean_cell_hemoglobin_concentration:
+    unit: "g/dL"
+    cycles:
+      1999: {file: LAB25, variable: LBXMC, factor: 1.0}
+      2001: {file: L25_B, variable: LBXMC, factor: 1.0}
+      2003: {file: L25_C, variable: LBXMC, factor: 1.0}
+      2005: {file: CBC_D, variable: LBXMC, factor: 1.0}
+      2007: {file: CBC_E, variable: LBXMC, factor: 1.0}
+      2009: {file: CBC_F, variable: LBXMC, factor: 1.0}
+  platelet_count:
+    unit: "10^3 cells/uL"
+    cycles:
+      1999: {file: LAB25, variable: LBXPLTSI, factor: 1.0}
+      2001: {file: L25_B, variable: LBXPLTSI, factor: 1.0}
+      2003: {file: L25_C, variable: LBXPLTSI, factor: 1.0}
+      2005: {file: CBC_D, variable: LBXPLTSI, factor: 1.0}
+      2007: {file: CBC_E, variable: LBXPLTSI, factor: 1.0}
+      2009: {file: CBC_F, variable: LBXPLTSI, factor: 1.0}
+  mean_platelet_volume:
+    unit: "fL"
+    cycles:
+      1999: {file: LAB25, variable: LBXMPSI, factor: 1.0}
+      2001: {file: L25_B, variable: LBXMPSI, factor: 1.0}
+      2003: {file: L25_C, variable: LBXMPSI, factor: 1.0}
+      2005: {file: CBC_D, variable: LBXMPSI, factor: 1.0}
+      2007: {file: CBC_E, variable: LBXMPSI, factor: 1.0}
+      2009: {file: CBC_F, variable: LBXMPSI, factor: 1.0}
+  nt_probnp:
+    unit: "pg/mL"
+    cycles:
+      1999: {file: SSBNP_A, variable: SSBNP, factor: 1.0}
+      2001: {file: SSBNP_A, variable: SSBNP, factor: 1.0}
+      2003: {file: SSBNP_A, variable: SSBNP, factor: 1.0}
+      2005: null
+      2007: null
+      2009: null
+  alanine_aminotransferase:
+    unit: "U/L"
+    cycles:
+      1999: {file: LAB18, variable: LBXSATSI, factor: 1.0}
+      2001: {file: L40_B, variable: LBXSATSI, factor: 1.0}
+      2003: {file: L40_C, variable: LBXSATSI, factor: 1.0}
+      2005: {file: BIOPRO_D, variable: LBXSATSI, factor: 1.0}
+      2007: {file: BIOPRO_E, variable: LBXSATSI, factor: 1.0}
+      2009: {file: BIOPRO_F, variable: LBXSATSI, factor: 1.0}
+  aspartate_aminotransferase:
+    unit: "U/L"
+    cycles:
+      1999: {file: LAB18, variable: LBXSASSI, factor: 1.0}
+      2001: {file: L40_B, variable: LBXSASSI, factor: 1.0}
+      2003: {file: L40_C, variable: LBXSASSI, factor: 1.0}
+      2005: {file: BIOPRO_D, variable: LBXSASSI, factor: 1.0}
+      2007: {file: BIOPRO_E, variable: LBXSASSI, factor: 1.0}
+      2009: {file: BIOPRO_F, variable: LBXSASSI, factor: 1.0}
+  calcium:
+    unit: "mmol/L"
+    cycles:
+      1999: {file: LAB18, variable: LBDSCASI, factor: 1.0}
+      2001: {file: L40_B, variable: LBDSCASI, factor: 1.0}
+      2003: {file: L40_C, variable: LBDSCASI, factor: 1.0}
+      2005: {file: BIOPRO_D, variable: LBDSCASI, factor: 1.0}
+      2007: {file: BIOPRO_E, variable: LBDSCASI, factor: 1.0}
+      2009: {file: BIOPRO_F, variable: LBDSCASI, factor: 1.0}
+  bicarbonate:
+    unit: "mmol/L"
+    cycles:
+      1999: {file: LAB18, variable: LBXSC3SI, factor: 1.0}
+      2001: {file: L40_B, variable: LBXSC3SI, factor: 1.0}
+      2003: {file: L40_C, variable: LBXSC3SI, factor: 1.0}
+      2005: {file: BIOPRO_D, variable: LBXSC3SI, factor: 1.0}
+      2007: {file: BIOPRO_E, variable: LBXSC3SI, factor: 1.0}
+      2009: {file: BIOPRO_F, variable: LBXSC3SI, factor: 1.0}
+  lactate_dehydrogenase:
+    unit: "U/L"
+    cycles:
+      1999: {file: LAB18, variable: LBXSLDSI, factor: 1.0}
+      2001: {file: L40_B, variable: LBDSLDSI, factor: 1.0}
+      2003: {file: L40_C, variable: LBXSLDSI, factor: 1.0}
+      2005: {file: BIOPRO_D, variable: LBXSLDSI, factor: 1.0}
+      2007: {file: BIOPRO_E, variable: LBXSLDSI, factor: 1.0}
+      2009: {file: BIOPRO_F, variable: LBXSLDSI, factor: 1.0}
+  phosphorus:
+    unit: "mmol/L"
+    cycles:
+      1999: {file: LAB18, variable: LBDSPHSI, factor: 1.0}
+      2001: {file: L40_B, variable: LBDSPHSI, factor: 1.0}
+      2003: {file: L40_C, variable: LBDSPHSI, factor: 1.0}
+      2005: {file: BIOPRO_D, variable: LBDSPHSI, factor: 1.0}
+      2007: {file: BIOPRO_E, variable: LBDSPHSI, factor: 1.0}
+      2009: {file: BIOPRO_F, variable: LBDSPHSI, factor: 1.0}
+  total_bilirubin:
+    unit: "umol/L"
+    cycles:
+      1999: {file: LAB18, variable: LBDSTBSI, factor: 1.0}
+      2001: {file: L40_B, variable: LBDSTBSI, factor: 1.0}
+      2003: {file: L40_C, variable: LBDSTBSI, factor: 1.0}
+      2005: {file: BIOPRO_D, variable: LBDSTBSI, factor: 1.0}
+      2007: {file: BIOPRO_E, variable: LBDSTBSI, factor: 1.0}
+      2009: {file: BIOPRO_F, variable: LBDSTBSI, factor: 1.0}
+  total_protein:
+    unit: "g/L"
+    cycles:
+      1999: {file: LAB18, variable: LBDSTPSI, factor: 1.0}
+      2001: {file: L40_B, variable: LBDSTPSI, factor: 1.0}
+      2003: {file: L40_C, variable: LBDSTPSI, factor: 1.0}
+      2005: {file: BIOPRO_D, variable: LBDSTPSI, factor: 1.0}
+      2007: {file: BIOPRO_E, variable: LBDSTPSI, factor: 1.0}
+      2009: {file: BIOPRO_F, variable: LBDSTPSI, factor: 1.0}
+  uric_acid:
+    unit: "umol/L"
+    cycles:
+      1999: {file: LAB18, variable: LBDSUASI, factor: 1.0}
+      2001: {file: L40_B, variable: LBDSUASI, factor: 1.0}
+      2003: {file: L40_C, variable: LBDSUASI, factor: 1.0}
+      2005: {file: BIOPRO_D, variable: LBDSUASI, factor: 1.0}
+      2007: {file: BIOPRO_E, variable: LBDSUASI, factor: 1.0}
+      2009: {file: BIOPRO_F, variable: LBDSUASI, factor: 1.0}
+  sodium:
+    unit: "mmol/L"
+    cycles:
+      1999: {file: LAB18, variable: LBXSNASI, factor: 1.0}
+      2001: {file: L40_B, variable: LBXSNASI, factor: 1.0}
+      2003: {file: L40_C, variable: LBXSNASI, factor: 1.0}
+      2005: {file: BIOPRO_D, variable: LBXSNASI, factor: 1.0}
+      2007: {file: BIOPRO_E, variable: LBXSNASI, factor: 1.0}
+      2009: {file: BIOPRO_F, variable: LBXSNASI, factor: 1.0}
+  potassium:
+    unit: "mmol/L"
+    cycles:
+      1999: {file: LAB18, variable: LBXSKSI, factor: 1.0}
+      2001: {file: L40_B, variable: LBXSKSI, factor: 1.0}
+      2003: {file: L40_C, variable: LBXSKSI, factor: 1.0}
+      2005: {file: BIOPRO_D, variable: LBXSKSI, factor: 1.0}
+      2007: {file: BIOPRO_E, variable: LBXSKSI, factor: 1.0}
+      2009: {file: BIOPRO_F, variable: LBXSKSI, factor: 1.0}
+  chloride:
+    unit: "mmol/L"
+    cycles:
+      1999: {file: LAB18, variable: LBXSCLSI, factor: 1.0}
+      2001: {file: L40_B, variable: LBXSCLSI, factor: 1.0}
+      2003: {file: L40_C, variable: LBXSCLSI, factor: 1.0}
+      2005: {file: BIOPRO_D, variable: LBXSCLSI, factor: 1.0}
+      2007: {file: BIOPRO_E, variable: LBXSCLSI, factor: 1.0}
+      2009: {file: BIOPRO_F, variable: LBXSCLSI, factor: 1.0}
+  globulin:
+    unit: "g/L"
+    cycles:
+      1999: {file: LAB18, variable: LBDSGBSI, factor: 1.0}
+      2001: {file: L40_B, variable: LBDSGBSI, factor: 1.0}
+      2003: {file: L40_C, variable: LBDSGBSI, factor: 1.0}
+      2005: {file: BIOPRO_D, variable: LBDSGBSI, factor: 1.0}
+      2007: {file: BIOPRO_E, variable: LBDSGBSI, factor: 1.0}
+      2009: {file: BIOPRO_F, variable: LBDSGBSI, factor: 1.0}
+  hdl_cholesterol:
+    unit: "mmol/L"
+    cycles:
+      1999: {file: LAB13, variable: LBDHDLSI, factor: 1.0}
+      2001: {file: L13_B, variable: LBDHDLSI, factor: 1.0}
+      2003: {file: L13_C, variable: LBDHDDSI, factor: 1.0}
+      2005: {file: HDL_D, variable: LBDHDDSI, factor: 1.0}
+      2007: {file: HDL_E, variable: LBDHDDSI, factor: 1.0}
+      2009: {file: HDL_F, variable: LBDHDDSI, factor: 1.0}
+  triglycerides:
+    unit: "mmol/L"
+    cycles:
+      1999: {file: LAB18, variable: LBDSTRSI, factor: 1.0}
+      2001: {file: L40_B, variable: LBDSTRSI, factor: 1.0}
+      2003: {file: L40_C, variable: LBDSTRSI, factor: 1.0}
+      2005: {file: BIOPRO_D, variable: LBDSTRSI, factor: 1.0}
+      2007: {file: BIOPRO_E, variable: LBDSTRSI, factor: 1.0}
+      2009: {file: BIOPRO_F, variable: LBDSTRSI, factor: 1.0}
+  told_high_blood_pressure:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: BPQ, variable: BPQ020, factor: 1.0}
+      2001: {file: BPQ_B, variable: BPQ020, factor: 1.0}
+      2003: {file: BPQ_C, variable: BPQ020, factor: 1.0}
+      2005: {file: BPQ_D, variable: BPQ020, factor: 1.0}
+      2007: {file: BPQ_E, variable: BPQ020, factor: 1.0}
+      2009: {file: BPQ_F, variable: BPQ020, factor: 1.0}
+  told_diabetes:
+    unit: "NHANES diabetes code (1 = yes, 2 = no, 3 = borderline, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: DIQ, variable: DIQ010, factor: 1.0}
+      2001: {file: DIQ_B, variable: DIQ010, factor: 1.0}
+      2003: {file: DIQ_C, variable: DIQ010, factor: 1.0}
+      2005: {file: DIQ_D, variable: DIQ010, factor: 1.0}
+      2007: {file: DIQ_E, variable: DIQ010, factor: 1.0}
+      2009: {file: DIQ_F, variable: DIQ010, factor: 1.0}
+  general_health_condition:
+    unit: "NHANES health code (1 = excellent, 5 = poor, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: HUQ, variable: HUQ010, factor: 1.0}
+      2001: {file: HUQ_B, variable: HUQ010, factor: 1.0}
+      2003: {file: HUQ_C, variable: HUQ010, factor: 1.0}
+      2005: {file: HUQ_D, variable: HUQ010, factor: 1.0}
+      2007: {file: HUQ_E, variable: HUQ010, factor: 1.0}
+      2009: {file: HUQ_F, variable: HUQ010, factor: 1.0}
+  health_compared_to_one_year_ago:
+    unit: "NHANES change code (1 = better, 2 = worse, 3 = same, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: HUQ, variable: HUQ020, factor: 1.0}
+      2001: {file: HUQ_B, variable: HUQ020, factor: 1.0}
+      2003: {file: HUQ_C, variable: HUQ020, factor: 1.0}
+      2005: {file: HUQ_D, variable: HUQ020, factor: 1.0}
+      2007: {file: HUQ_E, variable: HUQ020, factor: 1.0}
+      2009: {file: HUQ_F, variable: HUQ020, factor: 1.0}
+  healthcare_visits_past_year:
+    unit: "NHANES 1999-2000 HUQ050 visit-count code (0 = none, 1 = 1, 2 = 2 to 3, 3 = 4 to 9, 4 = 10 to 12, 5 = 13 or more, 77 = refused, 99 = don't know); collapse the 0 to 8 HUQ051 scale of later cycles onto it first"
+    description: "HUQ050 on the 1999-2000 0-5 scale in every 1999-2010 cycle, used as is (77 and 99 kept; pyaging scores them as 0)."
+    cycles:
+      1999: {file: HUQ, variable: HUQ050, factor: 1.0}
+      2001: {file: HUQ_B, variable: HUQ050, factor: 1.0}
+      2003: {file: HUQ_C, variable: HUQ050, factor: 1.0}
+      2005: {file: HUQ_D, variable: HUQ050, factor: 1.0}
+      2007: {file: HUQ_E, variable: HUQ050, factor: 1.0}
+      2009: {file: HUQ_F, variable: HUQ050, factor: 1.0}
+  hospital_overnight_past_year:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: HUQ, variable: HUQ070, factor: 1.0}
+      2001: {file: HUQ_B, variable: HUD070, factor: 1.0}
+      2003: {file: HUQ_C, variable: HUQ071, factor: 1.0}
+      2005: {file: HUQ_D, variable: HUQ071, factor: 1.0}
+      2007: {file: HUQ_E, variable: HUQ071, factor: 1.0}
+      2009: {file: HUQ_F, variable: HUQ071, factor: 1.0}
+  told_weak_or_failing_kidneys:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: KIQ, variable: KIQ020, factor: 1.0}
+      2001: {file: KIQ_U_B, variable: KIQ022, factor: 1.0}
+      2003: {file: KIQ_U_C, variable: KIQ022, factor: 1.0}
+      2005: {file: KIQ_U_D, variable: KIQ022, factor: 1.0}
+      2007: {file: KIQ_U_E, variable: KIQ022, factor: 1.0}
+      2009: {file: KIQ_U_F, variable: KIQ022, factor: 1.0}
+  told_asthma:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: MCQ, variable: MCQ010, factor: 1.0}
+      2001: {file: MCQ_B, variable: MCQ010, factor: 1.0}
+      2003: {file: MCQ_C, variable: MCQ010, factor: 1.0}
+      2005: {file: MCQ_D, variable: MCQ010, factor: 1.0}
+      2007: {file: MCQ_E, variable: MCQ010, factor: 1.0}
+      2009: {file: MCQ_F, variable: MCQ010, factor: 1.0}
+  treated_for_anemia_past_3_months:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: MCQ, variable: MCQ053, factor: 1.0}
+      2001: {file: MCQ_B, variable: MCQ053, factor: 1.0}
+      2003: {file: MCQ_C, variable: MCQ053, factor: 1.0}
+      2005: {file: MCQ_D, variable: MCQ053, factor: 1.0}
+      2007: {file: MCQ_E, variable: MCQ053, factor: 1.0}
+      2009: {file: MCQ_F, variable: MCQ053, factor: 1.0}
+  told_arthritis:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: MCQ, variable: MCQ160A, factor: 1.0}
+      2001: {file: MCQ_B, variable: MCQ160A, factor: 1.0}
+      2003: {file: MCQ_C, variable: MCQ160A, factor: 1.0}
+      2005: {file: MCQ_D, variable: MCQ160A, factor: 1.0}
+      2007: {file: MCQ_E, variable: MCQ160A, factor: 1.0}
+      2009: {file: MCQ_F, variable: MCQ160A, factor: 1.0}
+  told_congestive_heart_failure:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: MCQ, variable: MCQ160B, factor: 1.0}
+      2001: {file: MCQ_B, variable: MCQ160B, factor: 1.0}
+      2003: {file: MCQ_C, variable: MCQ160B, factor: 1.0}
+      2005: {file: MCQ_D, variable: MCQ160B, factor: 1.0}
+      2007: {file: MCQ_E, variable: MCQ160B, factor: 1.0}
+      2009: {file: MCQ_F, variable: MCQ160B, factor: 1.0}
+  told_coronary_heart_disease:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: MCQ, variable: MCQ160C, factor: 1.0}
+      2001: {file: MCQ_B, variable: MCQ160C, factor: 1.0}
+      2003: {file: MCQ_C, variable: MCQ160C, factor: 1.0}
+      2005: {file: MCQ_D, variable: MCQ160C, factor: 1.0}
+      2007: {file: MCQ_E, variable: MCQ160C, factor: 1.0}
+      2009: {file: MCQ_F, variable: MCQ160C, factor: 1.0}
+  told_angina:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: MCQ, variable: MCQ160D, factor: 1.0}
+      2001: {file: MCQ_B, variable: MCQ160D, factor: 1.0}
+      2003: {file: MCQ_C, variable: MCQ160D, factor: 1.0}
+      2005: {file: MCQ_D, variable: MCQ160D, factor: 1.0}
+      2007: {file: MCQ_E, variable: MCQ160D, factor: 1.0}
+      2009: {file: MCQ_F, variable: MCQ160D, factor: 1.0}
+  told_heart_attack:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: MCQ, variable: MCQ160E, factor: 1.0}
+      2001: {file: MCQ_B, variable: MCQ160E, factor: 1.0}
+      2003: {file: MCQ_C, variable: MCQ160E, factor: 1.0}
+      2005: {file: MCQ_D, variable: MCQ160E, factor: 1.0}
+      2007: {file: MCQ_E, variable: MCQ160E, factor: 1.0}
+      2009: {file: MCQ_F, variable: MCQ160E, factor: 1.0}
+  told_stroke:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: MCQ, variable: MCQ160F, factor: 1.0}
+      2001: {file: MCQ_B, variable: MCQ160F, factor: 1.0}
+      2003: {file: MCQ_C, variable: MCQ160F, factor: 1.0}
+      2005: {file: MCQ_D, variable: MCQ160F, factor: 1.0}
+      2007: {file: MCQ_E, variable: MCQ160F, factor: 1.0}
+      2009: {file: MCQ_F, variable: MCQ160F, factor: 1.0}
+  told_emphysema:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: MCQ, variable: MCQ160G, factor: 1.0}
+      2001: {file: MCQ_B, variable: MCQ160G, factor: 1.0}
+      2003: {file: MCQ_C, variable: MCQ160G, factor: 1.0}
+      2005: {file: MCQ_D, variable: MCQ160G, factor: 1.0}
+      2007: {file: MCQ_E, variable: MCQ160G, factor: 1.0}
+      2009: {file: MCQ_F, variable: MCQ160G, factor: 1.0}
+  told_thyroid_disease:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    description: "MCQ160I 'thyroid disease' (1999-2000, pyaging's variable); 2003-2010 use MCQ160M 'thyroid problem', a differently worded question; not asked in 2001-2002."
+    cycles:
+      1999: {file: MCQ, variable: MCQ160I, factor: 1.0}
+      2001: null
+      2003: {file: MCQ_C, variable: MCQ160M, factor: 1.0}
+      2005: {file: MCQ_D, variable: MCQ160M, factor: 1.0}
+      2007: {file: MCQ_E, variable: MCQ160M, factor: 1.0}
+      2009: {file: MCQ_F, variable: MCQ160M, factor: 1.0}
+  told_overweight:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    description: "MCQ160J (1999-2004) and the same question MCQ080 (2005-2010)."
+    cycles:
+      1999: {file: MCQ, variable: MCQ160J, factor: 1.0}
+      2001: {file: MCQ_B, variable: MCQ160J, factor: 1.0}
+      2003: {file: MCQ_C, variable: MCQ160J, factor: 1.0}
+      2005: {file: MCQ_D, variable: MCQ080, factor: 1.0}
+      2007: {file: MCQ_E, variable: MCQ080, factor: 1.0}
+      2009: {file: MCQ_F, variable: MCQ080, factor: 1.0}
+  told_chronic_bronchitis:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: MCQ, variable: MCQ160K, factor: 1.0}
+      2001: {file: MCQ_B, variable: MCQ160K, factor: 1.0}
+      2003: {file: MCQ_C, variable: MCQ160K, factor: 1.0}
+      2005: {file: MCQ_D, variable: MCQ160K, factor: 1.0}
+      2007: {file: MCQ_E, variable: MCQ160K, factor: 1.0}
+      2009: {file: MCQ_F, variable: MCQ160K, factor: 1.0}
+  told_liver_condition:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: MCQ, variable: MCQ160L, factor: 1.0}
+      2001: {file: MCQ_B, variable: MCQ160L, factor: 1.0}
+      2003: {file: MCQ_C, variable: MCQ160L, factor: 1.0}
+      2005: {file: MCQ_D, variable: MCQ160L, factor: 1.0}
+      2007: {file: MCQ_E, variable: MCQ160L, factor: 1.0}
+      2009: {file: MCQ_F, variable: MCQ160L, factor: 1.0}
+  told_cancer:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: MCQ, variable: MCQ220, factor: 1.0}
+      2001: {file: MCQ_B, variable: MCQ220, factor: 1.0}
+      2003: {file: MCQ_C, variable: MCQ220, factor: 1.0}
+      2005: {file: MCQ_D, variable: MCQ220, factor: 1.0}
+      2007: {file: MCQ_E, variable: MCQ220, factor: 1.0}
+      2009: {file: MCQ_F, variable: MCQ220, factor: 1.0}
+  fractured_hip:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: OSQ, variable: OSQ010A, factor: 1.0}
+      2001: {file: OSQ_B, variable: OSQ010A, factor: 1.0}
+      2003: {file: OSQ_C, variable: OSQ010A, factor: 1.0}
+      2005: {file: OSQ_D, variable: OSQ010A, factor: 1.0}
+      2007: {file: OSQ_E, variable: OSQ010A, factor: 1.0}
+      2009: {file: OSQ_F, variable: OSQ010A, factor: 1.0}
+  fractured_wrist:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: OSQ, variable: OSQ010B, factor: 1.0}
+      2001: {file: OSQ_B, variable: OSQ010B, factor: 1.0}
+      2003: {file: OSQ_C, variable: OSQ010B, factor: 1.0}
+      2005: {file: OSQ_D, variable: OSQ010B, factor: 1.0}
+      2007: {file: OSQ_E, variable: OSQ010B, factor: 1.0}
+      2009: {file: OSQ_F, variable: OSQ010B, factor: 1.0}
+  fractured_spine:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: OSQ, variable: OSQ010C, factor: 1.0}
+      2001: {file: OSQ_B, variable: OSQ010C, factor: 1.0}
+      2003: {file: OSQ_C, variable: OSQ010C, factor: 1.0}
+      2005: {file: OSQ_D, variable: OSQ010C, factor: 1.0}
+      2007: {file: OSQ_E, variable: OSQ010C, factor: 1.0}
+      2009: {file: OSQ_F, variable: OSQ010C, factor: 1.0}
+  told_osteoporosis:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: OSQ, variable: OSQ060, factor: 1.0}
+      2001: {file: OSQ_B, variable: OSQ060, factor: 1.0}
+      2003: {file: OSQ_C, variable: OSQ060, factor: 1.0}
+      2005: {file: OSQ_D, variable: OSQ060, factor: 1.0}
+      2007: {file: OSQ_E, variable: OSQ060, factor: 1.0}
+      2009: {file: OSQ_F, variable: OSQ060, factor: 1.0}
+  confusion_or_memory_problems:
+    unit: "NHANES yes/no code (1 = yes, 2 = no, 7 = refused, 9 = don't know)"
+    cycles:
+      1999: {file: PFQ, variable: PFQ056, factor: 1.0}
+      2001: {file: PFQ_B, variable: PFQ056, factor: 1.0}
+      2003: {file: PFQ_C, variable: PFQ057, factor: 1.0}
+      2005: {file: PFQ_D, variable: PFQ057, factor: 1.0}
+      2007: {file: PFQ_E, variable: PFQ057, factor: 1.0}
+      2009: {file: PFQ_F, variable: PFQ057, factor: 1.0}

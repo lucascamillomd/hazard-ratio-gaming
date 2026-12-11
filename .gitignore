@@ -1,0 +1,24 @@
+# Study data and local intermediates
+data/
+logs/
+results/interim/
+
+# Environment and build
+.venv/
+.uvcache/
+.uv-cache/
+.env
+*.egg-info/
+__pycache__/
+*.py[cod]
+tmp/
+
+# Tool caches
+.snakemake/
+.cache/
+.pytest_cache/
+.ruff_cache/
+lightning_logs/
+.ipynb_checkpoints/
+
+.DS_Store

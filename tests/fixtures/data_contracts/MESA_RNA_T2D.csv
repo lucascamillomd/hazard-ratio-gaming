@@ -1,0 +1,5 @@
+dataset,modality,clock,endpoint,n,n_events
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_chronoage,diabetes_treated,1010,98
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,tage_mortality,diabetes_treated,1010,98
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta,diabetes_treated,1010,98
+MESA_e1_rnaPBMC_selected_T2D,transcriptomic,pasta_reg,diabetes_treated,1010,98

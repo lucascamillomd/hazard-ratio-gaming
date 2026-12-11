@@ -1,0 +1,18 @@
+schema_version: 1
+dataset_id: TCGA-NORMAL
+row_grain: One row per TCGA Solid Tissue Normal patient with diagnosis-origin survival and four transcriptomic clocks.
+fields:
+  - {name: case_id, type: string, logical_type: identifier, unit: null, nullable: false, key: true, description: GDC case UUID.}
+  - {name: sample_id, type: string, logical_type: identifier, unit: null, nullable: false, key: true, description: Outcome-blind selected Solid Tissue Normal sample UUID.}
+  - {name: project_id, type: string, logical_type: categorical, unit: null, nullable: false, key: false, description: TCGA project identifier retained for descriptive audits.}
+  - {name: age_years, type: number, logical_type: continuous, unit: years, nullable: false, key: false, description: TCGA-CDR age at initial pathologic diagnosis.}
+  - {name: female, type: integer, logical_type: categorical, unit: null, nullable: false, key: false, categories: [0, 1], description: Recorded sex coded as 1 for female and 0 for male.}
+  - {name: time_days, type: number, logical_type: continuous, unit: days, nullable: false, key: false, description: Positive TCGA-CDR OS.time measured from diagnosis.}
+  - {name: event, type: integer, logical_type: categorical, unit: null, nullable: false, key: false, categories: [0, 1], description: TCGA-CDR OS; 0 censored and 1 death.}
+  - {name: tage_mortality, type: number, logical_type: continuous, unit: relative_log10_hazard_ratio, nullable: false, key: false, description: Locked tAge mortality score.}
+  - {name: tage_chronoage, type: number, logical_type: continuous, unit: relative_package_scaled_human_years, nullable: false, key: false, description: Locked tAge chronological-age score.}
+  - {name: pasta_reg, type: number, logical_type: continuous, unit: null, nullable: false, key: false, description: Pasta regularized score.}
+  - {name: pasta, type: number, logical_type: continuous, unit: null, nullable: false, key: false, description: Pasta score.}
+ordered_keys: []
+rules: []
+joins: []

@@ -1,0 +1,799 @@
+{
+  "boundaries": [],
+  "canonical_config_sha256": "c9120948b37a74f05d06b7a66da349fe3a7141a580fc1dcad56e7b25222db3b9",
+  "container_identity": null,
+  "effective_config_sha256": "c9120948b37a74f05d06b7a66da349fe3a7141a580fc1dcad56e7b25222db3b9",
+  "environment_identity": {
+    "lockfile": {
+      "path": "uv.lock",
+      "sha256": "72fcaa047d1d402fd9581974de22a28eca8dd2adc61fa7915c98628c584e36f3"
+    },
+    "package_versions": {
+      "hrgaming": "0.1.0",
+      "lifelines": "0.30.3",
+      "numpy": "2.4.6",
+      "pandas": "2.3.3"
+    },
+    "python_version": "3.11.17"
+  },
+  "inputs": [
+    {
+      "identifier": "config/analysis/cox_fit.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "c37a47de77d4009b9161e828643cf3f2c4002b619e56c5b525757ceea59cf5ac",
+      "size_bytes": 460
+    },
+    {
+      "identifier": "config/analysis/cpgpt.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "65e409945b22989eca6af9ad787bd2c1e7674afc1506a6ca29345a9e6048f4f3",
+      "size_bytes": 121
+    },
+    {
+      "identifier": "config/analysis/figure_data.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "b3ce35495b1b384e4a5ea74c22d575359bec135f59957fc8f3b3a0b2874eeb9f",
+      "size_bytes": 62
+    },
+    {
+      "identifier": "config/analysis/figure_illustration.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "df8f275b6dc5709a97e023f1abcb4750c7b7e111f602f0b5ea8dc47f375cf1e7",
+      "size_bytes": 257
+    },
+    {
+      "identifier": "config/analysis/fixed_attacks.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "e7539b19b6d3e831c779acfca57abf2e99a26a6a3dab90a33abe8d89e29075b7",
+      "size_bytes": 70
+    },
+    {
+      "identifier": "config/analysis/known_hr_simulation.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "1b66655b7f12d8b6767de8e1de8e771bdf5c71627e9d96245e0af64cd03f6447",
+      "size_bytes": 716
+    },
+    {
+      "identifier": "config/analysis/martingale.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "1c02be06f241e5ab76466e05771c21a80785e44ac521e29b3ba96d7c44db5650",
+      "size_bytes": 275
+    },
+    {
+      "identifier": "config/analysis/pyaging.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "dea90068648346a83cdeea07984f4d8cb7b3500ab877b59df68c3dd99696ba37",
+      "size_bytes": 4449
+    },
+    {
+      "identifier": "config/analysis/quartiles.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "1b7c2a4874d8aadd0d33be446b49929edaea8f07e44884e124b25762dfad5328",
+      "size_bytes": 46
+    },
+    {
+      "identifier": "config/analysis/robust_hr.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "a74304f34807589085b031a3b22cee833e3fbd1e9c6c8635040a8b9dd07745c9",
+      "size_bytes": 185
+    },
+    {
+      "identifier": "config/analysis/run.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "c916244cec6d7c80f56d1d348affc8ac1cdc82e86cb16e87498d860bf13e4995",
+      "size_bytes": 47
+    },
+    {
+      "identifier": "config/analysis/scope.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "3b6dd3f1423c52703e760ebe97c6445bc6319bd2d294f9ac4535eeb72a17d043",
+      "size_bytes": 82
+    },
+    {
+      "identifier": "config/analysis/sweeps.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "7150e200bba19b8d4ab22617fc61f898af1503bf6e4eb58f029ad793d8d07b04",
+      "size_bytes": 515
+    },
+    {
+      "identifier": "config/analysis/tcga_normal.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "257cda8855ff8d4fc27e74ec75a814c4a663122d53161b6f4c7624b9e712d809",
+      "size_bytes": 2332
+    },
+    {
+      "identifier": "config/analysis/tcga_skcm.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "7a84a414dac8360ad6b6474d1c5c425fdd0b0af7a76730a09bc1f20ab5880d4f",
+      "size_bytes": 428
+    },
+    {
+      "identifier": "data/processed/GSE224218_clock_predictions.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "ccd16c0ee48b0eef9450d1df69b6078b36db51150446053abff3b01d7787d0c8",
+      "size_bytes": 23711
+    },
+    {
+      "identifier": "data/processed/GSE224218_clock_predictions_feature_fill_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "839deaad8e9f2c93391b7486aa8b755412b440c6f3549a016d0e0caebf5cb44a",
+      "size_bytes": 333407
+    },
+    {
+      "identifier": "data/processed/GSE224218_clock_predictions_fill_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "6c95ef91496ff9f0bcaf4302ac106f8eaaf10f3233017bf56436d17888147a39",
+      "size_bytes": 111948
+    },
+    {
+      "identifier": "data/processed/GSE224218_clock_predictions_range_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "141b13ab92de716a3b863547f366745d8b39f1aeb96b4326976d8f7cfd2f0371",
+      "size_bytes": 178
+    },
+    {
+      "identifier": "data/processed/GSE224218_cpgpt_proxies.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "f6913a5e778713195669047d4ebc4dbad56d70ada9e907ef87c15c0570abeefa",
+      "size_bytes": 56638
+    },
+    {
+      "identifier": "data/processed/GSE224218_cpgpt_proxies_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "bd6d4323e96d1c7fb84cbfbc4022741ba574a7195f09743dd6d9935c743c7017",
+      "size_bytes": 11668
+    },
+    {
+      "identifier": "data/processed/GSE224218_cpgpt_repeatability.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "a54f63c53e49ba02096aade5d60545fdd348874ba8a4addf596959ed3a8d98c7",
+      "size_bytes": 1131
+    },
+    {
+      "identifier": "data/processed/GSE224218_pheno.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "241e85c9d40b98e119559d6acb22a03685d707be020b016ce99cf5bff548d7a6",
+      "size_bytes": 6705
+    },
+    {
+      "identifier": "data/processed/GSE240704_clock_predictions.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "f6e06b7e804850d0380b0a3a04db7f3f01a06d74cd6dfe03445f27141cccbcfc",
+      "size_bytes": 50555
+    },
+    {
+      "identifier": "data/processed/GSE240704_clock_predictions_feature_fill_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "9fbdcb3ef162f598d4e92b5256bef6466a259a6c10bd2baf5ba81553866beaa1",
+      "size_bytes": 3734967
+    },
+    {
+      "identifier": "data/processed/GSE240704_clock_predictions_fill_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "c761c56c98c892f57a269386132f23dc6f4e1c20bbce4e11ddc2dbfe5d174b93",
+      "size_bytes": 241583
+    },
+    {
+      "identifier": "data/processed/GSE240704_clock_predictions_range_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "af00052eb7085253c12f9def07b8bc50f65cbf85205041911c156984f628d44f",
+      "size_bytes": 178
+    },
+    {
+      "identifier": "data/processed/GSE240704_cpgpt_proxies.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "864fa379fa680c3b5a8d54760b694cb88f10a9d3b8bbd85bb901107a5253647f",
+      "size_bytes": 116684
+    },
+    {
+      "identifier": "data/processed/GSE240704_cpgpt_proxies_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "cd18a66bbf30bd6284a66d6bdc1f6862f3aa2b71c6dcabd0f5b5448b6f27606f",
+      "size_bytes": 25123
+    },
+    {
+      "identifier": "data/processed/GSE240704_pheno.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "da90a0758ccd33125cc821c35dc28c6f05842f072b1885da6838649a6f33c693",
+      "size_bytes": 13291
+    },
+    {
+      "identifier": "data/processed/GSE243240_clock_predictions.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "74b8648bdbb5a785098808a7af73b5bbf8d397ba0b469abf510937bfcdbab54c",
+      "size_bytes": 40107
+    },
+    {
+      "identifier": "data/processed/GSE243240_clock_predictions_feature_fill_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "f3d7b4f3befd3487ceae630f39944cd1e566f26bce9cb05dd48b942289ac05b0",
+      "size_bytes": 7729045
+    },
+    {
+      "identifier": "data/processed/GSE243240_clock_predictions_fill_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "befb57b4bdfe7fc90119fd4a6a59372d0fc18727fd06ffaebf51f71f684bbba4",
+      "size_bytes": 194168
+    },
+    {
+      "identifier": "data/processed/GSE243240_clock_predictions_range_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "d18e2c3e7afcb28d6cd9c98f29abb65ac07e769676b2519354920f36e94eafb7",
+      "size_bytes": 177
+    },
+    {
+      "identifier": "data/processed/GSE243240_cpgpt_proxies.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "a1e69b75f40d4b2a11fbc41cdb12dfe61c130d9b04dd2a8d248408b5d296f3e6",
+      "size_bytes": 96776
+    },
+    {
+      "identifier": "data/processed/GSE243240_cpgpt_proxies_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "77e94f443a691bfb398140fcffe8ab343795e15191f3ee387ac57b26b4c31162",
+      "size_bytes": 15010
+    },
+    {
+      "identifier": "data/processed/GSE243240_pheno.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "521170336a8a60bd0bc1bd5bd878e58e2f4b914ca3d5092448672d4328523b15",
+      "size_bytes": 9727
+    },
+    {
+      "identifier": "data/processed/GSE279950_clock_predictions.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "b07a012af832e43748bdfe2a4489529d8bf96e43f1b2a02d75f8764f0bc3b997",
+      "size_bytes": 15186
+    },
+    {
+      "identifier": "data/processed/GSE279950_clock_predictions_feature_fill_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "4d93f0fe5627deb487c9ef8d8cd3069f2ad37c178c9521ce39bed03c21e7755c",
+      "size_bytes": 333
+    },
+    {
+      "identifier": "data/processed/GSE279950_clock_predictions_fill_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "172e7164f7e02985599ba827b1307cad981b645068ecae8b3dffd2d8e3f991be",
+      "size_bytes": 69521
+    },
+    {
+      "identifier": "data/processed/GSE279950_clock_predictions_range_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "3dc702408c8e46396aac5ced4b56e7498e937362a1cf0e2c6f7ce1d9fe175bda",
+      "size_bytes": 201
+    },
+    {
+      "identifier": "data/processed/GSE279950_cpgpt_proxies.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "4d136dcb0b3bb11afa7215406d1a5a82e437543d3923f94764ea169f1813e619",
+      "size_bytes": 35870
+    },
+    {
+      "identifier": "data/processed/GSE279950_cpgpt_proxies_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "4dc7a406c22d5f99740d788cd4c8c3d9ebe3878a7683c2356ef5d83f65e86cf7",
+      "size_bytes": 7738
+    },
+    {
+      "identifier": "data/processed/GSE279950_pheno.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "2be8d29756b61f8f0ec0af6283e69a6f96ac55dc07201d3c52a652e229930613",
+      "size_bytes": 6094
+    },
+    {
+      "identifier": "data/processed/NHANES_DNAM/NHANES_DNAM.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "56e192dea08a7c1c9aaeaca4fdc7c92929090d09a672152da6dee73170f97735",
+      "size_bytes": 186931
+    },
+    {
+      "identifier": "data/processed/NHANES_DNAM/NHANES_DNAM_time_origin.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "ac3d2ab749f27b470d0443f623d821a0f2c623f69d9b495a3118bd62eb86cff9",
+      "size_bytes": 56896
+    },
+    {
+      "identifier": "data/processed/NHANES_DNAM/attrition.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "97f67fe7e7e4032b680f98abd7ca54ac54d23bc46c66e048f59d87a9a757c69c",
+      "size_bytes": 1523
+    },
+    {
+      "identifier": "data/processed/NHANES_DNAM/missingness.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "996cd268862e6d4f7b617b2293814475482caa622f43e8005ac9977f699726e0",
+      "size_bytes": 2973
+    },
+    {
+      "identifier": "data/processed/TCGA-NORMAL/attrition.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "b4b9c41ca57ff29ee4cab5aa0a2c97d3f066b101ecfae5906318aa7f7212b492",
+      "size_bytes": 131
+    },
+    {
+      "identifier": "data/processed/TCGA-NORMAL/audits.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "29579ba0da4e398252c6fd921649cdea584b050e2632bf0d9c14b9a5161593bb",
+      "size_bytes": 5767
+    },
+    {
+      "identifier": "data/processed/TCGA-NORMAL/clinical_exclusions.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "995aa9fc7eeebe83fd7a4446af68e454621c844dadb08fa084cae761f5a77996",
+      "size_bytes": 10008
+    },
+    {
+      "identifier": "data/processed/TCGA-NORMAL/missingness.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "0c86133733f61f95476a730bd17b05d49cac0256fb3bcefb55bc049e992b46b8",
+      "size_bytes": 203
+    },
+    {
+      "identifier": "data/processed/TCGA-NORMAL/phenotype.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "3972082ed32d19da347827c38a66d516473ef4af6cf6d1a5c20f3732ccb3d0af",
+      "size_bytes": 80764
+    },
+    {
+      "identifier": "data/processed/TCGA-NORMAL/selected_samples.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "45118445b5265b9ea7f25d311fc22b2b00d8f047b52cd7286699f23e62acb002",
+      "size_bytes": 200619
+    },
+    {
+      "identifier": "data/processed/TCGA-NORMAL_transcriptomic_scores.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "ec14fb86efa3fb0cbd040c29042c581329e2fe1017512868f4918eb6f7d0079d",
+      "size_bytes": 81507
+    },
+    {
+      "identifier": "data/processed/TCGA-NORMAL_transcriptomic_scores_feature_fill_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "544e7341e571ee0bc9c0807bdc9ae5ee50f7d6adb61594781c28d15558e24611",
+      "size_bytes": 7594
+    },
+    {
+      "identifier": "data/processed/TCGA-NORMAL_transcriptomic_scores_fill_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "6932b6e2851d09089865e0f512076949b391f3f7153d1dbf98a1bbba67225c98",
+      "size_bytes": 186768
+    },
+    {
+      "identifier": "data/processed/TCGA-NORMAL_transcriptomic_scores_range_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "9dc6584691f1c8c71abe237503fb78011d5ff14d1445b404eabaf94ae0d8f2a4",
+      "size_bytes": 178
+    },
+    {
+      "identifier": "data/processed/TCGA-SKCM/TCGA-SKCM_clock_predictions.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "9e8ff46db0074d5ffae89a76021824dbc9cd4c4f13b35d5b9d2446db1869ff23",
+      "size_bytes": 45155
+    },
+    {
+      "identifier": "data/processed/TCGA-SKCM/TCGA-SKCM_clock_predictions_feature_fill_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "57d8d3a60f4c814e5d00d54bd0ef4ffd74c7bb4d511ae412e2b80a8a53fa692f",
+      "size_bytes": 1893654
+    },
+    {
+      "identifier": "data/processed/TCGA-SKCM/TCGA-SKCM_clock_predictions_fill_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "e3f301dc6c9eca39f00f16c96c8b8ca71bf6b66453f6762723ba9b5827172b8e",
+      "size_bytes": 281503
+    },
+    {
+      "identifier": "data/processed/TCGA-SKCM/TCGA-SKCM_clock_predictions_range_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "78f1f3147f66e3f9165f618c3322a0639fd05037ef5f6fa907b2ff0b51e9885c",
+      "size_bytes": 204
+    },
+    {
+      "identifier": "data/processed/TCGA-SKCM/TCGA-SKCM_cpgpt_proxies.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "66f5c81cc709ddeb2d35451eb7eed9c9d5c23891892ea1aecdb2705d91962eca",
+      "size_bytes": 95236
+    },
+    {
+      "identifier": "data/processed/TCGA-SKCM/TCGA-SKCM_cpgpt_proxies_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "275f267f51de1771c13e8bbaa35431b0c09d12c7de2372f0e02b2e937cc8c7f4",
+      "size_bytes": 21363
+    },
+    {
+      "identifier": "data/processed/TCGA-SKCM/attrition.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "dcfcffa36eda44fec660d5c7ff58641ad86722a94836f6ba95b81924bbce8da9",
+      "size_bytes": 315
+    },
+    {
+      "identifier": "data/processed/TCGA-SKCM/clinical_exclusions.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "41c7e9b8139e36a3b7a53db3fac342bd3c4edb4a52d262370e53cbc4dea56b1a",
+      "size_bytes": 34583
+    },
+    {
+      "identifier": "data/processed/TCGA-SKCM/missingness.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "238c97c826e3525e9a4831df1a6f46b2aa60c769322e83a5291e0ca13f141c9d",
+      "size_bytes": 572
+    },
+    {
+      "identifier": "data/processed/TCGA-SKCM/phenotype.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "262f7c1bf61bdac7b079c13b036df45e04c182c3f58092eb0be950eb63334d8f",
+      "size_bytes": 28952
+    },
+    {
+      "identifier": "data/processed/TCGA-SKCM/selected_samples.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "62c8bd347d5aac24c6e2b2a37b09d5b8056f0ba5040f5d00541c7582fbfc2743",
+      "size_bytes": 146333
+    },
+    {
+      "identifier": "data/processed/bloodchem/NHANES_III.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "1d642178481709946da34c6b26fde6787ba553c6fa6710951429e2de3305a312",
+      "size_bytes": 954112
+    },
+    {
+      "identifier": "data/processed/bloodchem/NHANES_III_feature_fill_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "ad3e97deccab15d3a38f97d25c9fea160683a0df5965cf40f4aa23860d60f7bb",
+      "size_bytes": 671
+    },
+    {
+      "identifier": "data/processed/bloodchem/NHANES_III_fill_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "8277d8ec51d23148a2e49ab7a5c85b3fe3aa3b67d2d2d11cac273b49a2f341f3",
+      "size_bytes": 1029472
+    },
+    {
+      "identifier": "data/processed/bloodchem/NHANES_III_range_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "f4e9bda76356f43900672783147b60d63d524612882cfe2560433b3b230566d3",
+      "size_bytes": 1180
+    },
+    {
+      "identifier": "data/processed/bloodchem/NHANES_III_time_origin.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "ffcd4ab2443f0581c45d01ad4ef38a49ce03bc2512c27d2713811fed895300f8",
+      "size_bytes": 386200
+    },
+    {
+      "identifier": "data/processed/bloodchem/NHANES_IV.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "16f135adc2262b5ebd32a77894a3d7b99068da5980e44d8dbcba7d700b31128c",
+      "size_bytes": 3005364
+    },
+    {
+      "identifier": "data/processed/bloodchem/NHANES_IV_feature_fill_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "7a4ea88eed382f164e18c64db2c719e07629186d7f40853c08c3bedd7fbd18da",
+      "size_bytes": 3933
+    },
+    {
+      "identifier": "data/processed/bloodchem/NHANES_IV_fill_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "7f329dd43674aa6562ed2c6432fb6577af6479d0fe28df71a9440ce077bbc099",
+      "size_bytes": 3667459
+    },
+    {
+      "identifier": "data/processed/bloodchem/NHANES_IV_range_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "d705d4e9f4456c62b015646dfbece8f4cc5f12b7a6da17e4343d32fb8e83e0a3",
+      "size_bytes": 6550
+    },
+    {
+      "identifier": "data/processed/bloodchem/NHANES_IV_time_origin.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "d41e638256cf13c3ac58716b43d7434ffbc89b167654eff9b82557d2a9fd2b15",
+      "size_bytes": 701349
+    },
+    {
+      "identifier": "data/processed/proteomic/MGH_COVID19.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "402aad9fae6e6d190e724b91d72fc660092a64374444cdeebef93997eae62538",
+      "size_bytes": 36356
+    },
+    {
+      "identifier": "data/processed/proteomic/MGH_COVID19_feature_fill_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "0355cde1540c213a095dfb915fb3c28531d1a6a4cc0209dd14636d4d9ca6114f",
+      "size_bytes": 6936
+    },
+    {
+      "identifier": "data/processed/proteomic/MGH_COVID19_fill_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "9b354065ff31a5c6d1310c2caf29253e8c6e18b9b0506a6ce556cab59997f61d",
+      "size_bytes": 70560
+    },
+    {
+      "identifier": "data/processed/proteomic/MGH_COVID19_range_report.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "d346990289f23404b19bf408a3664d166e01ed450b40ba63eb583ea04f2b8357",
+      "size_bytes": 112
+    },
+    {
+      "identifier": "results/reports/processed_checkpoint_adoption.json",
+      "media_type": null,
+      "role": null,
+      "sha256": "68d1d96bf00c8ab146fabb567748b6338dc11cefe715d5f0aedd10da5d3c3f9e",
+      "size_bytes": 18423
+    },
+    {
+      "identifier": "scripts/08_verification/verify_analysis_population.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "46fb20588a97ce251d7468cd38d3713b7ce244299b9646dc73156d06296df01c",
+      "size_bytes": 3290
+    },
+    {
+      "identifier": "src/hrgaming/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "bb698530d5b52bdf4477f06ab8fa766f6ed6e91b079064c13c9b0c90fbec2940",
+      "size_bytes": 76
+    },
+    {
+      "identifier": "src/hrgaming/analysis_frames.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "d67b459668ea8748a3d5c9f42bd39b54768bb6036d694269e40530f932c62326",
+      "size_bytes": 60459
+    },
+    {
+      "identifier": "src/hrgaming/analysis_population_contract.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "5df433cfcade0bf236e0c7ed58b4f883d880c9e78eded980265167c03fbd2ef3",
+      "size_bytes": 8035
+    },
+    {
+      "identifier": "src/hrgaming/configuration.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "891b9784e87760dba9b942d63c0b1e81ce03f019414896da5fa9d256c7cc489e",
+      "size_bytes": 69720
+    },
+    {
+      "identifier": "src/hrgaming/core/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "9e763a39cb17022dd95a727f1ee1fba1abe67f10dd4329507b04723c22553032",
+      "size_bytes": 70
+    },
+    {
+      "identifier": "src/hrgaming/core/hr_metrics.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "76d02ffc54403af5edfca1103dfee3426e18aecab548ad8af9d6333826468c84",
+      "size_bytes": 27675
+    },
+    {
+      "identifier": "src/hrgaming/credential_safety.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "5040042571b4b286ca41576773b0359510f9b2bd1dbb474646c9d6adca45c397",
+      "size_bytes": 1949
+    },
+    {
+      "identifier": "src/hrgaming/data_contracts.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "8d5fd01befa4911b0c499ef57e79b79f80fbc43a4a2bbfd60dc9c875d4c02b8b",
+      "size_bytes": 72620
+    },
+    {
+      "identifier": "src/hrgaming/datasets.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "cbe9a55aca673ff4aa7faa194ed6bf9bcd2668a6d7510dea529668af19f84772",
+      "size_bytes": 2638
+    },
+    {
+      "identifier": "src/hrgaming/external_frames.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "18bbdca4533b9939908fd7dc6103da6e03d3d80f7115e2caad5291f45543c134",
+      "size_bytes": 29121
+    },
+    {
+      "identifier": "src/hrgaming/io.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "f2aca87f2201d6236074d67e4b5c35002ab196fa1a960b181cdc273950ce42d8",
+      "size_bytes": 40026
+    },
+    {
+      "identifier": "src/hrgaming/paths.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "964eb2f3a1703804fe769cfd20d146030178c6aa8190b77ad5bda624da819e23",
+      "size_bytes": 14839
+    },
+    {
+      "identifier": "src/hrgaming/processed_checkpoint.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "304a19e2ec1ac4a70812da89d7880ab4964c5dc512e3243336c3b6e79b9b2cbd",
+      "size_bytes": 19131
+    },
+    {
+      "identifier": "src/hrgaming/producer_provenance.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "7e972f32f0c33baae07283addd5a9481ac7762d4785792d881359648f427f36f",
+      "size_bytes": 8948
+    },
+    {
+      "identifier": "src/hrgaming/score_contracts.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "36dfd2f2b7925acd32ab9b2afbf19a61e96acb96f8dd8aab2d6ed91cdc1eb50a",
+      "size_bytes": 1035
+    },
+    {
+      "identifier": "src/hrgaming/stage_provenance.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "aed19171ebd6cdea2120d8183a895afd86a6e22725ef6c312c247740f46acb5f",
+      "size_bytes": 42010
+    },
+    {
+      "identifier": "src/hrgaming/tcga_normal/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "5d0910722d7cc8826f07395ea117fe190557dd642cef0fb352b3a248cf4fdf4d",
+      "size_bytes": 65
+    },
+    {
+      "identifier": "src/hrgaming/tcga_normal/clinical.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "183f9b25a61e365af7d2ccf5b1ba3dcd37381ef228bb7d263cbcfb4e3440d02e",
+      "size_bytes": 3851
+    },
+    {
+      "identifier": "src/hrgaming/tcga_normal/contracts.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "b508f05bfef60827d1a2b31c2f9811aa0b7cfee45b863aa4684d0273af6a7049",
+      "size_bytes": 684
+    },
+    {
+      "identifier": "src/hrgaming/tcga_normal/selection.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "a86ce916099ae18347daaf7023d0b6461acee4572c69fbc0252ac4f7d2f91383",
+      "size_bytes": 2038
+    },
+    {
+      "identifier": "src/hrgaming/tcga_skcm/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "265ff452ad84bdfb5c9cd33f0b2944748bd39af963c57d06d287f3d93eea8a0c",
+      "size_bytes": 342
+    },
+    {
+      "identifier": "src/hrgaming/tcga_skcm/contracts.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "b8192147aa8117c554b26badd28cc46e7f73bfed1d5dba46b0ba43d5218b8f4b",
+      "size_bytes": 7085
+    },
+    {
+      "identifier": "src/hrgaming/tcga_skcm/manifest.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "946f537e49237b1461182c8dfebf62d1f83192f0698df0f25c6deb61dcbbb049",
+      "size_bytes": 13241
+    },
+    {
+      "identifier": "src/hrgaming/tcga_skcm/selection.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "7558a93a85166230095c2f86045d9ef65158fb947c6fd0fa91815102b19a243d",
+      "size_bytes": 10826
+    }
+  ],
+  "outputs": [
+    {
+      "destination": "results/reports/analysis_population_golden.json",
+      "media_type": "application/json",
+      "schema_identifier": null,
+      "sha256": "fde0a0bd40bddc9de476c5442f3dd0d73cef7f0f4926de42700c8517a11b700b",
+      "size_bytes": 44786
+    }
+  ],
+  "override_ledger": [],
+  "producing_git_commit": "61e3894ee123aa0e64aafd03dde60a02a7e1b51c",
+  "randomness_scope": "deterministic",
+  "schema_version": 1,
+  "seed": null,
+  "stage_identifier": "08.adopt_analysis_population"
+}

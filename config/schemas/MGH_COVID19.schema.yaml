@@ -1,0 +1,17 @@
+schema_version: 1
+dataset_id: MGH_COVID19
+row_grain: One row per patient with a day-0 Olink sample.
+fields:
+  - {name: sampleID, type: string, logical_type: identifier, unit: null, nullable: false, key: true, description: Stable patient identifier (Public ID of the Mendeley release).}
+  - {name: age, type: number, logical_type: continuous, unit: years, nullable: false, key: false, description: Age band midpoint in years.}
+  - {name: age_band, type: string, logical_type: categorical, unit: null, nullable: false, key: false, categories: ["20-34", "36-49", "50-64", "65-79", "80+"], description: Age band label of the Mendeley release (codebook).}
+  - {name: time, type: integer, logical_type: continuous, unit: days, nullable: false, key: false, description: "Days from enrollment to the end of the first acuity-1 window, or to the end of the last window."}
+  - {name: event, type: integer, logical_type: categorical, unit: null, nullable: false, key: false, categories: [0, 1], description: "1 for death within 28 days of enrollment, else 0."}
+  - {name: covid, type: integer, logical_type: categorical, unit: null, nullable: false, key: false, categories: [0, 1], description: "1 for a COVID-19 positive patient, 0 for a negative one."}
+  - {name: organage_conventional, type: number, logical_type: continuous, unit: years, nullable: true, key: false, description: OrganAge chronological conventional Olink Explore-1536 score.}
+  - {name: organage_conventional_mortality, type: number, logical_type: continuous, unit: relative natural-log mortality hazard, nullable: true, key: false, description: OrganAge mortality conventional Olink Explore-1536 score.}
+  - {name: organage_organismal, type: number, logical_type: continuous, unit: years, nullable: true, key: false, description: OrganAge chronological organismal Olink Explore-1536 score.}
+  - {name: organage_organismal_mortality, type: number, logical_type: continuous, unit: relative natural-log mortality hazard, nullable: true, key: false, description: OrganAge mortality organismal Olink Explore-1536 score.}
+ordered_keys: []
+rules: []
+joins: []

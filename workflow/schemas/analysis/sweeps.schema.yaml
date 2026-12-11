@@ -1,0 +1,31 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required:
+- sweeps
+properties:
+  sweeps:
+    type: object
+    additionalProperties: false
+    required:
+    - monotone_variants
+    - log1p_doses
+    - age_blend_weights
+    - age_blend_doses
+    properties:
+      monotone_variants:
+        type: array
+        items:
+          type: string
+      log1p_doses:
+        type: array
+        items:
+          type: integer
+      age_blend_weights:
+        type: array
+        items:
+          type: number
+      age_blend_doses:
+        type: array
+        items:
+          type: number

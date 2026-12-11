@@ -1,0 +1,41 @@
+{
+  "pyaging_revision": "f327d90cd9ced980f130c914420efe163d2c0ab0",
+  "grimage2": {
+    "artifact_sha256": "19ac23b73c59f28e1bee57e5760c6023096c190dfdecbddd3e08a31c30a08c0b",
+    "feature_count": 1032,
+    "cpg_count": 1030,
+    "ordered_feature_sha256": "c770d5cda0f359e273f58f56138e8af34055417d811c3d65bab918f2e6044c7c",
+    "ordered_cpg_sha256": "aa9d07154afbe6ea287cd731c9a975cca1dcabc3a6b72363b37893a660ce5c7e",
+    "covariates": ["female", "age"]
+  },
+  "cpgptgrimage3": {
+    "artifact_sha256": "8b50354a0a3f4ddd1f80aa7b12bbd67f99026dc20a2146867731b1673f7c9054",
+    "ordered_feature_sha256": "b6834ae06f92cfa44778a6b59db59accd44c7dd465b1894cf02bac391eae194b",
+    "features": [
+      "age",
+      "grimage2timp1",
+      "grimage2packyrs",
+      "grimage2logcrp",
+      "grimage2adm",
+      "grimage2leptin",
+      "grimage2gdf15",
+      "cpgpt_s100a9",
+      "cpgpt_tnfrsf13c",
+      "cpgpt_tgfb1",
+      "cpgpt_tek",
+      "cpgpt_ccl14",
+      "cpgpt_tnfsf15",
+      "cpgpt_lilrb2",
+      "cpgpt_tnf",
+      "cpgpt_chit1",
+      "cpgpt_postn",
+      "cpgpt_il34",
+      "cpgpt_pdcd1",
+      "grimage2pai1",
+      "cpgpt_cst3",
+      "cpgpt_cxcl2",
+      "cpgpt_gzma",
+      "cpgpt_il5"
+    ]
+  }
+}

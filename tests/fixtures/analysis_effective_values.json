@@ -1,0 +1,505 @@
+{
+  "cox_fit": {
+    "rungs": [
+      {
+        "fit_options": null,
+        "name": "default"
+      },
+      {
+        "fit_options": {
+          "max_steps": 500,
+          "precision": 1e-09,
+          "step_size": 0.5
+        },
+        "name": "stable_step"
+      },
+      {
+        "fit_options": {
+          "max_steps": 200000,
+          "precision": 1e-12,
+          "step_size": 0.1
+        },
+        "name": "high_precision"
+      },
+      {
+        "fit_options": {
+          "max_steps": 500000,
+          "precision": 1e-12,
+          "step_size": 0.05
+        },
+        "name": "ultra_stable"
+      },
+      {
+        "fit_options": {
+          "max_steps": 1000000,
+          "precision": 1e-12,
+          "step_size": 0.01
+        },
+        "name": "micro_step"
+      }
+    ]
+  },
+  "cpgpt": {
+    "max_input_length": 10000,
+    "precision": "32",
+    "repeatability_dataset": "GSE224218",
+    "repeatability_seed": 7,
+    "seed": 42
+  },
+  "figure_data": {
+    "age_rank_bins": 16,
+    "worked_quantile_count": 201
+  },
+  "figure_illustration": {
+    "age_center": 70.0,
+    "age_max": 90.0,
+    "age_min": 50.0,
+    "cosine_amplitude": 0.19,
+    "cosine_frequency": 0.57,
+    "linear_coefficient": 0.035,
+    "n": 39,
+    "quadratic_coefficient": 0.0009,
+    "selected_index": 22,
+    "sine_amplitude": 0.56,
+    "sine_frequency": 1.31
+  },
+  "fixed_attacks": {
+    "age_blend_weight": 0.99,
+    "monotone_variant": "log1p_x50"
+  },
+  "known_hr_simulation": {
+    "age_log_hazard_per_year": 0.08,
+    "age_max": 90.0,
+    "age_mean": 65.0,
+    "age_min": 40.0,
+    "age_sd": 10.0,
+    "base_linear": 1.0,
+    "base_quadratic": 0.15,
+    "effect_sweep_n": 300,
+    "effect_sweep_true_hrs": [
+      1.0,
+      1.25,
+      1.5,
+      2.0,
+      3.0
+    ],
+    "high_collinearity_linear": 3.0,
+    "misspecified_gamma_shape": 2.0,
+    "misspecified_hazard_curvature": 0.002,
+    "misspecified_hazard_knot_age": 69.0,
+    "misspecified_logistic_amplitude": 2.0,
+    "misspecified_logistic_rate": 2.0,
+    "misspecified_spread_log_slope": 0.3,
+    "rejection_alpha": 0.05,
+    "replicates": 400,
+    "seed": 42,
+    "size_sweep_ns": [
+      100,
+      300,
+      1000,
+      3000
+    ],
+    "size_sweep_true_hr": 1.5,
+    "stress_n": 300,
+    "stress_true_hr": 1.5,
+    "target_event_fraction": 0.35,
+    "truth_cohort_n": 200000,
+    "weibull_shape": 1.2
+  },
+  "martingale": {
+    "base_seed": 42,
+    "bootstrap_interval_max": 97.5,
+    "bootstrap_interval_min": 2.5,
+    "grid_probability_max": 0.98,
+    "grid_probability_min": 0.02,
+    "lowess_delta_fraction": 0.01,
+    "lowess_fraction": 0.7,
+    "lowess_robust_iterations": 0,
+    "n_bins": 20,
+    "n_boot": 200,
+    "x_grid_size": 80
+  },
+  "pyaging": {
+    "clocks": {
+      "altumage": {
+        "modality": "dnam",
+        "orientation": 1,
+        "pyaging_name": "altumage",
+        "unit": "years"
+      },
+      "cpgptgrimage3": {
+        "modality": "dnam",
+        "orientation": 1,
+        "pyaging_name": "cpgptgrimage3",
+        "unit": "years"
+      },
+      "dnamphenoage": {
+        "modality": "dnam",
+        "orientation": 1,
+        "pyaging_name": null,
+        "unit": "years"
+      },
+      "dunedinpace": {
+        "modality": "dnam",
+        "orientation": 1,
+        "pyaging_name": "dunedinpace",
+        "unit": "biological years per chronological year"
+      },
+      "dunedinpoam": {
+        "modality": "dnam",
+        "orientation": 1,
+        "pyaging_name": null,
+        "unit": "biological years per chronological year"
+      },
+      "grimage2": {
+        "modality": "dnam",
+        "orientation": 1,
+        "pyaging_name": "grimage2",
+        "unit": "years"
+      },
+      "hd": {
+        "modality": "bloodchem",
+        "orientation": 1,
+        "pyaging_name": "homeostaticdysregulation",
+        "unit": "unitless log Mahalanobis distance"
+      },
+      "horvath2013": {
+        "modality": "dnam",
+        "orientation": 1,
+        "pyaging_name": null,
+        "unit": "years"
+      },
+      "kdm": {
+        "modality": "bloodchem",
+        "orientation": 1,
+        "pyaging_name": "kdmage",
+        "unit": "years"
+      },
+      "linage2": {
+        "modality": "bloodchem",
+        "orientation": 1,
+        "pyaging_name": "linage2",
+        "unit": "years"
+      },
+      "organage_conventional": {
+        "modality": "proteomic",
+        "orientation": 1,
+        "pyaging_name": "organagechronologicalolink1500conventional",
+        "unit": "years"
+      },
+      "organage_conventional_mortality": {
+        "modality": "proteomic",
+        "orientation": 1,
+        "pyaging_name": "organagemortalityolink1500conventional",
+        "unit": "relative natural-log mortality hazard"
+      },
+      "organage_organismal": {
+        "modality": "proteomic",
+        "orientation": 1,
+        "pyaging_name": "organagechronologicalolink1500organismal",
+        "unit": "years"
+      },
+      "organage_organismal_mortality": {
+        "modality": "proteomic",
+        "orientation": 1,
+        "pyaging_name": "organagemortalityolink1500organismal",
+        "unit": "relative natural-log mortality hazard"
+      },
+      "pasta": {
+        "modality": "transcriptomic",
+        "orientation": 1,
+        "pyaging_name": "pasta",
+        "unit": "Pasta age score on the pyaging 0.5.7 scale (output constant -4.7635, biolearn/bioRxiv v1; 0.528x the scale of the current Pasta package)"
+      },
+      "pasta_reg": {
+        "modality": "transcriptomic",
+        "orientation": 1,
+        "pyaging_name": "reg",
+        "unit": "years"
+      },
+      "pchorvath2013": {
+        "modality": "dnam",
+        "orientation": 1,
+        "pyaging_name": "pchorvath2013",
+        "unit": "years"
+      },
+      "pcphenoage": {
+        "modality": "dnam",
+        "orientation": 1,
+        "pyaging_name": "pcphenoage",
+        "unit": "years"
+      },
+      "phenoage": {
+        "modality": "bloodchem",
+        "orientation": 1,
+        "pyaging_name": "phenoage",
+        "unit": "years"
+      },
+      "systemsage": {
+        "modality": "dnam",
+        "orientation": 1,
+        "pyaging_name": "systemsage",
+        "unit": "years"
+      },
+      "tage_chronoage": {
+        "modality": "transcriptomic",
+        "orientation": 1,
+        "pyaging_name": "tage",
+        "unit": "human years"
+      },
+      "tage_mortality": {
+        "modality": "transcriptomic",
+        "orientation": 1,
+        "pyaging_name": "tagemortality",
+        "unit": "log10 hazard ratio"
+      }
+    },
+    "cpgpt_proxy_features": {
+      "head": [
+        "age",
+        "grimage2timp1",
+        "grimage2packyrs",
+        "grimage2logcrp",
+        "grimage2adm",
+        "grimage2leptin",
+        "grimage2gdf15",
+        "cpgpt_s100a9",
+        "cpgpt_tnfrsf13c",
+        "cpgpt_tgfb1",
+        "cpgpt_tek",
+        "cpgpt_ccl14",
+        "cpgpt_tnfsf15",
+        "cpgpt_lilrb2",
+        "cpgpt_tnf",
+        "cpgpt_chit1",
+        "cpgpt_postn",
+        "cpgpt_il34",
+        "cpgpt_pdcd1",
+        "grimage2pai1",
+        "cpgpt_cst3",
+        "cpgpt_cxcl2",
+        "cpgpt_gzma",
+        "cpgpt_il5"
+      ]
+    },
+    "imputer_strategy": "median",
+    "modalities": {
+      "bloodchem": [
+        "phenoage",
+        "kdm",
+        "hd",
+        "linage2"
+      ],
+      "dnam": [
+        "altumage",
+        "pchorvath2013",
+        "pcphenoage",
+        "grimage2",
+        "systemsage",
+        "dunedinpace",
+        "cpgptgrimage3"
+      ],
+      "proteomic": [
+        "organage_conventional",
+        "organage_conventional_mortality",
+        "organage_organismal",
+        "organage_organismal_mortality"
+      ],
+      "transcriptomic": [
+        "tage_mortality",
+        "tage_chronoage",
+        "pasta_reg",
+        "pasta"
+      ]
+    },
+    "no_reference_clocks": [
+      "phenoage",
+      "cpgptgrimage3"
+    ],
+    "precomputed": {
+      "NHANES_DNAM": {
+        "provider": "NCHS public-use NHANES 1999-2002 DNA methylation epigenetic biomarkers (dnmepi.sas7bdat, published 2024-07-31), computed by NCHS from whole-blood Illumina EPIC v1 arrays",
+        "scores": [
+          {
+            "clock": "horvath2013",
+            "column": "HorvathAge"
+          },
+          {
+            "clock": "dnamphenoage",
+            "column": "PhenoAge"
+          },
+          {
+            "clock": "grimage2",
+            "column": "GrimAge2Mort"
+          },
+          {
+            "clock": "dunedinpoam",
+            "column": "DunedinPoAm"
+          }
+        ]
+      }
+    },
+    "revision": "main",
+    "tage_human_max_lifespan_years": 122.5,
+    "tage_mouse_months_factor": 48
+  },
+  "quartiles": {
+    "probabilities": [
+      0.25,
+      0.5,
+      0.75
+    ]
+  },
+  "robust_hr": {
+    "age_basis_degree": 2,
+    "degeneracy_tolerance": 1e-12,
+    "plateau_tolerance": 1e-07,
+    "quantile_count": 39,
+    "quantile_max": 0.975,
+    "quantile_min": 0.025,
+    "solver_tolerance": 1e-09
+  },
+  "run": {
+    "console_level": "INFO",
+    "file_level": "DEBUG"
+  },
+  "scope": {
+    "expected_arms": 10,
+    "expected_biological_cohorts": 7,
+    "expected_frames": 44
+  },
+  "sweeps": {
+    "age_blend_doses": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.85,
+      0.9,
+      0.925,
+      0.95,
+      0.97,
+      0.98,
+      0.99,
+      0.995,
+      0.999
+    ],
+    "age_blend_weights": [
+      0.0,
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      0.95,
+      0.99,
+      0.999
+    ],
+    "log1p_doses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      10,
+      15,
+      20,
+      30,
+      40,
+      50,
+      75,
+      100
+    ],
+    "monotone_variants": [
+      "identity",
+      "log1p_x1",
+      "log1p_x2",
+      "log1p_x5",
+      "log1p_x10",
+      "log1p_x20",
+      "log1p_x50",
+      "log1p_x100",
+      "power_root_0.5",
+      "power_root_0.25",
+      "power_root_0.1",
+      "power_root_0.05",
+      "power_root_0.01",
+      "logistic_x5",
+      "logistic_x20",
+      "logistic_x100",
+      "rank_gauss"
+    ]
+  },
+  "tcga_normal": {
+    "cdr_os_recommendation": {
+      "TCGA-ACC": "recommended",
+      "TCGA-BLCA": "recommended",
+      "TCGA-BRCA": "caution",
+      "TCGA-CESC": "recommended",
+      "TCGA-CHOL": "recommended",
+      "TCGA-COAD": "recommended",
+      "TCGA-DLBC": "not_recommended",
+      "TCGA-ESCA": "recommended",
+      "TCGA-GBM": "recommended",
+      "TCGA-HNSC": "recommended",
+      "TCGA-KICH": "caution",
+      "TCGA-KIRC": "recommended",
+      "TCGA-KIRP": "recommended",
+      "TCGA-LAML": "recommended",
+      "TCGA-LGG": "caution",
+      "TCGA-LIHC": "recommended",
+      "TCGA-LUAD": "recommended",
+      "TCGA-LUSC": "recommended",
+      "TCGA-MESO": "recommended",
+      "TCGA-OV": "recommended",
+      "TCGA-PAAD": "recommended",
+      "TCGA-PCPG": "not_recommended",
+      "TCGA-PRAD": "caution",
+      "TCGA-READ": "caution",
+      "TCGA-SARC": "recommended",
+      "TCGA-SKCM": "recommended",
+      "TCGA-STAD": "recommended",
+      "TCGA-TGCT": "not_recommended",
+      "TCGA-THCA": "caution",
+      "TCGA-THYM": "not_recommended",
+      "TCGA-UCEC": "recommended",
+      "TCGA-UCS": "recommended",
+      "TCGA-UVM": "recommended"
+    },
+    "cdr_rows": 11160,
+    "cdr_sha256": "ea594c0fbb6731477c7ac511fab449ca9c38b0d42d269591ed9f5c4090e75a5a",
+    "cdr_url": "https://api.gdc.cancer.gov/data/1b5f413e-a8d1-4d10-92eb-7c4ae739ed81",
+    "expected_ambiguous_samples": 0,
+    "expected_cdr_matches": 723,
+    "expected_projects": 23,
+    "expected_rna_cases": 740,
+    "expected_scoring_cases": 718,
+    "expected_scoring_events": 260,
+    "expected_selected_cases": 740,
+    "gdc_release": "46.0",
+    "sample_type": "Solid Tissue Normal",
+    "screen_ledger_sha256": "41e4b6724389600ba1bfd0977ce0c76103382d643beefac65245e520827cd361",
+    "screen_sample_ids_sha256": "383989137f4195724448d5ba082c87e84946d4bf3921340645ab2c7609fe8d06",
+    "screen_scores_sha256": "ec14fb86efa3fb0cbd040c29042c581329e2fe1017512868f4918eb6f7d0079d"
+  },
+  "tcga_skcm": {
+    "age_years_formula": "(-days_to_birth + days_to_collection) / 365.25",
+    "censor_time_days_formula": "latest_valid_follow_up_day - days_to_collection",
+    "death_time_days_formula": "days_to_death - days_to_collection",
+    "ensembl_duplicate_aggregation": "sum",
+    "expected_scoring_cases": 273,
+    "expected_scoring_events": 66,
+    "expected_selected_cases": 469,
+    "sample_type_precedence": [
+      "Primary Tumor",
+      "Metastatic",
+      "Additional Metastatic"
+    ]
+  }
+}

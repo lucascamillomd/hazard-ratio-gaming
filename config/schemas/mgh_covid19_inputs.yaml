@@ -1,0 +1,42 @@
+# Sources and derivation rules for the MGH COVID-19 Olink cohort (MGH_COVID19).
+schema_version: 1
+files:
+  clinical: clinical_metadata.xlsx
+  npx: olink_npx.xlsx
+  assays: olink_assays.xlsx
+clinical:
+  sheet: Subject-level metadata
+  id_column: Public ID
+  covid_column: COVID
+  age_band_column: Age cat
+  acuity_max_column: Acuity max
+npx:
+  sheet: Olink Proteomics
+  id_column: Public ID
+  day_column: Day
+  sample_day: 0
+assays:
+  sheet: 2A-Olink-Assay
+  header_row: 1
+  olink_id_column: OlinkID
+  symbol_column: Assay
+  uniprot_column: UniProt
+duplicate_assay_rule: mean_npx
+# Age band codes: midpoints in years (the open band's 85 is an assumption) and codebook labels.
+age_band_midpoints: {1: 27, 2: 42.5, 3: 57, 4: 72, 5: 85}
+age_band_labels: {1: "20-34", 2: "36-49", 3: "50-64", 4: "65-79", 5: "80+"}
+# Acuity windows in order; end_day is the time assigned to a first death in that window.
+windows:
+  - {acuity_column: "Acuity 0", end_day: 1}
+  - {acuity_column: "Acuity 3", end_day: 3}
+  - {acuity_column: "Acuity 7", end_day: 7}
+  - {acuity_column: "Acuity 28", end_day: 28}
+censor_day: 28
+death_acuity: 1
+# Clock id -> SHA-256 of the newline-joined sorted OrganAge proteins absent from the cohort
+# (scoring fails before publishing when the absent set differs).
+expected_absent_sha256:
+  organage_conventional: 23a19093f4006d7717ac0e67e4a70fa20dcc1f43f18fa626a0e0e10a1007428e
+  organage_conventional_mortality: 23a19093f4006d7717ac0e67e4a70fa20dcc1f43f18fa626a0e0e10a1007428e
+  organage_organismal: 80468b6c7a045d80acdfaf3ea3933d4da827a8a95bfd9337116b05103c3cff7a
+  organage_organismal_mortality: 80468b6c7a045d80acdfaf3ea3933d4da827a8a95bfd9337116b05103c3cff7a

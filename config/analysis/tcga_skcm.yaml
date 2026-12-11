@@ -1,0 +1,9 @@
+tcga_skcm:
+  sample_type_precedence: [Primary Tumor, Metastatic, Additional Metastatic]
+  age_years_formula: "(-days_to_birth + days_to_collection) / 365.25"
+  death_time_days_formula: "days_to_death - days_to_collection"
+  censor_time_days_formula: "latest_valid_follow_up_day - days_to_collection"
+  ensembl_duplicate_aggregation: sum
+  expected_selected_cases: 469
+  expected_scoring_cases: 273
+  expected_scoring_events: 66

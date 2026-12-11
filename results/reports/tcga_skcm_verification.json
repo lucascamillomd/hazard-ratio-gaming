@@ -1,0 +1,622 @@
+{
+  "schema_version": 2,
+  "operation": "tcga_skcm_bundle_verification",
+  "dataset": "TCGA-SKCM",
+  "cohort": {
+    "assay_base_samples": 469,
+    "scoring_analysis_samples": 273,
+    "clinical_exclusions": 196,
+    "events": 66,
+    "analysis_frames": 7
+  },
+  "endpoint_contract": {
+    "age_source": "sample_collection_age_years",
+    "diagnosis_age_fallback": false,
+    "age_imputation": false,
+    "follow_up_origin": "sample_collection_day",
+    "time_rule": "death_or_latest_valid_follow_up_minus_sample_collection_day",
+    "score_complete_case_exclusions": 0
+  },
+  "preexclusion_missingness": {
+    "clinical_denominator": 469,
+    "clinical": [
+      {
+        "field": "case_id",
+        "missing": 0
+      },
+      {
+        "field": "demographic.days_to_birth",
+        "missing": 8
+      },
+      {
+        "field": "demographic.days_to_death",
+        "missing": 249
+      },
+      {
+        "field": "demographic.vital_status",
+        "missing": 0
+      },
+      {
+        "field": "demographic.sex_at_birth",
+        "missing": 0
+      },
+      {
+        "field": "samples.sample_id",
+        "missing": 0
+      },
+      {
+        "field": "samples.sample_type",
+        "missing": 0
+      },
+      {
+        "field": "samples.days_to_collection",
+        "missing": 11
+      },
+      {
+        "field": "diagnoses.days_to_last_follow_up",
+        "missing": 202
+      },
+      {
+        "field": "follow_ups.days_to_follow_up",
+        "missing": 8
+      }
+    ],
+    "score_denominator": 273,
+    "scores": [
+      {
+        "clock": "altumage",
+        "missing": 0
+      },
+      {
+        "clock": "pchorvath2013",
+        "missing": 0
+      },
+      {
+        "clock": "pcphenoage",
+        "missing": 0
+      },
+      {
+        "clock": "grimage2",
+        "missing": 0
+      },
+      {
+        "clock": "systemsage",
+        "missing": 0
+      },
+      {
+        "clock": "dunedinpace",
+        "missing": 0
+      },
+      {
+        "clock": "cpgptgrimage3",
+        "missing": 0
+      }
+    ]
+  },
+  "exclusion_reason_counts": [
+    {
+      "reason": "dead_without_valid_death_interval",
+      "count": 1
+    },
+    {
+      "reason": "missing_collection_time",
+      "count": 11
+    },
+    {
+      "reason": "nonpositive_post_collection_time",
+      "count": 184
+    }
+  ],
+  "attrition": [
+    {
+      "step": "exact_rna_dnam_sample_match",
+      "input_count": 473,
+      "excluded_count": 0,
+      "retained_count": 473,
+      "reason": "missing_exact_dnam_sample_uuid_match"
+    },
+    {
+      "step": "tumour_sample_type",
+      "input_count": 473,
+      "excluded_count": 1,
+      "retained_count": 472,
+      "reason": "non_tumour_sample_type"
+    },
+    {
+      "step": "one_sample_per_case",
+      "input_count": 472,
+      "excluded_count": 3,
+      "retained_count": 469,
+      "reason": "lower_precedence_or_sample_uuid_tie_break"
+    },
+    {
+      "step": "valid_collection_endpoint",
+      "input_count": 469,
+      "excluded_count": 196,
+      "retained_count": 273,
+      "reason": "see_clinical_exclusions"
+    }
+  ],
+  "sample_type_counts": [
+    {
+      "sample_type": "Primary Tumor",
+      "count": 103
+    },
+    {
+      "sample_type": "Metastatic",
+      "count": 366
+    }
+  ],
+  "clinical_summaries": {
+    "age_years": {
+      "n": 273,
+      "missing": 0,
+      "min": 24.26009582477755,
+      "max": 88.98562628336755,
+      "mean": 62.368050384477485,
+      "sample_sd": 14.30613341055388
+    },
+    "follow_up_days": {
+      "n": 273,
+      "missing": 0,
+      "min": 7.0,
+      "max": 1436.0,
+      "mean": 461.5274725274725,
+      "sample_sd": 291.74523059232314
+    }
+  },
+  "clock_summaries": [
+    {
+      "clock": "altumage",
+      "summary": {
+        "n": 273,
+        "missing": 0,
+        "min": 18.287065236768473,
+        "max": 110.34472481428053,
+        "mean": 55.370341340238696,
+        "sample_sd": 15.396495865114838
+      }
+    },
+    {
+      "clock": "pchorvath2013",
+      "summary": {
+        "n": 273,
+        "missing": 0,
+        "min": 5.829644069114433,
+        "max": 109.3705751211444,
+        "mean": 54.31457664554427,
+        "sample_sd": 16.600712733667205
+      }
+    },
+    {
+      "clock": "pcphenoage",
+      "summary": {
+        "n": 273,
+        "missing": 0,
+        "min": 36.21971701651168,
+        "max": 169.4205112892599,
+        "mean": 95.64279003817893,
+        "sample_sd": 22.85751005158409
+      }
+    },
+    {
+      "clock": "grimage2",
+      "summary": {
+        "n": 273,
+        "missing": 0,
+        "min": 39.27608117962087,
+        "max": 119.13322997942842,
+        "mean": 71.44657493067585,
+        "sample_sd": 14.417106552011635
+      }
+    },
+    {
+      "clock": "systemsage",
+      "summary": {
+        "n": 273,
+        "missing": 0,
+        "min": 39.02928499502261,
+        "max": 254.14103469422437,
+        "mean": 133.61074612058667,
+        "sample_sd": 32.024648687180694
+      }
+    },
+    {
+      "clock": "dunedinpace",
+      "summary": {
+        "n": 273,
+        "missing": 0,
+        "min": 0.8019990919625277,
+        "max": 2.3073100005463685,
+        "mean": 1.4590171420330182,
+        "sample_sd": 0.30039368736181415
+      }
+    },
+    {
+      "clock": "cpgptgrimage3",
+      "summary": {
+        "n": 273,
+        "missing": 0,
+        "min": 9.133465742163722,
+        "max": 94.30786203591362,
+        "mean": 45.46042492003039,
+        "sample_sd": 16.17529804556413
+      }
+    }
+  ],
+  "feature_coverage": {
+    "dnam_assay": {
+      "samples": 469,
+      "cpgs": 482421,
+      "observed_cpgs_per_sample": {
+        "n": 469,
+        "missing": 0,
+        "min": 346538.0,
+        "max": 418236.0,
+        "mean": 412433.315565032,
+        "sample_sd": 6973.566607195507
+      }
+    },
+    "pyaging_fill": {
+      "altumage": {
+        "samples": 273,
+        "features_total": {
+          "n": 273,
+          "missing": 0,
+          "min": 20318.0,
+          "max": 20318.0,
+          "mean": 20318.0,
+          "sample_sd": 0.0
+        },
+        "features_filled_absent": {
+          "n": 273,
+          "missing": 0,
+          "min": 422.0,
+          "max": 422.0,
+          "mean": 422.0,
+          "sample_sd": 0.0
+        },
+        "features_filled_median": {
+          "n": 273,
+          "missing": 0,
+          "min": 5.0,
+          "max": 1567.0,
+          "mean": 87.76556776556777,
+          "sample_sd": 155.5800460272049
+        }
+      },
+      "pchorvath2013": {
+        "samples": 273,
+        "features_total": {
+          "n": 273,
+          "missing": 0,
+          "min": 78464.0,
+          "max": 78464.0,
+          "mean": 78464.0,
+          "sample_sd": 0.0
+        },
+        "features_filled_absent": {
+          "n": 273,
+          "missing": 0,
+          "min": 2285.0,
+          "max": 2285.0,
+          "mean": 2285.0,
+          "sample_sd": 0.0
+        },
+        "features_filled_median": {
+          "n": 273,
+          "missing": 0,
+          "min": 0.0,
+          "max": 5341.0,
+          "mean": 152.24542124542126,
+          "sample_sd": 445.5134618550056
+        }
+      },
+      "pcphenoage": {
+        "samples": 273,
+        "features_total": {
+          "n": 273,
+          "missing": 0,
+          "min": 78464.0,
+          "max": 78464.0,
+          "mean": 78464.0,
+          "sample_sd": 0.0
+        },
+        "features_filled_absent": {
+          "n": 273,
+          "missing": 0,
+          "min": 2285.0,
+          "max": 2285.0,
+          "mean": 2285.0,
+          "sample_sd": 0.0
+        },
+        "features_filled_median": {
+          "n": 273,
+          "missing": 0,
+          "min": 0.0,
+          "max": 5341.0,
+          "mean": 152.24542124542126,
+          "sample_sd": 445.5134618550056
+        }
+      },
+      "grimage2": {
+        "samples": 273,
+        "features_total": {
+          "n": 273,
+          "missing": 0,
+          "min": 1032.0,
+          "max": 1032.0,
+          "mean": 1032.0,
+          "sample_sd": 0.0
+        },
+        "features_filled_absent": {
+          "n": 273,
+          "missing": 0,
+          "min": 174.0,
+          "max": 174.0,
+          "mean": 174.0,
+          "sample_sd": 0.0
+        },
+        "features_filled_median": {
+          "n": 273,
+          "missing": 0,
+          "min": 0.0,
+          "max": 108.0,
+          "mean": 10.457875457875458,
+          "sample_sd": 12.041558790986539
+        }
+      },
+      "systemsage": {
+        "samples": 273,
+        "features_total": {
+          "n": 273,
+          "missing": 0,
+          "min": 125175.0,
+          "max": 125175.0,
+          "mean": 125175.0,
+          "sample_sd": 0.0
+        },
+        "features_filled_absent": {
+          "n": 273,
+          "missing": 0,
+          "min": 4248.0,
+          "max": 4248.0,
+          "mean": 4248.0,
+          "sample_sd": 0.0
+        },
+        "features_filled_median": {
+          "n": 273,
+          "missing": 0,
+          "min": 53.0,
+          "max": 17841.0,
+          "mean": 1168.5128205128206,
+          "sample_sd": 1857.0642967395438
+        }
+      },
+      "dunedinpace": {
+        "samples": 273,
+        "features_total": {
+          "n": 273,
+          "missing": 0,
+          "min": 20000.0,
+          "max": 20000.0,
+          "mean": 20000.0,
+          "sample_sd": 0.0
+        },
+        "features_filled_absent": {
+          "n": 273,
+          "missing": 0,
+          "min": 1635.0,
+          "max": 1635.0,
+          "mean": 1635.0,
+          "sample_sd": 0.0
+        },
+        "features_filled_median": {
+          "n": 273,
+          "missing": 0,
+          "min": 11.0,
+          "max": 2724.0,
+          "mean": 184.73626373626374,
+          "sample_sd": 266.2058097199159
+        }
+      },
+      "cpgptgrimage3": {
+        "samples": 273,
+        "features_total": {
+          "n": 273,
+          "missing": 0,
+          "min": 24.0,
+          "max": 24.0,
+          "mean": 24.0,
+          "sample_sd": 0.0
+        },
+        "features_filled_absent": {
+          "n": 273,
+          "missing": 0,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "features_filled_median": {
+          "n": 273,
+          "missing": 0,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "sample_sd": 0.0
+        }
+      }
+    },
+    "cpgpt_proxies": {
+      "samples": 273,
+      "proteins": [
+        "cpgpt_s100a9",
+        "cpgpt_tnfrsf13c",
+        "cpgpt_tgfb1",
+        "cpgpt_tek",
+        "cpgpt_ccl14",
+        "cpgpt_tnfsf15",
+        "cpgpt_lilrb2",
+        "cpgpt_tnf",
+        "cpgpt_chit1",
+        "cpgpt_postn",
+        "cpgpt_il34",
+        "cpgpt_pdcd1",
+        "cpgpt_cst3",
+        "cpgpt_cxcl2",
+        "cpgpt_gzma",
+        "cpgpt_il5"
+      ],
+      "vocabulary_cpgs": {
+        "n": 273,
+        "missing": 0,
+        "min": 4689.0,
+        "max": 4689.0,
+        "mean": 4689.0,
+        "sample_sd": 0.0
+      },
+      "missing_input_fraction": {
+        "n": 273,
+        "missing": 0,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "sample_sd": 0.0
+      }
+    }
+  },
+  "frame_vector_hashes": [
+    {
+      "clock": "altumage",
+      "modality": "dnam",
+      "subject_ids_sha256": "3c4e40273b613593d9ad60e0c70a9bf4378382144c9db7b4c7a83739f6911450",
+      "events_sha256": "fe32663d098517b5c32242a80397a07d7b2095af19854061cec6f05205a31a07",
+      "time_days_sha256": "123ea835c16a1679885e8c2ecfb26ca500479b6d27d340c7468cbfb2565844fb",
+      "age_years_sha256": "950cff928640207ea5e8b2ac35676b3da811de17fa100738c1e9eaf95dd2e00d"
+    },
+    {
+      "clock": "pchorvath2013",
+      "modality": "dnam",
+      "subject_ids_sha256": "3c4e40273b613593d9ad60e0c70a9bf4378382144c9db7b4c7a83739f6911450",
+      "events_sha256": "fe32663d098517b5c32242a80397a07d7b2095af19854061cec6f05205a31a07",
+      "time_days_sha256": "123ea835c16a1679885e8c2ecfb26ca500479b6d27d340c7468cbfb2565844fb",
+      "age_years_sha256": "950cff928640207ea5e8b2ac35676b3da811de17fa100738c1e9eaf95dd2e00d"
+    },
+    {
+      "clock": "pcphenoage",
+      "modality": "dnam",
+      "subject_ids_sha256": "3c4e40273b613593d9ad60e0c70a9bf4378382144c9db7b4c7a83739f6911450",
+      "events_sha256": "fe32663d098517b5c32242a80397a07d7b2095af19854061cec6f05205a31a07",
+      "time_days_sha256": "123ea835c16a1679885e8c2ecfb26ca500479b6d27d340c7468cbfb2565844fb",
+      "age_years_sha256": "950cff928640207ea5e8b2ac35676b3da811de17fa100738c1e9eaf95dd2e00d"
+    },
+    {
+      "clock": "grimage2",
+      "modality": "dnam",
+      "subject_ids_sha256": "3c4e40273b613593d9ad60e0c70a9bf4378382144c9db7b4c7a83739f6911450",
+      "events_sha256": "fe32663d098517b5c32242a80397a07d7b2095af19854061cec6f05205a31a07",
+      "time_days_sha256": "123ea835c16a1679885e8c2ecfb26ca500479b6d27d340c7468cbfb2565844fb",
+      "age_years_sha256": "950cff928640207ea5e8b2ac35676b3da811de17fa100738c1e9eaf95dd2e00d"
+    },
+    {
+      "clock": "systemsage",
+      "modality": "dnam",
+      "subject_ids_sha256": "3c4e40273b613593d9ad60e0c70a9bf4378382144c9db7b4c7a83739f6911450",
+      "events_sha256": "fe32663d098517b5c32242a80397a07d7b2095af19854061cec6f05205a31a07",
+      "time_days_sha256": "123ea835c16a1679885e8c2ecfb26ca500479b6d27d340c7468cbfb2565844fb",
+      "age_years_sha256": "950cff928640207ea5e8b2ac35676b3da811de17fa100738c1e9eaf95dd2e00d"
+    },
+    {
+      "clock": "dunedinpace",
+      "modality": "dnam",
+      "subject_ids_sha256": "3c4e40273b613593d9ad60e0c70a9bf4378382144c9db7b4c7a83739f6911450",
+      "events_sha256": "fe32663d098517b5c32242a80397a07d7b2095af19854061cec6f05205a31a07",
+      "time_days_sha256": "123ea835c16a1679885e8c2ecfb26ca500479b6d27d340c7468cbfb2565844fb",
+      "age_years_sha256": "950cff928640207ea5e8b2ac35676b3da811de17fa100738c1e9eaf95dd2e00d"
+    },
+    {
+      "clock": "cpgptgrimage3",
+      "modality": "dnam",
+      "subject_ids_sha256": "3c4e40273b613593d9ad60e0c70a9bf4378382144c9db7b4c7a83739f6911450",
+      "events_sha256": "fe32663d098517b5c32242a80397a07d7b2095af19854061cec6f05205a31a07",
+      "time_days_sha256": "123ea835c16a1679885e8c2ecfb26ca500479b6d27d340c7468cbfb2565844fb",
+      "age_years_sha256": "950cff928640207ea5e8b2ac35676b3da811de17fa100738c1e9eaf95dd2e00d"
+    }
+  ],
+  "artifact_hashes": [
+    {
+      "path": "data/processed/TCGA-SKCM/selected_samples.csv",
+      "sha256": "62c8bd347d5aac24c6e2b2a37b09d5b8056f0ba5040f5d00541c7582fbfc2743"
+    },
+    {
+      "path": "data/processed/TCGA-SKCM/phenotype.csv",
+      "sha256": "262f7c1bf61bdac7b079c13b036df45e04c182c3f58092eb0be950eb63334d8f"
+    },
+    {
+      "path": "data/processed/TCGA-SKCM/missingness.csv",
+      "sha256": "238c97c826e3525e9a4831df1a6f46b2aa60c769322e83a5291e0ca13f141c9d"
+    },
+    {
+      "path": "data/processed/TCGA-SKCM/clinical_exclusions.csv",
+      "sha256": "41c7e9b8139e36a3b7a53db3fac342bd3c4edb4a52d262370e53cbc4dea56b1a"
+    },
+    {
+      "path": "data/processed/TCGA-SKCM/attrition.csv",
+      "sha256": "dcfcffa36eda44fec660d5c7ff58641ad86722a94836f6ba95b81924bbce8da9"
+    },
+    {
+      "path": "data/raw/TCGA-SKCM/acquisition_manifest.json",
+      "sha256": "8611533cd9294bd100d3593139adfe6d78897881fd810303c7d7d0938df77316"
+    },
+    {
+      "path": "data/interim/TCGA-SKCM/betas.parquet",
+      "sha256": "e5d8be8af7b2ac8bde266d0c7c496bc1eff736db1352332b09cf4fede3f4fa11"
+    },
+    {
+      "path": "data/processed/TCGA-SKCM/TCGA-SKCM_cpgpt_proxies.csv",
+      "sha256": "66f5c81cc709ddeb2d35451eb7eed9c9d5c23891892ea1aecdb2705d91962eca"
+    },
+    {
+      "path": "data/processed/TCGA-SKCM/TCGA-SKCM_cpgpt_proxies_report.csv",
+      "sha256": "275f267f51de1771c13e8bbaa35431b0c09d12c7de2372f0e02b2e937cc8c7f4"
+    },
+    {
+      "path": "data/processed/TCGA-SKCM/TCGA-SKCM_clock_predictions.csv",
+      "sha256": "9e8ff46db0074d5ffae89a76021824dbc9cd4c4f13b35d5b9d2446db1869ff23"
+    },
+    {
+      "path": "data/processed/TCGA-SKCM/TCGA-SKCM_clock_predictions_fill_report.csv",
+      "sha256": "e3f301dc6c9eca39f00f16c96c8b8ca71bf6b66453f6762723ba9b5827172b8e"
+    },
+    {
+      "path": "data/processed/TCGA-SKCM/TCGA-SKCM_clock_predictions_feature_fill_report.csv",
+      "sha256": "57d8d3a60f4c814e5d00d54bd0ef4ffd74c7bb4d511ae412e2b80a8a53fa692f"
+    },
+    {
+      "path": "data/processed/TCGA-SKCM/TCGA-SKCM_clock_predictions_range_report.csv",
+      "sha256": "78f1f3147f66e3f9165f618c3322a0639fd05037ef5f6fa907b2ff0b51e9885c"
+    },
+    {
+      "path": "results/reports/provenance/01_acquire_TCGA-SKCM.json",
+      "sha256": "ae0f5db20cfcaa6fd703e9271313be0a9ec52e729d747451b1d7fd14b01ca78f"
+    },
+    {
+      "path": "results/reports/provenance/01_build_cohort_TCGA-SKCM.json",
+      "sha256": "5e05172873a53a1ace4d8b855753fa9ea6e7219d696a752ad81589b51721befc"
+    },
+    {
+      "path": "results/reports/provenance/02_build_betas_TCGA-SKCM.json",
+      "sha256": "3e55715662bc2ab70dd0019eafd41a12afa674e9fdd68e72cba5afa6cb3684f9"
+    },
+    {
+      "path": "results/reports/provenance/03_score_cpgpt_proxies_TCGA-SKCM.json",
+      "sha256": "7126562203671fe123f6d89670aeeafe456752c7e84e5dc78313bfb8590a0a01"
+    },
+    {
+      "path": "results/reports/provenance/03_score_pyaging_dnam_TCGA-SKCM.json",
+      "sha256": "bb09db16f6bdb403b78c1f8c0c1c0fee26b94354358db13f3c01c01aa4a34198"
+    }
+  ],
+  "scientific_validity": "computational validation passed; scientific validity is not established"
+}

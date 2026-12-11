@@ -1,0 +1,1686 @@
+{
+  "schema_version": 1,
+  "gdc_release": "46.0",
+  "query_time_utc": "2026-11-03T07:26:43.383415Z",
+  "completed_utc": "2026-11-03T07:26:59.303330Z",
+  "gdc_status_before": {
+    "commit": "8f7c2a51ab0084b216ad1b62a3fae8b945439c53",
+    "data_release": "Data Release 46.0 - August 10, 2026",
+    "data_release_version": {
+      "major": 46,
+      "minor": 0,
+      "release_date": "2026-08-10"
+    },
+    "status": "OK",
+    "tag": "8.5.0",
+    "version": 1
+  },
+  "gdc_status_after": {
+    "commit": "8f7c2a51ab0084b216ad1b62a3fae8b945439c53",
+    "data_release": "Data Release 46.0 - August 10, 2026",
+    "data_release_version": {
+      "major": 46,
+      "minor": 0,
+      "release_date": "2026-08-10"
+    },
+    "status": "OK",
+    "tag": "8.5.0",
+    "version": 1
+  },
+  "manifest_sha256": "2b3461826ddb0d4489acfe6b4c8d634956d5967b2a3428f50b0c088dec3776b5",
+  "rna_cases": 740,
+  "rna_projects": 24,
+  "normal_files": 740,
+  "projects": [
+    {
+      "project_id": "TCGA-ACC",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-ACC"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 79,
+      "normal_file_count": 0,
+      "normal_case_count": 0,
+      "normal_sample_count": 0
+    },
+    {
+      "project_id": "TCGA-BLCA",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-BLCA"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 431,
+      "normal_file_count": 19,
+      "normal_case_count": 19,
+      "normal_sample_count": 19
+    },
+    {
+      "project_id": "TCGA-BRCA",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-BRCA"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 1231,
+      "normal_file_count": 113,
+      "normal_case_count": 113,
+      "normal_sample_count": 113
+    },
+    {
+      "project_id": "TCGA-CESC",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-CESC"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 309,
+      "normal_file_count": 3,
+      "normal_case_count": 3,
+      "normal_sample_count": 3
+    },
+    {
+      "project_id": "TCGA-CHOL",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-CHOL"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 44,
+      "normal_file_count": 9,
+      "normal_case_count": 9,
+      "normal_sample_count": 9
+    },
+    {
+      "project_id": "TCGA-COAD",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-COAD"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 524,
+      "normal_file_count": 41,
+      "normal_case_count": 41,
+      "normal_sample_count": 41
+    },
+    {
+      "project_id": "TCGA-DLBC",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-DLBC"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 48,
+      "normal_file_count": 0,
+      "normal_case_count": 0,
+      "normal_sample_count": 0
+    },
+    {
+      "project_id": "TCGA-ESCA",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-ESCA"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 198,
+      "normal_file_count": 13,
+      "normal_case_count": 13,
+      "normal_sample_count": 13
+    },
+    {
+      "project_id": "TCGA-GBM",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-GBM"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 391,
+      "normal_file_count": 5,
+      "normal_case_count": 5,
+      "normal_sample_count": 5
+    },
+    {
+      "project_id": "TCGA-HNSC",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-HNSC"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 566,
+      "normal_file_count": 44,
+      "normal_case_count": 44,
+      "normal_sample_count": 44
+    },
+    {
+      "project_id": "TCGA-KICH",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-KICH"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 91,
+      "normal_file_count": 25,
+      "normal_case_count": 25,
+      "normal_sample_count": 25
+    },
+    {
+      "project_id": "TCGA-KIRC",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-KIRC"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 614,
+      "normal_file_count": 72,
+      "normal_case_count": 72,
+      "normal_sample_count": 72
+    },
+    {
+      "project_id": "TCGA-KIRP",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-KIRP"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 323,
+      "normal_file_count": 32,
+      "normal_case_count": 32,
+      "normal_sample_count": 32
+    },
+    {
+      "project_id": "TCGA-LAML",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-LAML"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 151,
+      "normal_file_count": 0,
+      "normal_case_count": 0,
+      "normal_sample_count": 0
+    },
+    {
+      "project_id": "TCGA-LGG",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-LGG"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 534,
+      "normal_file_count": 0,
+      "normal_case_count": 0,
+      "normal_sample_count": 0
+    },
+    {
+      "project_id": "TCGA-LIHC",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-LIHC"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 424,
+      "normal_file_count": 50,
+      "normal_case_count": 50,
+      "normal_sample_count": 50
+    },
+    {
+      "project_id": "TCGA-LUAD",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-LUAD"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 601,
+      "normal_file_count": 59,
+      "normal_case_count": 59,
+      "normal_sample_count": 59
+    },
+    {
+      "project_id": "TCGA-LUSC",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-LUSC"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 562,
+      "normal_file_count": 51,
+      "normal_case_count": 51,
+      "normal_sample_count": 51
+    },
+    {
+      "project_id": "TCGA-MESO",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-MESO"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 87,
+      "normal_file_count": 0,
+      "normal_case_count": 0,
+      "normal_sample_count": 0
+    },
+    {
+      "project_id": "TCGA-OV",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-OV"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 434,
+      "normal_file_count": 0,
+      "normal_case_count": 0,
+      "normal_sample_count": 0
+    },
+    {
+      "project_id": "TCGA-PAAD",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-PAAD"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 183,
+      "normal_file_count": 4,
+      "normal_case_count": 4,
+      "normal_sample_count": 4
+    },
+    {
+      "project_id": "TCGA-PCPG",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-PCPG"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 187,
+      "normal_file_count": 3,
+      "normal_case_count": 3,
+      "normal_sample_count": 3
+    },
+    {
+      "project_id": "TCGA-PRAD",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-PRAD"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 554,
+      "normal_file_count": 52,
+      "normal_case_count": 52,
+      "normal_sample_count": 52
+    },
+    {
+      "project_id": "TCGA-READ",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-READ"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 177,
+      "normal_file_count": 10,
+      "normal_case_count": 10,
+      "normal_sample_count": 10
+    },
+    {
+      "project_id": "TCGA-SARC",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-SARC"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 265,
+      "normal_file_count": 2,
+      "normal_case_count": 2,
+      "normal_sample_count": 2
+    },
+    {
+      "project_id": "TCGA-SKCM",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-SKCM"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 473,
+      "normal_file_count": 1,
+      "normal_case_count": 1,
+      "normal_sample_count": 1
+    },
+    {
+      "project_id": "TCGA-STAD",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-STAD"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 448,
+      "normal_file_count": 36,
+      "normal_case_count": 36,
+      "normal_sample_count": 36
+    },
+    {
+      "project_id": "TCGA-TGCT",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-TGCT"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 156,
+      "normal_file_count": 0,
+      "normal_case_count": 0,
+      "normal_sample_count": 0
+    },
+    {
+      "project_id": "TCGA-THCA",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-THCA"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 572,
+      "normal_file_count": 59,
+      "normal_case_count": 59,
+      "normal_sample_count": 59
+    },
+    {
+      "project_id": "TCGA-THYM",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-THYM"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 122,
+      "normal_file_count": 2,
+      "normal_case_count": 2,
+      "normal_sample_count": 2
+    },
+    {
+      "project_id": "TCGA-UCEC",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-UCEC"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 589,
+      "normal_file_count": 35,
+      "normal_case_count": 35,
+      "normal_sample_count": 35
+    },
+    {
+      "project_id": "TCGA-UCS",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-UCS"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 57,
+      "normal_file_count": 0,
+      "normal_case_count": 0,
+      "normal_sample_count": 0
+    },
+    {
+      "project_id": "TCGA-UVM",
+      "filter": {
+        "op": "and",
+        "content": [
+          {
+            "op": "in",
+            "content": {
+              "field": "cases.project.project_id",
+              "value": [
+                "TCGA-UVM"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "access",
+              "value": [
+                "open"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "analysis.workflow_type",
+              "value": [
+                "STAR - Counts"
+              ]
+            }
+          },
+          {
+            "op": "in",
+            "content": {
+              "field": "data_type",
+              "value": [
+                "Gene Expression Quantification"
+              ]
+            }
+          }
+        ]
+      },
+      "expand": "cases.samples",
+      "fields": "file_id,file_name,md5sum,file_size,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.sample_type",
+      "queried_file_count": 80,
+      "normal_file_count": 0,
+      "normal_case_count": 0,
+      "normal_sample_count": 0
+    }
+  ]
+}

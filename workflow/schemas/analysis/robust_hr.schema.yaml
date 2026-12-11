@@ -1,0 +1,32 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required:
+- robust_hr
+properties:
+  robust_hr:
+    type: object
+    additionalProperties: false
+    required:
+    - age_basis_degree
+    - degeneracy_tolerance
+    - plateau_tolerance
+    - quantile_count
+    - quantile_max
+    - quantile_min
+    - solver_tolerance
+    properties:
+      age_basis_degree:
+        type: integer
+      quantile_min:
+        type: number
+      quantile_max:
+        type: number
+      quantile_count:
+        type: integer
+      solver_tolerance:
+        type: number
+      plateau_tolerance:
+        type: number
+      degeneracy_tolerance:
+        type: number

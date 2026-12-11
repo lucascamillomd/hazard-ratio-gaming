@@ -1,0 +1,17 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required:
+- run
+properties:
+  run:
+    type: object
+    additionalProperties: false
+    required:
+    - console_level
+    - file_level
+    properties:
+      console_level:
+        type: string
+      file_level:
+        type: string

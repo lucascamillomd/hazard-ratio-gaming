@@ -1,0 +1,44 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required:
+- martingale
+properties:
+  martingale:
+    type: object
+    additionalProperties: false
+    required:
+    - base_seed
+    - n_boot
+    - n_bins
+    - x_grid_size
+    - lowess_fraction
+    - lowess_robust_iterations
+    - lowess_delta_fraction
+    - grid_probability_min
+    - grid_probability_max
+    - bootstrap_interval_min
+    - bootstrap_interval_max
+    properties:
+      base_seed:
+        type: integer
+      n_boot:
+        type: integer
+      n_bins:
+        type: integer
+      x_grid_size:
+        type: integer
+      lowess_fraction:
+        type: number
+      lowess_robust_iterations:
+        type: integer
+      lowess_delta_fraction:
+        type: number
+      grid_probability_min:
+        type: number
+      grid_probability_max:
+        type: number
+      bootstrap_interval_min:
+        type: number
+      bootstrap_interval_max:
+        type: number

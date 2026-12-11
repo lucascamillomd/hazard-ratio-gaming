@@ -1,0 +1,14 @@
+schema_version: 1
+dataset_id: MESA_PROTEOME_AF
+row_grain: "One row per clock frame of the co-author's delivered frame inventory (frames.tsv) for this cohort: aggregate counts only, no participant-level field."
+fields:
+  - {name: dataset, type: string, logical_type: categorical, unit: null, nullable: false, key: false, categories: [MESA_e1_proteome_AF], description: "The co-author's dataset label; config/external_frames.yaml maps it to MESA_PROTEOME_AF."}
+  - {name: modality, type: string, logical_type: categorical, unit: null, nullable: false, key: false, categories: [proteomic], description: The frame's clock modality.}
+  - {name: clock, type: string, logical_type: categorical, unit: null, nullable: false, key: true, categories: [oa_Conventional_gen1_years, oa_Conventional_gen2_loghaz, oa_Organismal_gen1_years, oa_Organismal_gen2_loghaz], description: "The co-author's clock label; config/external_frames.yaml maps each to its repository clock key."}
+  - {name: endpoint, type: string, logical_type: categorical, unit: null, nullable: false, key: false, categories: [afib], description: "The co-author's endpoint label: incident atrial fibrillation (MesaAfibEvents; prevalent atrial fibrillation excluded)."}
+  - {name: n, type: integer, logical_type: continuous, unit: null, nullable: false, key: false, inclusive_range: {minimum: 1, maximum: 6814}, description: "Participants at risk in the frame; MESA enrolled 6,814 participants."}
+  - {name: n_events, type: integer, logical_type: continuous, unit: null, nullable: false, key: false, inclusive_range: {minimum: 11, maximum: 6814}, description: Incident events in the frame; the co-author reports no frame with fewer than 11 events.}
+ordered_keys: []
+rules:
+  - {type: compare_fields, left: n_events, operator: le, right: n}
+joins: []

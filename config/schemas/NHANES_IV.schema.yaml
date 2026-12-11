@@ -1,0 +1,16 @@
+schema_version: 1
+dataset_id: NHANES_IV
+row_grain: One row per NHANES IV respondent-cycle before the shared score intersection.
+fields:
+  - {name: sampleID, type: string, logical_type: identifier, unit: null, nullable: false, key: true, description: Stable identifier combining wave year and respondent sequence.}
+  - {name: age, type: integer, logical_type: continuous, unit: years, nullable: false, key: false, description: Age at the screening interview in whole years (RIDAGEYR as BioAge ships it); public use top-codes 85 or older as 85 in 1999-2006 and 80 or older as 80 in 2007-2010.}
+  - {name: time, type: integer, logical_type: continuous, unit: months, nullable: false, key: false, description: "Months from the examination date to death or 2019-12-31 (NCHS 2019 public-use Linked Mortality File PERMTH_EXM); no 240-month cap. When PERMTH_EXM is missing for an examined, linked respondent, months from the household interview (PERMTH_INT) instead; the interview usually precedes the examination by days to weeks, and the reason PERMTH_EXM is missing (possibly a home examination) is unconfirmed. The interim clock inputs record which origin in time_origin."}
+  - {name: event, type: integer, logical_type: categorical, unit: null, nullable: false, key: false, categories: [0, 1], description: "All-cause mortality from the NCHS 2019 public-use Linked Mortality File (MORTSTAT): 1 for a death from any cause by 2019-12-31, including UCOD_LEADING groups 4 (accidents), 8 (influenza and pneumonia), and 10 (all other causes); 0 assumed alive. No cause-of-death recoding."}
+  - {name: phenoage, type: number, logical_type: continuous, unit: years, nullable: true, key: false, description: Blood-chemistry PhenoAge score.}
+  - {name: kdm, type: number, logical_type: continuous, unit: years, nullable: true, key: false, description: Klemera-Doubal biological-age score.}
+  - {name: hd, type: number, logical_type: continuous, unit: unitless log Mahalanobis distance, nullable: true, key: false, description: "Homeostatic-dysregulation score: the log Mahalanobis distance of the biomarker profile from the reference population, unitless."}
+  - {name: linage2, type: number, logical_type: continuous, unit: years, nullable: true, key: false, description: Official LinAge2 score harmonized to years.}
+  - {name: wave_year, type: integer, logical_type: categorical, unit: years, nullable: false, key: false, categories: [1999, 2001, 2003, 2005, 2007, 2009], description: NHANES cycle start year.}
+ordered_keys: []
+rules: []
+joins: []

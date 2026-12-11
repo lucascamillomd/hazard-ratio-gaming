@@ -1,0 +1,778 @@
+{
+  "boundaries": [],
+  "canonical_config_sha256": "075e2456d3968919ddf00cd7fbe7b47a11d33d392ff03cc45f9b766bf061d383",
+  "container_identity": null,
+  "effective_config_sha256": "075e2456d3968919ddf00cd7fbe7b47a11d33d392ff03cc45f9b766bf061d383",
+  "environment_identity": {
+    "lockfile": {
+      "path": "uv.lock",
+      "sha256": "72fcaa047d1d402fd9581974de22a28eca8dd2adc61fa7915c98628c584e36f3"
+    },
+    "package_versions": {
+      "hrgaming": "0.1.0",
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "statsmodels": "0.14.6"
+    },
+    "python_version": "3.11.17"
+  },
+  "inputs": [
+    {
+      "identifier": "config/analysis/cox_fit.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "c37a47de77d4009b9161e828643cf3f2c4002b619e56c5b525757ceea59cf5ac",
+      "size_bytes": 460
+    },
+    {
+      "identifier": "config/analysis/cpgpt.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "65e409945b22989eca6af9ad787bd2c1e7674afc1506a6ca29345a9e6048f4f3",
+      "size_bytes": 121
+    },
+    {
+      "identifier": "config/analysis/figure_data.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "b3ce35495b1b384e4a5ea74c22d575359bec135f59957fc8f3b3a0b2874eeb9f",
+      "size_bytes": 62
+    },
+    {
+      "identifier": "config/analysis/figure_illustration.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "df8f275b6dc5709a97e023f1abcb4750c7b7e111f602f0b5ea8dc47f375cf1e7",
+      "size_bytes": 257
+    },
+    {
+      "identifier": "config/analysis/fixed_attacks.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "e7539b19b6d3e831c779acfca57abf2e99a26a6a3dab90a33abe8d89e29075b7",
+      "size_bytes": 70
+    },
+    {
+      "identifier": "config/analysis/known_hr_simulation.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "1b66655b7f12d8b6767de8e1de8e771bdf5c71627e9d96245e0af64cd03f6447",
+      "size_bytes": 716
+    },
+    {
+      "identifier": "config/analysis/martingale.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "1c02be06f241e5ab76466e05771c21a80785e44ac521e29b3ba96d7c44db5650",
+      "size_bytes": 275
+    },
+    {
+      "identifier": "config/analysis/pyaging.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "13402d954e5441cdbdd2e8518ceff6fcd88b3efe5dc9625e5ac48734617be739",
+      "size_bytes": 3400
+    },
+    {
+      "identifier": "config/analysis/quartiles.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "1b7c2a4874d8aadd0d33be446b49929edaea8f07e44884e124b25762dfad5328",
+      "size_bytes": 46
+    },
+    {
+      "identifier": "config/analysis/robust_hr.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "a74304f34807589085b031a3b22cee833e3fbd1e9c6c8635040a8b9dd07745c9",
+      "size_bytes": 185
+    },
+    {
+      "identifier": "config/analysis/run.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "c916244cec6d7c80f56d1d348affc8ac1cdc82e86cb16e87498d860bf13e4995",
+      "size_bytes": 47
+    },
+    {
+      "identifier": "config/analysis/scope.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "c9c6db5d0041faa728df966225f18f277099b536a6fc14b20dbb0b620ebc62b4",
+      "size_bytes": 81
+    },
+    {
+      "identifier": "config/analysis/sweeps.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "7150e200bba19b8d4ab22617fc61f898af1503bf6e4eb58f029ad793d8d07b04",
+      "size_bytes": 515
+    },
+    {
+      "identifier": "config/analysis/tcga_normal.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "257cda8855ff8d4fc27e74ec75a814c4a663122d53161b6f4c7624b9e712d809",
+      "size_bytes": 2332
+    },
+    {
+      "identifier": "config/analysis/tcga_skcm.yaml",
+      "media_type": null,
+      "role": null,
+      "sha256": "7a84a414dac8360ad6b6474d1c5c425fdd0b0af7a76730a09bc1f20ab5880d4f",
+      "size_bytes": 428
+    },
+    {
+      "identifier": "results/interim/figure_sources/extended_data_figure_8_ph.csv",
+      "media_type": null,
+      "role": null,
+      "sha256": "bb7b86b2c78c72c0340f11805e322e6e2420b85ab144dd6357fea3284d01436e",
+      "size_bytes": 19132
+    },
+    {
+      "identifier": "scripts/06_figure_data/project_ph_source_data.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "dae49cc374f7f92dcc10f8b7e514f7bbc231f56daee3f5d67655adf3cdd6c87c",
+      "size_bytes": 1619
+    },
+    {
+      "identifier": "src/hrgaming/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "bb698530d5b52bdf4477f06ab8fa766f6ed6e91b079064c13c9b0c90fbec2940",
+      "size_bytes": 76
+    },
+    {
+      "identifier": "src/hrgaming/analysis_frames.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "ed13b3b525145b06b29c9fbab5b3ccf869d5c4f988d410715e5fc647b2d97fc0",
+      "size_bytes": 54791
+    },
+    {
+      "identifier": "src/hrgaming/arrays.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "deaf0287a7b718538ae58dc619552307af9f8aff4a59678765765387e4725090",
+      "size_bytes": 2991
+    },
+    {
+      "identifier": "src/hrgaming/configuration.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "21c46a1cee228c03df2ec2a76cc6c78a0617dd01dbe9ea9cc02bde9fffb76138",
+      "size_bytes": 63615
+    },
+    {
+      "identifier": "src/hrgaming/core/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "9e763a39cb17022dd95a727f1ee1fba1abe67f10dd4329507b04723c22553032",
+      "size_bytes": 70
+    },
+    {
+      "identifier": "src/hrgaming/core/diagnostics.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "1b48ccab5621b0dab94c7b293e4c8bfc5c3298eb443e2e4fe3206a05782a1bf0",
+      "size_bytes": 20113
+    },
+    {
+      "identifier": "src/hrgaming/core/gaming_methods.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "cf547cc33d06e00b3d3258394ec2f2f73b034642da6201a2a763f71ce1a7b6ad",
+      "size_bytes": 20826
+    },
+    {
+      "identifier": "src/hrgaming/core/hr_metrics.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "76d02ffc54403af5edfca1103dfee3426e18aecab548ad8af9d6333826468c84",
+      "size_bytes": 27675
+    },
+    {
+      "identifier": "src/hrgaming/core/r2d.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "186ddb231711bc425c1bea7f3744f04de0b548fb7e352e0bd32e46f142c5f112",
+      "size_bytes": 5400
+    },
+    {
+      "identifier": "src/hrgaming/core/robust_hr_transform.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "92910b898ae35bd3777b0d1bbd1b4203f36b9ad0819dba8711f492c8e0f02bc3",
+      "size_bytes": 11207
+    },
+    {
+      "identifier": "src/hrgaming/core/transforms.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "5b850e5378e6c228d5e1a6cefbcc77f41fc34a75e19092ca544d7aeb1ba173f5",
+      "size_bytes": 2363
+    },
+    {
+      "identifier": "src/hrgaming/credential_safety.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "5040042571b4b286ca41576773b0359510f9b2bd1dbb474646c9d6adca45c397",
+      "size_bytes": 1949
+    },
+    {
+      "identifier": "src/hrgaming/data_contracts.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "cca57bedf40b45cfe6e6bb1a9ffe761b7ad9a7cf90e2259c159628c493126a21",
+      "size_bytes": 70777
+    },
+    {
+      "identifier": "src/hrgaming/datasets.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "cbe9a55aca673ff4aa7faa194ed6bf9bcd2668a6d7510dea529668af19f84772",
+      "size_bytes": 2638
+    },
+    {
+      "identifier": "src/hrgaming/figures/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "4b5f9f316c269f258c2a1c68cf2885be4d73dda1ac011ac76796c34f725cbf1e",
+      "size_bytes": 76
+    },
+    {
+      "identifier": "src/hrgaming/figures/atomic_data.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "5133338203182c3fda2994eaab50c8d74627100209d0ecf7dd35200087b099e8",
+      "size_bytes": 42713
+    },
+    {
+      "identifier": "src/hrgaming/figures/common/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "c2e60f09f75c6f84d82972ccd291ed09ca063aee3db289f4cf5e50bc7351efdf",
+      "size_bytes": 61
+    },
+    {
+      "identifier": "src/hrgaming/figures/common/axis_contract.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "1d9374b396dc08f62f7894df236fee3b2d6c7972e65b2e7a04df316863507222",
+      "size_bytes": 9491
+    },
+    {
+      "identifier": "src/hrgaming/figures/common/encodings.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "d45939d8abc80b0f4b70a2200017d64bb668e09b70646bbe644f4d590af8f000",
+      "size_bytes": 18894
+    },
+    {
+      "identifier": "src/hrgaming/figures/common/export.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "32293833f0731a380cb0e233d32964b6452e9965c5081f43f67e9f0894df2344",
+      "size_bytes": 11958
+    },
+    {
+      "identifier": "src/hrgaming/figures/common/formatting.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "cda4b8c62811d45c292f9628d422b3730ec84e61fd4848e10e5cdb4c1ff4a0f9",
+      "size_bytes": 14384
+    },
+    {
+      "identifier": "src/hrgaming/figures/common/layout.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "f394acd1f04f103f94bccb88466a0b373543cdb8845ffaa5264305d26f2bc397",
+      "size_bytes": 6681
+    },
+    {
+      "identifier": "src/hrgaming/figures/common/matrix_layout.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "876706fdb4cde7a7b341712230b6f434d1b1c4b39224efc8cd7d594da36cf3ac",
+      "size_bytes": 11479
+    },
+    {
+      "identifier": "src/hrgaming/figures/common/panel_alignment.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "05cce3873b917ee74163bee10004be7e0554956d6b4b8fcdce85f8ddc8af4fb3",
+      "size_bytes": 2605
+    },
+    {
+      "identifier": "src/hrgaming/figures/common/part_contract.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "0870084470b32f6cc9808c4548c9f41649ea28faa11d0404dc204413ddced9b7",
+      "size_bytes": 25500
+    },
+    {
+      "identifier": "src/hrgaming/figures/common/registry.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "cc84f1fa73aa1403928bab27d529ced96e786b52c272bd1f2870f2e4edc1ec69",
+      "size_bytes": 12572
+    },
+    {
+      "identifier": "src/hrgaming/figures/common/rendered_qa.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "f924d6c748f69f86dcc67e5a6dfa6cea68318971e7df94c4480dafccb5ad3f14",
+      "size_bytes": 27908
+    },
+    {
+      "identifier": "src/hrgaming/figures/common/style.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "be5380a20e734b10a39db1421ec40fde108290331a21be9a098418813f28893f",
+      "size_bytes": 10840
+    },
+    {
+      "identifier": "src/hrgaming/figures/common/validation.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "4cad6004b3705741e1b3542e7c492749bdd0294ed236373f5170175114fd732a",
+      "size_bytes": 3072
+    },
+    {
+      "identifier": "src/hrgaming/figures/estimator_comparison.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "8cfbd069b843e67b1c6ad7e60c8939b32dfb531897090dcbc743c0cd64c0104b",
+      "size_bytes": 7120
+    },
+    {
+      "identifier": "src/hrgaming/figures/estimator_comparison_panel.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "630f4c70b47fa3272da6e2550b0baa97e4123d9b991085b657a07aac32fbd19d",
+      "size_bytes": 17665
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_1/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "d2862926d544eeaba42b176a61396860db4ac39f410045d55ef8058873ccd037",
+      "size_bytes": 66
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_1/panels.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "2e2a1fcb61a3b32ddaae39a215e41f930790247ddba67e229c0249c3f6d1987e",
+      "size_bytes": 389
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_2/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "263aaa0838baf6f1662090ec850e7f6ad1bf9710bce455b48413026fa394d9af",
+      "size_bytes": 53
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_2/data.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "0ec094152d561b4a5d8c1a717cc4654fd3f2588c7477d8f208c7c2b7cb77e9a4",
+      "size_bytes": 21752
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_2/panels.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "c298a2db0ac3744ca9519d78ef2abbf6ce46784c667658fe7ac7c8829036ce20",
+      "size_bytes": 39179
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_3/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "36e5f6e5370a74b8cf07f174355a4b0788f64480b9c05652396ee0b233b1c64d",
+      "size_bytes": 53
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_3/data.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "4e5bc6ee78adfd0818fc941a8a28f2a6dee1e19e586f3506374b6a0f4d21bdc2",
+      "size_bytes": 14930
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_3/panels.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "608e1c976f561607c42393d69a0049aa2869518dfbbfd32012685ce49ebd3ba8",
+      "size_bytes": 11743
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_4/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "7cc371b5b096029850ee67b9f06ec03d8276979d247f110e3a2d22e1ca9ad440",
+      "size_bytes": 53
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_4/data.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "7d680bf4ac69bad98cbc55cf49f1dd67831b2f58723099d247a0d4576e95da5e",
+      "size_bytes": 14074
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_4/panels.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "56178caae022040193616d41f6820fb13a92b75ba2c68516fa0c35d204e687b0",
+      "size_bytes": 23917
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_5/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "aa4e8286f91c5508c9009153f96dc4846e67af36dbafef9e6d8f9023c2d5f4a5",
+      "size_bytes": 75
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_5/data.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "9924fac16fa98577c993ca4280594cbb93b193b9a4f6cc3d933c461fc17ef763",
+      "size_bytes": 15376
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_5/panels.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "b7039faadfaf07c01c88b895ffa173e8a5ad0b8fdb31eb6aa59685943987b889",
+      "size_bytes": 22599
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_6/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "df18b7c2a4ab2d06adbaf1d3af77d40af63c48f02e2682a2ceb0891cd715f662",
+      "size_bytes": 53
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_6/panels.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "97af8e3e1f3d61456ee59f082307352dc2b54528cd3342047364fce93da135e5",
+      "size_bytes": 607
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_7/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "adffe7b35f3e92f57f3ba0c4f6ff9bbcf90ca03c5af32e27c7600952fb150312",
+      "size_bytes": 53
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_7/data.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "f9aeb1aaa403fc4c3b5b731dbce74a2d5465bac06f7a02461955ef3062ac33d6",
+      "size_bytes": 10078
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_7/panels.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "20022d2a389a4d582197781a650b283341444cce0f2e2a30bfce0035deb1b4c7",
+      "size_bytes": 45973
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_8/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "7d40d73cf2e859666e540714829bafd73cde93b4ba000a579f7e564971d3d847",
+      "size_bytes": 53
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_8/data.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "eb44a768890c8344082d994a6445e9167f3e6cbf326b0bca809708ac23d0b559",
+      "size_bytes": 12303
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_8/panels.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "ad59351736f8f34ab65e220afb96d5c0d110632a96fdf81491fe99e2689023a2",
+      "size_bytes": 13457
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_9/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "3327c7ceeae86a62017de86351e47c7d0bdd0a5c12747612458d5a90f5e7c9ae",
+      "size_bytes": 53
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_9/data.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "90be9fef60349bf25c34c84f41a3bdc5baa9f856007cf4940d49f1f0ca6dfabe",
+      "size_bytes": 23117
+    },
+    {
+      "identifier": "src/hrgaming/figures/extended_data_figure_9/panels.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "1c8b21779a7603408f57188d63397ced954dfb5ae8196057a0ee309b8270f801",
+      "size_bytes": 17482
+    },
+    {
+      "identifier": "src/hrgaming/figures/main_figure_1/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "a16e6c4e6c9eb2c3295b0471f7f78e120670275f4d541b3ae804113e17d55761",
+      "size_bytes": 44
+    },
+    {
+      "identifier": "src/hrgaming/figures/main_figure_1/data.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "fe225a64c52e2d2c680c10afce2718efb571998277bc40d6347f27d53a58f704",
+      "size_bytes": 9097
+    },
+    {
+      "identifier": "src/hrgaming/figures/main_figure_1/mechanisms.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "aacf83a28a925d3b396e0a3227865084c70b09e9260bc7d82dfb3f628ec425cf",
+      "size_bytes": 14190
+    },
+    {
+      "identifier": "src/hrgaming/figures/main_figure_1/panels.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "1be5773d3b78aa8e75ec17d7d160bdb398575ae57b716631663dee6c45e7cf6a",
+      "size_bytes": 38208
+    },
+    {
+      "identifier": "src/hrgaming/figures/main_figure_2/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "3c656725e780be924b9eb44f482972279b328f8b0412f4789485ac13b45c3272",
+      "size_bytes": 44
+    },
+    {
+      "identifier": "src/hrgaming/figures/main_figure_2/data.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "a365822b576621cec38896d72079a50467c8e6a9cb0c3732d5c90c71f375a5c1",
+      "size_bytes": 25309
+    },
+    {
+      "identifier": "src/hrgaming/figures/main_figure_2/effects.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "7c8f70e0bd13a6f16bd34964dadc5cfe8a97a95aec9172ba57503174de4ab1b4",
+      "size_bytes": 34128
+    },
+    {
+      "identifier": "src/hrgaming/figures/main_figure_2/illustration.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "3aede51d49778a14c241af91c7901e36eae0b39cd1357c9d1558a9b4a94cb878",
+      "size_bytes": 6849
+    },
+    {
+      "identifier": "src/hrgaming/figures/main_figure_2/panels.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "24fe1f4d84ac0c489287f2e435a2205bcc3e4c36591b3330e91e0f9d88c94c9d",
+      "size_bytes": 25078
+    },
+    {
+      "identifier": "src/hrgaming/figures/main_figure_2/robust.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "ca8133a5f478a0ca7c784e54486bdf574b82d0a19445ee52e4e3427f7ecceee7",
+      "size_bytes": 31795
+    },
+    {
+      "identifier": "src/hrgaming/frame_grid.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "64aff4f7ee84f15fb25be829c9237b9a6e5755480c3066bfcb6197adedde5972",
+      "size_bytes": 6574
+    },
+    {
+      "identifier": "src/hrgaming/io.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "e9efc707f84d756a4637c1d4a069d828e80f43438d286ce26ed69fd4c483477c",
+      "size_bytes": 39604
+    },
+    {
+      "identifier": "src/hrgaming/paths.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "e4a89a15b0340e897a225364cdbf60915f0434c3069b262a21057b7e7126ee29",
+      "size_bytes": 9971
+    },
+    {
+      "identifier": "src/hrgaming/processed_checkpoint.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "941335e786d8931b2cbc141b9ab52d050223f7b8046de131f3a026489a8e3d81",
+      "size_bytes": 18722
+    },
+    {
+      "identifier": "src/hrgaming/producer_provenance.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "7e972f32f0c33baae07283addd5a9481ac7762d4785792d881359648f427f36f",
+      "size_bytes": 8948
+    },
+    {
+      "identifier": "src/hrgaming/score_contracts.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "36dfd2f2b7925acd32ab9b2afbf19a61e96acb96f8dd8aab2d6ed91cdc1eb50a",
+      "size_bytes": 1035
+    },
+    {
+      "identifier": "src/hrgaming/selected_states.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "40d3ca0bca68ed0ac561c3a564b29e4b4b9e351527222f1fce713a4690729ef5",
+      "size_bytes": 3442
+    },
+    {
+      "identifier": "src/hrgaming/sensitivity/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "4133a7a835ac7ce0304080d246b9db77a4f838ca5c5fa0a8204dafce3e84e0be",
+      "size_bytes": 53
+    },
+    {
+      "identifier": "src/hrgaming/sensitivity/known_hr_dgp.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "eb9da3a9e27935b848a266ba4e59ca4f14470ab83daf42582e354976fdcd422d",
+      "size_bytes": 13744
+    },
+    {
+      "identifier": "src/hrgaming/sensitivity/known_hr_simulation.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "427b1d54e659fe9bb070dbee2b0baa1a505a5b63efda7b1232383649cbd05dfb",
+      "size_bytes": 18333
+    },
+    {
+      "identifier": "src/hrgaming/sensitivity/robust_validation.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "6e5b2b9d39faa3e5d9522859348b3ccd8c2b424018a236fbab88bfc217cdb64e",
+      "size_bytes": 8214
+    },
+    {
+      "identifier": "src/hrgaming/stage_provenance.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "83dcaa4fe8b4b90d411cc4bcaf1c60858c2b85482e0d41fb76746474d98566bc",
+      "size_bytes": 41707
+    },
+    {
+      "identifier": "src/hrgaming/tcga_normal/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "5d0910722d7cc8826f07395ea117fe190557dd642cef0fb352b3a248cf4fdf4d",
+      "size_bytes": 65
+    },
+    {
+      "identifier": "src/hrgaming/tcga_normal/clinical.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "183f9b25a61e365af7d2ccf5b1ba3dcd37381ef228bb7d263cbcfb4e3440d02e",
+      "size_bytes": 3851
+    },
+    {
+      "identifier": "src/hrgaming/tcga_normal/contracts.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "b508f05bfef60827d1a2b31c2f9811aa0b7cfee45b863aa4684d0273af6a7049",
+      "size_bytes": 684
+    },
+    {
+      "identifier": "src/hrgaming/tcga_normal/selection.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "a86ce916099ae18347daaf7023d0b6461acee4572c69fbc0252ac4f7d2f91383",
+      "size_bytes": 2038
+    },
+    {
+      "identifier": "src/hrgaming/tcga_skcm/__init__.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "265ff452ad84bdfb5c9cd33f0b2944748bd39af963c57d06d287f3d93eea8a0c",
+      "size_bytes": 342
+    },
+    {
+      "identifier": "src/hrgaming/tcga_skcm/contracts.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "b8192147aa8117c554b26badd28cc46e7f73bfed1d5dba46b0ba43d5218b8f4b",
+      "size_bytes": 7085
+    },
+    {
+      "identifier": "src/hrgaming/tcga_skcm/manifest.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "946f537e49237b1461182c8dfebf62d1f83192f0698df0f25c6deb61dcbbb049",
+      "size_bytes": 13241
+    },
+    {
+      "identifier": "src/hrgaming/tcga_skcm/selection.py",
+      "media_type": null,
+      "role": null,
+      "sha256": "7558a93a85166230095c2f86045d9ef65158fb947c6fd0fa91815102b19a243d",
+      "size_bytes": 10826
+    }
+  ],
+  "outputs": [
+    {
+      "destination": "results/figure_data/extended_data_figure_8/edf8_bloodchem_ph_matrix.csv",
+      "media_type": "text/csv",
+      "schema_identifier": null,
+      "sha256": "d68ce7ab18e9f6f9a730dbb942b45371b2827b67636479ddc8d4b3973b3a6b28",
+      "size_bytes": 3833
+    },
+    {
+      "destination": "results/figure_data/extended_data_figure_8/edf8_dnam_ph_matrix.csv",
+      "media_type": "text/csv",
+      "schema_identifier": null,
+      "sha256": "a8ca16a2928c99153b90bb111d182ffd8e70816968340ef82e17680aceca166a",
+      "size_bytes": 12440
+    },
+    {
+      "destination": "results/figure_data/extended_data_figure_8/edf8_proteomic_ph_matrix.csv",
+      "media_type": "text/csv",
+      "schema_identifier": null,
+      "sha256": "f19d492f1f995da02a1eb278cdbe78fdfc2b709a617ce0138a651fcd0b1d2d1a",
+      "size_bytes": 2864
+    },
+    {
+      "destination": "results/figure_data/extended_data_figure_8/edf8_transcriptomic_ph_matrix.csv",
+      "media_type": "text/csv",
+      "schema_identifier": null,
+      "sha256": "b10e6347e9730765d95df475f3a8bc340deafda6d3a1c46aec255e5b51568155",
+      "size_bytes": 2973
+    }
+  ],
+  "override_ledger": [],
+  "producing_git_commit": "3ef50347a74a1d02773a74acff41d6a1732c03fa",
+  "randomness_scope": "deterministic",
+  "schema_version": 1,
+  "seed": null,
+  "stage_identifier": "06.calculate_figure_source_data"
+}

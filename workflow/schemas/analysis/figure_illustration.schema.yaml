@@ -1,0 +1,44 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required:
+- figure_illustration
+properties:
+  figure_illustration:
+    type: object
+    additionalProperties: false
+    required:
+    - n
+    - age_min
+    - age_max
+    - age_center
+    - linear_coefficient
+    - quadratic_coefficient
+    - sine_amplitude
+    - sine_frequency
+    - cosine_amplitude
+    - cosine_frequency
+    - selected_index
+    properties:
+      n:
+        type: integer
+      age_min:
+        type: number
+      age_max:
+        type: number
+      age_center:
+        type: number
+      linear_coefficient:
+        type: number
+      quadratic_coefficient:
+        type: number
+      sine_amplitude:
+        type: number
+      sine_frequency:
+        type: number
+      cosine_amplitude:
+        type: number
+      cosine_frequency:
+        type: number
+      selected_index:
+        type: integer
