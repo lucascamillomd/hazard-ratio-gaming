@@ -30,7 +30,7 @@ FIXED_STATES = (
 @pytest.fixture(scope="module")
 def ph_script():
     """Execute the Stage 04 PH adapter once; tests patch its producer globals."""
-    return run_path("scripts/04_analysis/calculate_ph_tests.py")
+    return run_path("src/hrgaming/cli/calculate_ph_tests.py")
 
 
 def _ph_arrays(score=None):

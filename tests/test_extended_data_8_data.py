@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 from atomic_fixtures import atomic_role
+from conftest import requires_committed_results
 from contracts import repository_inventory as inventory
 from figure_fixtures import ph_source, requantify_ph
 from statsmodels.stats.multitest import multipletests
@@ -68,6 +69,7 @@ def committed_ph_source():
     )
 
 
+@requires_committed_results
 def test_committed_ph_source_validates():
     assert len(validate_ph_source(committed_ph_source())) == ed8_planned_family_n()
 

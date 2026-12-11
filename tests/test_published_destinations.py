@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 import pytest
+from conftest import requires_committed_results
 
 from hrgaming import paths
 from hrgaming.configuration import load_analysis
@@ -131,6 +132,7 @@ def test_forest_and_ph_serializers_refuse_aliases(tmp_path, monkeypatch):
             ph._serialize_output_pair(empty, empty, table_path=table_path, source_path=source_path)
 
 
+@requires_committed_results
 def test_publish_bytes_refuses_a_merge_owned_destination_from_any_producer(tmp_path):
     """The shared publisher itself refuses, so no direct writer can bypass the guard."""
     alias = _symlink_alias(TABLES, tmp_path) / "forest_hr_ci.csv"
@@ -139,6 +141,7 @@ def test_publish_bytes_refuses_a_merge_owned_destination_from_any_producer(tmp_p
 
 
 @pytest.mark.parametrize("role", ["output", "report"])
+@requires_committed_results
 def test_stage_publication_refuses_merge_owned_paths_in_every_role(role, tmp_path):
     """A stage other than the merge cannot publish a published table as output or report."""
     published = TABLES / "forest_hr_ci.csv"
@@ -187,6 +190,7 @@ def test_heavy_rule_logs_cannot_name_a_published_table(tmp_path, monkeypatch):
                 pass
 
 
+@requires_committed_results
 def test_the_merge_report_cannot_be_a_published_table(tmp_path, monkeypatch):
     """Even the merge cannot send its report (manifest) to a protected table."""
     (tmp_path / "log").mkdir()

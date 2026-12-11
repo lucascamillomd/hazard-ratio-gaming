@@ -6,6 +6,7 @@ import hashlib
 import json
 
 import pytest
+from conftest import requires_committed_results
 
 from hrgaming.configuration import load_analysis
 from hrgaming.external_frames import EXTERNAL_FRAMES_PATH, delivered_table_paths
@@ -66,6 +67,7 @@ def _captured_context(monkeypatch, build):
     return captured
 
 
+@requires_committed_results
 def test_figure_source_context_binds_the_external_inputs(monkeypatch):
     """The one figure-source context builder lists the declaration and every delivery."""
     captured = _captured_context(
@@ -75,6 +77,7 @@ def test_figure_source_context_binds_the_external_inputs(monkeypatch):
     assert {EXTERNAL_FRAMES_PATH, *delivered_table_paths()} <= set(captured["inputs"])
 
 
+@requires_committed_results
 def test_martingale_context_binds_inputs_and_states_randomness(monkeypatch):
     """The one martingale context builder binds deliveries, the seed and the boundary."""
     analysis = load_analysis()
@@ -89,6 +92,7 @@ def test_martingale_context_binds_inputs_and_states_randomness(monkeypatch):
 
 
 @pytest.mark.parametrize("command", ["figure-source", "martingale-source"])
+@requires_committed_results
 def test_standalone_scripts_run_the_workflow_job(command, monkeypatch, tmp_path):
     """Both scripts are thin wrappers that dispatch the rule's job with its parameters."""
     from runner_loader import load_runner
@@ -96,8 +100,8 @@ def test_standalone_scripts_run_the_workflow_job(command, monkeypatch, tmp_path)
     from hrgaming import workflow_cli
 
     script = {
-        "figure-source": "scripts/06_figure_data/calculate_figure_source_data.py",
-        "martingale-source": "scripts/06_figure_data/calculate_martingale_source_data.py",
+        "figure-source": "src/hrgaming/cli/calculate_figure_source_data.py",
+        "martingale-source": "src/hrgaming/cli/calculate_martingale_source_data.py",
     }[command]
     text = (ROOT / script).read_text(encoding="utf-8")
     assert f'run_standalone_stage06("{command}")' in text

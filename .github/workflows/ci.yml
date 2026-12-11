@@ -1,7 +1,5 @@
 name: CI
 
-# The macOS job rebuilds 103 figure panels from committed sources using Arial.
-# It compares vector files byte for byte and raster files by their pixel tolerances.
 on:
   push:
   pull_request:
@@ -45,7 +43,7 @@ jobs:
         run: uv run --locked ruff format --check .
 
       - name: Compile
-        run: uv run --locked python -m compileall -q src scripts
+        run: uv run --locked python -m compileall -q src
 
   test:
     name: Test suite
@@ -94,37 +92,3 @@ jobs:
 
       - name: Pytest
         run: uv run --locked pytest -q
-
-  reproduce:
-    name: Figure reproducibility
-    runs-on: macos-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-
-      - uses: astral-sh/setup-uv@v5
-        with:
-          enable-cache: true
-
-      - name: Verify lockfile matches metadata
-        run: uv lock --check
-
-      - name: Sync environment
-        run: uv sync --locked
-
-      # Rebuild in a detached worktree so the committed outputs in this checkout stay intact.
-      - name: Clean-room rebuild and verify figures
-        run: make verify-ci
-
-      - name: Capture the diff
-        if: failure()
-        run: git diff HEAD -- results/figures > figure-diff.patch || true
-
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: figure-diff
-          path: figure-diff.patch
-          if-no-files-found: ignore

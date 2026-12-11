@@ -88,7 +88,7 @@ quote-style = "double"
 python-version = "3.11"
 
 [tool.ty.src]
-include = ["src", "scripts", "tests"]
+include = ["src", "tests"]
 
 # hrgaming.scoring imports pyaging and anndata lazily at run time; its annotations
 # name AnnData only for type checking, which the main ty environment cannot resolve.
@@ -136,8 +136,8 @@ unresolved-attribute = "ignore"
 
 [[tool.ty.overrides]]
 include = [
-  "scripts/04_analysis/calculate_forest_hr_ci.py",
-  "scripts/04_analysis/calculate_ph_tests.py",
+  "src/hrgaming/cli/calculate_forest_hr_ci.py",
+  "src/hrgaming/cli/calculate_ph_tests.py",
   "src/hrgaming/figure_source_data.py",
   "src/hrgaming/core/null_calibration.py",
   "src/hrgaming/figures/extended_data_figure_9/data.py",

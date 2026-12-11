@@ -3,20 +3,20 @@
 # is mounted at /work and its physical data roots are mounted over /work/data, so
 # scripts see the same relative paths in ordinary checkouts and in worktrees.
 #
-# Usage: docker/r/run_r.sh scripts/01_data/name.R [args...]
+# Usage: docker/r/run_r.sh docker/r/stages/name.R [args...]
 #        docker/r/run_r.sh tests/r/run_tests.R
 set -euo pipefail
 
 if [[ $# -lt 1 ]]; then
-  echo "usage: $0 scripts/01_data/name.R [args...]" >&2
+  echo "usage: $0 docker/r/stages/name.R [args...]" >&2
   exit 2
 fi
 
 script=$1
 case "$script" in
-  scripts/01_data/*.R) basename=${script#scripts/01_data/} ;;
+  docker/r/stages/*.R) basename=${script#docker/r/stages/} ;;
   tests/r/run_tests.R) basename=run_tests.R ;;
-  *) echo "R script must be in scripts/01_data, or be tests/r/run_tests.R" >&2; exit 2 ;;
+  *) echo "R script must be in docker/r/stages, or be tests/r/run_tests.R" >&2; exit 2 ;;
 esac
 case "$basename" in
   ""|*/*|*..*)

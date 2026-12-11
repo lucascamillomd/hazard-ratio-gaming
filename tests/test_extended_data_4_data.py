@@ -4,6 +4,7 @@
 import numpy as np
 import pandas as pd
 import pytest
+from conftest import requires_committed_results
 from contracts import repository_inventory as inventory
 from figure_fixtures import intervals
 from statsmodels.stats.multitest import multipletests
@@ -55,6 +56,7 @@ def real_sources():
     return committed_intervals, committed_diagnostics
 
 
+@requires_committed_results
 def test_bh_families_are_per_estimator_and_not_pooled(real_sources):
     """Distinct real P values expose a pooled-family BH calculation."""
     result = validate_hr_pvalue_sources(*real_sources)
@@ -68,6 +70,7 @@ def test_bh_families_are_per_estimator_and_not_pooled(real_sources):
         np.testing.assert_allclose(rows.q_p, expected, rtol=0, atol=1e-14)
 
 
+@requires_committed_results
 def test_cross_source_check_catches_a_disagreement_only_it_can_see(real_sources):
     """Reject estimator arms with different cohort event counts."""
     interval_source, diagnostic_source = real_sources

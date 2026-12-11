@@ -226,13 +226,13 @@ stage-08: stage-07
 	+$(MAKE) $(STAGE_08_TARGETS)
 
 stage-08-verify-outputs:
-	$(PY) scripts/08_verification/verify_outputs.py
+	$(PY) -m hrgaming.cli.verify_outputs
 
 stage-08-verify-svg-baseline:
-	$(PY) scripts/08_verification/verify_svg_baseline.py
+	$(PY) -m hrgaming.cli.verify_svg_baseline
 
 stage-08-verify-tcga-skcm:
-	$(PYSCORE) scripts/08_verification/verify_tcga_skcm.py
+	$(PYSCORE) -m hrgaming.cli.verify_tcga_skcm
 
 # User-facing aggregates
 data: stage-02             ## Build data and feature matrices (Stages 01–02)
@@ -256,13 +256,13 @@ pipeline:                  ## Run the light default workflow from the adopted pr
 all: pipeline              ## Light path: tables and figures from existing processed data
 
 reports:                   ## Build the deterministic output manifest into results/reports/
-	$(PY) scripts/08_verification/verify_reports.py --out results/reports
+	$(PY) -m hrgaming.cli.verify_reports --out results/reports
 
 verify-processed-checkpoint: ## Verify the adopted processed checkpoint that Stage 04 reads
-	$(PY) scripts/08_verification/verify_processed_checkpoint.py
+	$(PY) -m hrgaming.cli.verify_processed_checkpoint
 
 verify-analysis-population: ## Check every declared analysis population against the accepted golden
-	uv run --locked python scripts/08_verification/verify_analysis_population.py
+	uv run --locked python -m hrgaming.cli.verify_analysis_population
 
 verify:                    ## Clean-room rebuild, then verify outputs match the committed goldens exactly
 	+$(MAKE) stage-08-verify-outputs
@@ -276,9 +276,9 @@ verify:                    ## Clean-room rebuild, then verify outputs match the 
 # heavy run for the CpGPT repeatability table and note. Exports on the same host
 # match byte for byte on any display, because figure parts render on an Agg canvas.
 # Rasters from another architecture are compared within the pixel tolerance in
-# scripts/08_verification/verify_outputs.py.
+# src/hrgaming/cli/verify_outputs.py.
 verify-ci:                 ## Rebuild and verify publication figures without data/
-	$(PY) scripts/08_verification/verify_ci_cleanroom.py
+	$(PY) -m hrgaming.cli.verify_ci_cleanroom
 
 heavy:                     ## Download public data and build pyaging and CpGPT scores, fill reports and provenance records
 	$(SNAKE) heavy
@@ -286,7 +286,7 @@ heavy:                     ## Download public data and build pyaging and CpGPT s
 # The light path checks the adopted checkpoint against
 # results/reports/processed_checkpoint_adoption.json. If `heavy` changed any score,
 # that check fails until the candidate passes the population check and is adopted
-# with scripts/08_verification/verify_processed_checkpoint.py --write.
+# with `python -m hrgaming.cli.verify_processed_checkpoint --write`.
 full:                      ## Run from raw downloads to publication outputs: heavy, then the light path
 	@echo "full: heavy needs network access and the scoring extra (make env-scoring)."
 	+$(MAKE) heavy
@@ -315,21 +315,21 @@ test-r: renv-check         ## Run the R testthat suite in the pinned container, 
 	$(RUNR) tests/r/run_tests.R
 
 clean-figures:             ## Remove generated figures (tables and data are kept)
-	$(PY) scripts/08_verification/clean_generated.py figures
+	$(PY) -m hrgaming.cli.clean_generated figures
 
 clean-reports:             ## Remove generated reports (keeps .gitkeep)
-	$(PY) scripts/08_verification/clean_generated.py reports
+	$(PY) -m hrgaming.cli.clean_generated reports
 
 # Figure QA reads the current exports and the recorded visual inspection notes.
 .PHONY: figure-source-audit figure-visual-evidence figure-qa
 figure-source-audit:
-	$(PY) scripts/08_verification/audit_figure_sources.py --output results/reports/figure_source_audit.json
+	$(PY) -m hrgaming.cli.audit_figure_sources --output results/reports/figure_source_audit.json
 
 figure-visual-evidence:
-	$(PY) scripts/08_verification/build_figure_contact_sheets.py --visual-observations results/reports/figure_visual_observations.json
+	$(PY) -m hrgaming.cli.build_figure_contact_sheets --visual-observations results/reports/figure_visual_observations.json
 
 figure-qa: figure-source-audit figure-visual-evidence
-	$(PY) scripts/08_verification/build_figure_qa.py --source-audit results/reports/figure_source_audit.json --visual-observations results/reports/figure_visual_observations.json
+	$(PY) -m hrgaming.cli.build_figure_qa --source-audit results/reports/figure_source_audit.json --visual-observations results/reports/figure_visual_observations.json
 
 # TCGA-NORMAL heavy targets, run only on request.
 stage-01-acquire-tcga-normal:  ## Download the frozen normal-tissue STAR counts and the pinned TCGA-CDR
@@ -344,4 +344,4 @@ stage-03-score-tcga-normal:  ## Score the four normal-tissue transcriptomic cloc
 # RNA reconciliation rebuilds the matrix, which peaked at 3.91 GB resident. Allow
 # 5,000 MB and run it apart from other heavy jobs, as with the SKCM bundle verifier.
 stage-08-verify-tcga-normal:  ## Verify the TCGA-NORMAL heavy bundle without scoring
-	$(PY) scripts/08_verification/verify_tcga_normal.py
+	$(PY) -m hrgaming.cli.verify_tcga_normal

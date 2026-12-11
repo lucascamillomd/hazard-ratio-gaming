@@ -116,7 +116,7 @@ def _derived_fixture(*, failed_dataset: str | None = None) -> pd.DataFrame:
 @cache
 def _derived_script() -> dict:
     """Execute the Stage 05 derived-table adapter once."""
-    return run_path("scripts/05_sensitivity/calculate_derived_tables.py")
+    return run_path("src/hrgaming/cli/calculate_derived_tables.py")
 
 
 def _build_derived(source: pd.DataFrame) -> dict[str, pd.DataFrame]:
@@ -151,8 +151,8 @@ def test_declared_scope_drives_stage_04_to_06_row_formulas():
     """Pin Stage 04 grids to the in-repository frames and Stage 06 to the publication."""
     repository_count = len(repository_frame_keys())
     frame_count = len(declared_frame_keys())
-    ph = run_path("scripts/04_analysis/calculate_ph_tests.py")
-    forest = run_path("scripts/04_analysis/calculate_forest_hr_ci.py")
+    ph = run_path("src/hrgaming/cli/calculate_ph_tests.py")
+    forest = run_path("src/hrgaming/cli/calculate_forest_hr_ci.py")
     sources = vars(figure_source_data_module)
 
     current_rows = sources["_expected_current_rows"](frame_count)
@@ -210,7 +210,7 @@ def test_canonical_primary_frame_preserves_declared_modality_and_source_orientat
 
 def test_canonical_sweep_frame_preserves_tcga_modality(monkeypatch):
     """Route paired TCGA frames through the sweep producer without scalar modality lookup."""
-    sweeps = run_path("scripts/04_analysis/calculate_gaming_sweeps.py")
+    sweeps = run_path("src/hrgaming/cli/calculate_gaming_sweeps.py")
     frame = _tcga_frame(modality="transcriptomic", clock="tage_mortality", orientation=1.0)
     observed = {}
 
@@ -233,7 +233,7 @@ def test_primary_and_sweep_scope_validators_require_exact_declared_keys_and_moda
     Stage 04 fits the in-repository frames; the external frames join at the merge.
     """
     gaming = vars(gaming_module)
-    sweeps = run_path("scripts/04_analysis/calculate_gaming_sweeps.py")
+    sweeps = run_path("src/hrgaming/cli/calculate_gaming_sweeps.py")
     modalities = declared_frame_modalities()
     primary = pd.DataFrame(
         [
@@ -678,7 +678,7 @@ SWEEP_RESULT_FIELDS = "dataset modality clock method dose dose_label HR p C hr_e
 
 def _run_sweep_case(monkeypatch, runner):
     """Run one shared-cohort sweep while recording fitted vectors and cohorts."""
-    sweeps = run_path("scripts/04_analysis/calculate_gaming_sweeps.py")
+    sweeps = run_path("src/hrgaming/cli/calculate_gaming_sweeps.py")
     globals_ = sweeps["run_analysis_frame"].__globals__
     frame = _two_clock_missingness_frame()
     endpoint_event = frame["event"].to_numpy(float)

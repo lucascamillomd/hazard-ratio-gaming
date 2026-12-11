@@ -9,6 +9,7 @@ import math
 import numpy as np
 import pandas as pd
 import pytest
+from conftest import requires_committed_results
 
 from hrgaming.analysis_frames import (
     declared_dataset_endpoints,
@@ -287,6 +288,7 @@ def test_effect_points_reject_a_population_mismatch():
         build_r2d_effect_points(r2d, gaming, _ANALYSIS.fixed_attacks)
 
 
+@requires_committed_results
 def test_effect_points_share_main_figure_2_hr_ratio():
     """Both builders produce bit-identical HR ratios from the real Stage 06 inputs."""
     r2d = pd.read_csv(ROOT / "results/tables/r2d_results.csv")

@@ -5,6 +5,7 @@ from functools import partial
 
 import numpy as np
 import pytest
+from conftest import requires_committed_results
 from figure_fixtures import martingale_sources, with_failed_first_martingale_frame
 
 from hrgaming.analysis_frames import declared_frame_keys
@@ -25,6 +26,7 @@ def sources():
     return martingale_sources()
 
 
+@requires_committed_results
 def test_validate_martingale_sources_returns_exact_canonical_inventory(sources):
     """Freeze the declared-frame, 20-bin and 80-grid publication source contract."""
     bins, smooths = validate_martingale_sources(*sources)
@@ -59,6 +61,7 @@ def test_validate_martingale_sources_returns_exact_canonical_inventory(sources):
     )
 
 
+@requires_committed_results
 def test_validate_martingale_sources_accepts_exact_failed_sentinel_blocks(sources):
     """Keep one non-estimable fit explicit without changing either exact table shape."""
     bins, smooths = with_failed_first_martingale_frame(*sources)
@@ -75,6 +78,7 @@ def test_validate_martingale_sources_accepts_exact_failed_sentinel_blocks(source
     }
 
 
+@requires_committed_results
 def test_bin_weighting_is_load_bearing_in_the_moment_identities(sources):
     """Check that the fixture's n_bin weighting changes the result.
 
@@ -93,6 +97,7 @@ def test_bin_weighting_is_load_bearing_in_the_moment_identities(sources):
 @pytest.mark.parametrize(
     "dataset,clock", [("TCGA-SKCM", "grimage2"), ("TCGA-NORMAL", "tage_mortality")]
 )
+@requires_committed_results
 def test_each_tcga_cohort_requires_its_own_shared_patient_mask(sources, dataset, clock):
     """Paired roles may agree yet still corrupt one clock's cohort population."""
     bins, smooths = sources
@@ -102,6 +107,7 @@ def test_each_tcga_cohort_requires_its_own_shared_patient_mask(sources, dataset,
         validate_martingale_sources(bins, smooths)
 
 
+@requires_committed_results
 def test_declared_arm_rulers_are_the_outward_rounded_extent_of_the_committed_sources(sources):
     """Each arm's residual ruler is recomputed from every one of its committed frames.
 

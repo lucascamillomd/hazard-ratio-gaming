@@ -9,6 +9,7 @@ import math
 import numpy as np
 import pandas as pd
 import pytest
+from conftest import requires_committed_results
 
 from hrgaming.configuration import load_analysis
 from hrgaming.figures.extended_data_figure_5.data import (
@@ -41,6 +42,7 @@ def source(inputs) -> pd.DataFrame:
     )
 
 
+@requires_committed_results
 def test_shared_source_joins_summary_and_truth_into_sixty_declared_rows(source, inputs):
     assert KNOWN_HR_FILENAME == "extended_data_figure_5_known_hr.csv"
     assert KNOWN_HR_UNIQUE_KEYS == ("cell_id", "score_state", "estimator")
@@ -64,6 +66,7 @@ def test_shared_source_joins_summary_and_truth_into_sixty_declared_rows(source, 
     pd.testing.assert_frame_equal(validate_known_hr_source(source), source)
 
 
+@requires_committed_results
 def test_analytic_log_ratio_is_set_only_on_standard_age_blend_rows(source):
     target = source.score_state.eq("age_blend") & source.estimator.eq("standard")
     assert np.isfinite(source.loc[target, "analytic_log_ratio"]).all()
@@ -76,6 +79,7 @@ def test_analytic_log_ratio_is_set_only_on_standard_age_blend_rows(source):
     np.testing.assert_allclose(rows.analytic_log_ratio, expected, rtol=1e-12)
 
 
+@requires_committed_results
 def test_analytic_log_ratio_matches_the_replicate_median_at_hr_two(source):
     replicates = pd.read_csv(_TABLES / "known_hr_simulation_replicates.csv")
     cell = "base-n300-hr2.00"
@@ -92,6 +96,7 @@ def test_analytic_log_ratio_matches_the_replicate_median_at_hr_two(source):
     assert math.isclose(row.analytic_log_ratio, replicate_median, rel_tol=0.05)
 
 
+@requires_committed_results
 def test_real_kurtosis_reference_is_monotone_only_and_windowed_by_a_factor_of_two(source, inputs):
     monotone = source.score_state.eq("monotone")
     assert (
@@ -119,6 +124,7 @@ def test_real_kurtosis_reference_is_monotone_only_and_windowed_by_a_factor_of_tw
     assert frames.loc[3000] == 12
 
 
+@requires_committed_results
 def test_real_kurtosis_window_is_inclusive_and_ignores_attacks_other_than_monotone(inputs):
     gaming = pd.DataFrame(
         {
@@ -135,6 +141,7 @@ def test_real_kurtosis_window_is_inclusive_and_ignores_attacks_other_than_monoto
     assert rows.real_kurtosis_median.eq(2.0).all()
 
 
+@requires_committed_results
 def test_build_rejects_a_summary_whose_design_disagrees_with_its_truth(inputs):
     summary = inputs["summary"].copy()
     summary.loc[0, "true_hr"] = 9.0

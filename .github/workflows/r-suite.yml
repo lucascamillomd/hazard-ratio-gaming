@@ -6,7 +6,6 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/**/*.R"
       - "tests/r/**"
       - "tests/test_docker_r_environment.py"
       - "config/analysis/**"
@@ -15,7 +14,6 @@ on:
       - ".github/workflows/r-suite.yml"
   pull_request:
     paths:
-      - "scripts/**/*.R"
       - "tests/r/**"
       - "tests/test_docker_r_environment.py"
       - "config/analysis/**"

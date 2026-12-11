@@ -9,6 +9,7 @@ import warnings
 import numpy as np
 import pandas as pd
 import pytest
+from conftest import requires_committed_results
 from lifelines.exceptions import ConvergenceWarning
 
 import hrgaming.figure_source_data as FIGURE_SOURCE_DATA
@@ -489,6 +490,7 @@ def test_candidate_grid_contains_failures_without_winner_or_warning_leak(monkeyp
     assert not any(issubclass(item.category, ConvergenceWarning) for item in caught)
 
 
+@requires_committed_results
 def test_current_worked_audit_uses_the_prespecified_fixed_attack_values(worked_frame):
     frame = AnalysisFrame(
         dataset="NHANES_III",

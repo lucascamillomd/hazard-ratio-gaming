@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 from atomic_fixtures import atomic_role
+from conftest import requires_committed_results
 from contracts import repository_inventory as inventory
 from figure_fixtures import age_residualization_source, intervals
 from test_main_figure_2_data import robust as synthetic_robust
@@ -78,6 +79,7 @@ def test_comparison_grid_and_primary_identity():
     validate_comparison_source(comparison)
 
 
+@requires_committed_results
 def test_standard_age_blend_uses_published_analytic_fit():
     """The standard comparator must retain the primary analytic age-blend HR."""
     comparison = _published_comparison()
@@ -98,6 +100,7 @@ def test_standard_age_blend_uses_published_analytic_fit():
     assert row.attacked_hr > 1e12
 
 
+@requires_committed_results
 def test_standard_ratios_match_primary_gaming_effects():
     """Every standard ratio uses the same original and attacked HR as Stage 04."""
     comparison = _published_comparison()

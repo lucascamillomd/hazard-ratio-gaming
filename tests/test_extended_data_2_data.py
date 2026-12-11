@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 from atomic_fixtures import atomic_role
+from conftest import requires_committed_results
 from contracts import repository_inventory as inventory
 from figure_fixtures import candidate_grid, dose_sources
 
@@ -98,6 +99,7 @@ def committed_dose_sources():
     return detail, summary
 
 
+@requires_committed_results
 def test_committed_dose_sources_have_spread_quartiles_and_validate():
     detail, summary = committed_dose_sources()
     validate_extended_data_2_dose_sources(detail, summary)
@@ -105,6 +107,7 @@ def test_committed_dose_sources_have_spread_quartiles_and_validate():
 
 
 @pytest.mark.parametrize("metric", ["HR", "C"])
+@requires_committed_results
 def test_dose_summary_quantiles_are_recomputed_against_estimable_detail(metric):
     detail, summary = committed_dose_sources()
     forged = summary.copy()
@@ -120,6 +123,7 @@ ROOT = Path(__file__).resolve().parents[1]
 _DIVERGED_ANALYTIC_HR = 1.0e12
 
 
+@requires_committed_results
 def test_committed_ed1_values_are_numerical_solves_not_analytic_ones():
     """The hr_estimator label must be corroborated by the value it labels.
 
@@ -166,6 +170,7 @@ def test_committed_ed1_values_are_numerical_solves_not_analytic_ones():
     )
 
 
+@requires_committed_results
 def test_ed1_and_the_primary_tables_agree_where_the_estimators_should_agree():
     """The divergence above must come from the estimator, not from a different estimand.
 

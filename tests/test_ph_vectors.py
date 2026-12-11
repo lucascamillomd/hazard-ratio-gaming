@@ -13,7 +13,7 @@ ANALYSIS = load_analysis()
 
 def test_ph_rows_fit_exact_shared_states_without_selection(monkeypatch):
     """Fit the exact fixed vectors from the shared constructor, never a selected candidate."""
-    namespace = run_path("scripts/04_analysis/calculate_ph_tests.py")
+    namespace = run_path("src/hrgaming/cli/calculate_ph_tests.py")
     fitted = []
 
     def fake_test(score, *_args):

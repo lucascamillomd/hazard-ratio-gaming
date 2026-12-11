@@ -481,7 +481,7 @@ def test_sesame_script_publishes_parquet_the_python_reader_accepts(tmp_path):
             *work[3:],
             image,
             "Rscript",
-            "scripts/01_data/preprocess_idats_sesame.R",
+            "docker/r/stages/preprocess_idats_sesame.R",
             "--dataset",
             "GSE1",
             "--manifest",

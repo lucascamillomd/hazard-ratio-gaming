@@ -25,9 +25,7 @@ from hrgaming.processed_checkpoint import (
 )
 
 _DISCOVERY_DATE = "2026-08-15"
-_REPORT_COMMAND = (
-    "uv run --locked python scripts/08_verification/report_processed_checkpoint_drift.py"
-)
+_REPORT_COMMAND = "uv run --locked python -m hrgaming.cli.report_processed_checkpoint_drift"
 
 
 def _identity(root: Path, relative: str, dataset: str, role: str) -> dict[str, object]:

@@ -230,7 +230,7 @@ def require_current_adoption(adoption_path: Path) -> None:
             f"processed checkpoint adoption is schema {version}, which predates the pyaging "
             "fill reports; frame diagnostics need an adoption of "
             f"schema {ADOPTION_SCHEMA_VERSION}: run `make heavy`, pass the population gate, "
-            "and adopt with `scripts/08_verification/verify_processed_checkpoint.py --write`"
+            "and adopt with `python -m hrgaming.cli.verify_processed_checkpoint --write`"
         )
 
 

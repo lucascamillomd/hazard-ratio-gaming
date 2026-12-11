@@ -2,7 +2,7 @@
 
 The R test suite (`make test-r`) runs inside one Docker image built against the
 Bioconductor 3.19 release, and `docker/r/run_r.sh` runs any R stage script under
-`scripts/01_data/` in that image. The current pipeline has no R stage. Every
+`docker/r/stages/` in that image. The current pipeline has no R stage. Every
 acquisition, build and scoring rule is Python, and no Snakemake rule calls this
 image. The host needs Docker but no R toolchain.
 
@@ -199,7 +199,7 @@ roots cannot get around these settings. It never creates data directories. It th
 calls `Rscript` with the stage script path:
 
 ```bash
-docker/r/run_r.sh scripts/01_data/<name>.R [args...]
+docker/r/run_r.sh docker/r/stages/<name>.R [args...]
 ```
 
 A stage script writes to the physically resolved host `data/interim/` or

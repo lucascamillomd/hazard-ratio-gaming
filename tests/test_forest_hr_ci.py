@@ -21,7 +21,7 @@ def _frame():
 @pytest.fixture
 def forest_script():
     """Execute the Stage 04 forest adapter; tests patch its producer globals."""
-    return run_path("scripts/04_analysis/calculate_forest_hr_ci.py")
+    return run_path("src/hrgaming/cli/calculate_forest_hr_ci.py")
 
 
 _SUCCESSFUL_FIT = {

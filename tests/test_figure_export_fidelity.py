@@ -7,6 +7,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from conftest import requires_committed_results
 from PIL import Image
 
 from hrgaming.figures.common.export import _normalize_svg, export_figure
@@ -54,6 +55,7 @@ def test_every_exported_svg_keeps_its_significant_text_spaces() -> None:
     assert offenders == {}
 
 
+@requires_committed_results
 def test_robust_hr_comparison_rasters_agree() -> None:
     """The 300-dpi PNG and 600-dpi TIFF of the long-titled panel pass the pair audit."""
     stem = "mf2_robust_hr_comparison"

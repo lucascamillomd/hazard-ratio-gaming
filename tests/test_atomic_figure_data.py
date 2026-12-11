@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 import pytest
+from conftest import requires_committed_results
 from figure_fixtures import dose_sources, intervals, martingale_sources, ph_source
 
 from hrgaming.analysis_frames import declared_frame_keys, declared_frame_modalities
@@ -110,6 +111,7 @@ def test_ph_payload_retains_global_normalization_and_only_one_modality(tmp_path:
     assert len(rows) == 3 * sum(value == "dnam" for value in declared_frame_modalities().values())
 
 
+@requires_committed_results
 def test_martingale_payload_preserves_both_grains_and_bootstrap_metadata(tmp_path: Path) -> None:
     bins, smooths = martingale_sources()
     key = "edf9_nhanes_iii_phenoage_martingale"
@@ -152,6 +154,7 @@ def _copy_atomic(key: str, root: Path) -> Path:
         ("edf4_dnam_hr_pvalue_matrix", "hr"),
     ],
 )
+@requires_committed_results
 def test_atomic_weak_fit_keeps_finite_mark_and_rejects_missing_value(
     tmp_path: Path, key: str, field: str
 ) -> None:

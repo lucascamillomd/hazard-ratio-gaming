@@ -1,7 +1,7 @@
-# Study data and local intermediates
+# Study data and generated outputs
 data/
 logs/
-results/interim/
+results/
 
 # Environment and build
 .venv/

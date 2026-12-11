@@ -220,13 +220,15 @@ def verification_commands(python: Path) -> tuple[tuple[str, ...], ...]:
     return (
         (
             executable,
-            "scripts/08_verification/verify_outputs.py",
+            "-m",
+            "hrgaming.cli.verify_outputs",
             "--preflight-font-only",
         ),
-        (executable, "scripts/07_figures/export_all_figure_parts.py"),
+        (executable, "-m", "hrgaming.cli.export_all_figure_parts"),
         (
             executable,
-            "scripts/08_verification/verify_outputs.py",
+            "-m",
+            "hrgaming.cli.verify_outputs",
             "--results",
             "results/figures",
             "--pixel-compare-rasters",
@@ -325,7 +327,7 @@ def full_verification_commands(python: Path) -> tuple[tuple[str, ...], ...]:
     _require_python(python)
     executable = str(python)
     return (
-        (executable, "scripts/08_verification/verify_outputs.py", "--preflight-font-only"),
+        (executable, "-m", "hrgaming.cli.verify_outputs", "--preflight-font-only"),
         (
             executable,
             "-c",
@@ -336,7 +338,8 @@ def full_verification_commands(python: Path) -> tuple[tuple[str, ...], ...]:
         ("make", "all"),
         (
             executable,
-            "scripts/08_verification/verify_outputs.py",
+            "-m",
+            "hrgaming.cli.verify_outputs",
             "--results",
             "results",
         ),

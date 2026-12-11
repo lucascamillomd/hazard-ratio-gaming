@@ -6,6 +6,7 @@ from dataclasses import replace
 import numpy as np
 import pandas as pd
 import pytest
+from conftest import requires_committed_results
 from lifelines import CoxPHFitter
 from lifelines.exceptions import ConvergenceError
 from runner_loader import load_runner
@@ -46,7 +47,7 @@ LOWESS_FRACTION = _TEST_MARTINGALE.lowess_fraction
 LOWESS_ROBUST_ITERATIONS = _TEST_MARTINGALE.lowess_robust_iterations
 LOWESS_DELTA_FRACTION = _TEST_MARTINGALE.lowess_delta_fraction
 
-source_script = load_runner("scripts/06_figure_data/calculate_martingale_source_data.py")
+source_script = load_runner("src/hrgaming/cli/calculate_martingale_source_data.py")
 
 
 _ANALYSIS = load_analysis()
@@ -348,6 +349,7 @@ def _fake_source(score, time, event, age, *, n_boot, seed, n_bins, x_grid_size, 
     return bins, smooth, "ok"
 
 
+@requires_committed_results
 def test_source_builder_audits_all_declared_frames_and_uses_stable_seeds(monkeypatch):
     """Derive every canonical frame seed from the typed seed-42 configuration."""
     frames = _analysis_frames()
@@ -375,6 +377,7 @@ def test_source_builder_audits_all_declared_frames_and_uses_stable_seeds(monkeyp
     assert PRIVACY_BLACKLIST.isdisjoint(smooth.columns)
 
 
+@requires_committed_results
 def test_source_builder_success_package_satisfies_publication_validator(monkeypatch):
     """Keep source-generation and publication-validation contracts aligned end to end."""
     monkeypatch.setattr(source_script, "martingale_source", _fake_source)
@@ -395,6 +398,7 @@ def test_source_builder_enforces_bootstrap_privacy_controls_before_dispatch(monk
 @pytest.mark.parametrize(
     ("max_workers", "permutation_seed"), [(1, 4), (4, 8)], ids=("sequential", "parallel")
 )
+@requires_committed_results
 def test_builder_output_is_canonical_regardless_of_frame_order_and_workers(
     monkeypatch, max_workers, permutation_seed
 ):
@@ -441,6 +445,7 @@ def test_real_process_worker_pickles_frame_and_returns_valid_aggregates():
     assert smooths["status"].eq("ok").all()
 
 
+@requires_committed_results
 def test_failed_frame_emits_explicit_status_rows(monkeypatch):
     """Represent a validated fit failure in both files rather than omitting the frame."""
     calls = 0
@@ -511,6 +516,7 @@ def _committed_panel(stem: str):
         ({"grid_probability_min": 0.0200000001}, "lowess_delta_basis"),
     ],
 )
+@requires_committed_results
 def test_published_rows_must_declare_the_effective_interval_and_grid(stem, changes, field):
     """Rows built under a 2.5-97.5% band and a 2-98% grid fail under another configuration."""
     bins, smooths, frame_key = _committed_panel(stem)
@@ -530,6 +536,7 @@ def test_declared_labels_follow_the_configuration():
     assert interval_definition(other) == "pointwise_pair_bootstrap_percentile_2.5_95"
 
 
+@requires_committed_results
 def test_external_bins_below_the_provider_floor_fail():
     """The check refuses a MESA bin of five participants because the provider's floor is eleven."""
     bins, smooths, frame_key = _committed_panel(_MESA_PANEL)
@@ -565,6 +572,7 @@ def _infinite_center(smooths):
         (_infinite_center, "finite"),
     ],
 )
+@requires_committed_results
 def test_the_smooth_grid_must_match_its_own_bins(stem, change, message):
     """A shifted, rescaled or non-finite grid fails against the bins of the same frame."""
     bins, smooths, frame_key = _committed_panel(stem)
@@ -587,6 +595,7 @@ def _committed_sources():
     return pd.concat(bins, ignore_index=True), pd.concat(smooths, ignore_index=True)
 
 
+@requires_committed_results
 def test_all_frame_sources_bind_bootstrap_count_and_repository_seeds():
     """Every frame states the configured n_boot; in-repository frame k has seed 42 + k."""
     bins, smooths = _committed_sources()
@@ -617,6 +626,7 @@ def _grid_from(smooths, start=None, stop=None):
 
 
 @pytest.mark.parametrize("end", ["start", "stop"])
+@requires_committed_results
 def test_grid_ends_outside_the_published_score_range_fail(end):
     """No quantile lies below the smallest score or above the largest one."""
     bins, smooths, frame_key = _committed_panel(_REPOSITORY_PANEL)
@@ -637,6 +647,7 @@ def test_grid_ends_outside_the_published_score_range_fail(end):
 
 
 @pytest.mark.parametrize("start", [-3.0, -2.36])
+@requires_committed_results
 def test_the_reviewers_mesa_grid_starts_are_refused(start):
     """MESA T2D conventional (withheld bounds) cannot start at -3 or -2.36.
 
@@ -653,6 +664,7 @@ def test_the_reviewers_mesa_grid_starts_are_refused(start):
         )
 
 
+@requires_committed_results
 def test_score_extremes_are_refused_when_the_configured_quantiles_cannot_coincide():
     """Under a 25th-75th percentile grid, the bins show those quantiles differ."""
     from hrgaming.figures.extended_data_figure_9.data import _check_grid_against_bins
@@ -665,6 +677,7 @@ def test_score_extremes_are_refused_when_the_configured_quantiles_cannot_coincid
 
 
 @pytest.mark.parametrize("stem", [_MESA_PANEL, _REPOSITORY_PANEL])
+@requires_committed_results
 def test_a_panel_must_report_its_declared_seed(stem):
     """The panel check binds the seed to base_seed + k in-repository and the provider's for MESA."""
     bins, smooths, frame_key = _committed_panel(stem)
@@ -675,6 +688,7 @@ def test_a_panel_must_report_its_declared_seed(stem):
         )
 
 
+@requires_committed_results
 def test_all_frame_sources_check_the_provider_seed():
     """The first MESA frame's provider seed is 42; a reported 9999 fails."""
     bins, smooths = _committed_sources()

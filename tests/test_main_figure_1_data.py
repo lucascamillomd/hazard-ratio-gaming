@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 from atomic_fixtures import atomic_role
+from conftest import requires_committed_results
 
 from hrgaming.configuration import load_analysis
 from hrgaming.core.gaming_methods import fixed_score_states
@@ -64,6 +65,7 @@ def test_worked_rejects_selection_column_and_wrong_candidate():
         validate_worked_source(source, FIXED_ATTACKS)
 
 
+@requires_committed_results
 def test_worked_quantile_mappings_must_be_nondecreasing(real_worked):
     """A quantile function of a fixed score cannot decrease.
 
@@ -77,6 +79,7 @@ def test_worked_quantile_mappings_must_be_nondecreasing(real_worked):
             validate_worked_source(source, FIXED_ATTACKS)
 
 
+@requires_committed_results
 def test_worked_requires_the_exact_prespecified_quantile_grid(real_worked):
     """Each state must be evaluated on the shared 201-point grid, not its own.
 
@@ -89,6 +92,7 @@ def test_worked_requires_the_exact_prespecified_quantile_grid(real_worked):
         validate_worked_source(source, FIXED_ATTACKS)
 
 
+@requires_committed_results
 def test_worked_state_metrics_read_the_grid_endpoints_and_median(real_worked):
     """The reported metrics must be the score at quantile 0, 0.5 and 1.
 

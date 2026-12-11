@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 from atomic_fixtures import atomic_role
+from conftest import requires_committed_results
 from contracts import repository_inventory as inventory
 from figure_fixtures import intervals
 
@@ -82,6 +83,7 @@ def test_interval_source_accepts_a_coherent_failed_row():
     assert validate_interval_source(source).loc[0, "fit_status"] == "fit_failed"
 
 
+@requires_committed_results
 def test_real_committed_source_validates_and_preserves_interval_ordering(real_intervals):
     result = validate_interval_source(real_intervals)
     assert len(result) == len(declared_frame_keys()) * len(ED7_STATE_ORDER)

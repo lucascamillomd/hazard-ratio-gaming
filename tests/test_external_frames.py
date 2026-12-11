@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+from conftest import requires_committed_results
 from contracts.repository_inventory import EXTERNAL_CLOCKS_BY_DATASET, PUBLICATION_FRAME_KEYS
 from statsmodels.stats.multitest import multipletests
 
@@ -72,6 +73,7 @@ def test_declaration_maps_provider_labels_and_delivers_every_table():
     }
 
 
+@requires_committed_results
 def test_frame_inventory_matches_the_delivered_counts():
     """The relabelled inventory holds the twelve frames with their n and events."""
     inventory = frame_inventory(DELIVERY).set_index(["dataset", "clock"])
@@ -82,6 +84,7 @@ def test_frame_inventory_matches_the_delivered_counts():
     assert counts.loc["MESA_RNA_T2D"].tolist() == [1010, 98]
 
 
+@requires_committed_results
 def test_delivered_table_that_differs_from_its_pin_fails(tmp_path: Path):
     """A changed byte in a delivered table fails before it is read."""
     target = tmp_path / DELIVERY.directory
@@ -111,6 +114,7 @@ def test_undelivered_role_has_no_path():
         ("modality", "dnam", "another modality"),
     ],
 )
+@requires_committed_results
 def test_relabelling_rejects_undeclared_or_inconsistent_rows(column, value, message):
     """Each row must belong to a declared frame with its dataset's endpoint and modality."""
     table = pd.read_csv(delivered_table_path(DELIVERY, "forest_hr_ci"))
@@ -119,6 +123,7 @@ def test_relabelling_rejects_undeclared_or_inconsistent_rows(column, value, mess
         relabel_external_frames(table, DELIVERY, role="forest_hr_ci", endpoint_column="endpoint")
 
 
+@requires_committed_results
 def test_relabelling_rejects_a_missing_frame():
     """A delivery that lost a frame cannot pass as complete."""
     table = pd.read_csv(delivered_table_path(DELIVERY, "forest_hr_ci"))

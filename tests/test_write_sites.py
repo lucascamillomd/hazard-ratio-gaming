@@ -1,4 +1,4 @@
-"""Every file write in src/ and scripts/ goes through the published-destination guard.
+"""Every file write in src/ goes through the published-destination guard.
 
 Writers publish through ``hrgaming.io.publish_bytes`` (or ``publish_stage``), which refuse a
 merged publication table by any spelling. The scan below finds low-level writes (replace,
@@ -58,12 +58,11 @@ ALLOWLIST: dict[tuple[str, str], str] = {
 
 def _write_sites() -> list[tuple[str, int, str]]:
     sites = []
-    for directory in ("src", "scripts"):
-        for path in sorted((ROOT / directory).rglob("*.py")):
-            for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-                text = line.strip()
-                if WRITE.search(text) and not text.startswith("#"):
-                    sites.append((path.relative_to(ROOT).as_posix(), number, text))
+    for path in sorted((ROOT / "src").rglob("*.py")):
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            text = line.strip()
+            if WRITE.search(text) and not text.startswith("#"):
+                sites.append((path.relative_to(ROOT).as_posix(), number, text))
     return sites
 
 
@@ -92,8 +91,8 @@ def test_guarded_sites_call_the_guard_in_their_function() -> None:
 @pytest.mark.parametrize(
     "script",
     [
-        "scripts/08_verification/audit_figure_sources.py",
-        "scripts/08_verification/audit_pdf_glyphs.py",
+        "src/hrgaming/cli/audit_figure_sources.py",
+        "src/hrgaming/cli/audit_pdf_glyphs.py",
     ],
 )
 def test_audit_reports_cannot_overwrite_a_published_table(script, tmp_path) -> None:
@@ -115,8 +114,8 @@ def test_audit_reports_cannot_overwrite_a_published_table(script, tmp_path) -> N
 @pytest.mark.parametrize(
     "script",
     [
-        "scripts/08_verification/audit_figure_sources.py",
-        "scripts/08_verification/audit_pdf_glyphs.py",
+        "src/hrgaming/cli/audit_figure_sources.py",
+        "src/hrgaming/cli/audit_pdf_glyphs.py",
     ],
 )
 def test_audit_reports_accept_a_relative_output(script, tmp_path, monkeypatch) -> None:

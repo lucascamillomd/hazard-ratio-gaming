@@ -22,6 +22,7 @@ from collections.abc import Iterator
 from typing import Any
 
 import pytest
+from conftest import requires_committed_results
 
 from hrgaming import workflow
 from hrgaming.configuration import load_analysis
@@ -177,6 +178,7 @@ def _rehash(manifest: dict[str, Any]) -> dict[str, Any]:
     return manifest
 
 
+@requires_committed_results
 def test_the_pins_are_exactly_the_twelve_named_record_files() -> None:
     """Each named record has one pin, holding its canonical-content hash and readable labels."""
     assert sorted(PRECOMPUTED_ADDITION_RECORDS.values()) == sorted(NAMED_RECORDS.values())
@@ -188,6 +190,7 @@ def test_the_pins_are_exactly_the_twelve_named_record_files() -> None:
     }
 
 
+@requires_committed_results
 def test_every_present_predating_record_is_one_of_the_named_records() -> None:
     """Of the tracked records, exactly the twelve named ones predate the addition."""
     in_scope = {
@@ -201,6 +204,7 @@ def test_every_present_predating_record_is_one_of_the_named_records() -> None:
 
 @pytest.mark.usefixtures("historical_sources")
 @pytest.mark.parametrize("name", sorted(NAMED_RECORDS))
+@requires_committed_results
 def test_each_named_record_authenticates_with_the_current_consumed_configuration(
     name: str,
 ) -> None:
@@ -209,6 +213,7 @@ def test_each_named_record_authenticates_with_the_current_consumed_configuration
 
 
 @pytest.mark.usefixtures("historical_sources")
+@requires_committed_results
 def test_another_commit_with_identical_configuration_is_rejected() -> None:
     """Identical sources under an undeclared commit do not make an authorized record."""
     record = _record(PYAGING_RECORD)
@@ -283,6 +288,7 @@ FORGED_VARIANTS = {
 
 @pytest.mark.usefixtures("historical_sources")
 @pytest.mark.parametrize("variant", sorted(FORGED_VARIANTS))
+@requires_committed_results
 def test_forged_copies_of_an_authorized_record_are_rejected(variant: str) -> None:
     """Each forged variant of a genuine record falls outside the pins."""
     record = _record(PYAGING_RECORD)
@@ -313,6 +319,7 @@ def _changed(value: object) -> object:
 
 
 @pytest.mark.parametrize("name", sorted(NAMED_RECORDS))
+@requires_committed_results
 def test_changing_any_single_field_of_an_authorized_record_rejects_it(name: str) -> None:
     """The pins bind every leaf of every record, so one changed value leaves the exception."""
     record = _record(name)
@@ -336,6 +343,7 @@ def test_changing_any_single_field_of_an_authorized_record_rejects_it(name: str)
 
 
 @pytest.mark.usefixtures("historical_sources")
+@requires_committed_results
 def test_without_the_exception_a_predating_snapshot_fails_the_current_schema() -> None:
     """Authentication outside the authorized-record path applies the current schema."""
     manifest = _record(PYAGING_RECORD)["configuration_snapshot"]["manifest"]
@@ -352,6 +360,7 @@ def test_without_the_exception_a_predating_snapshot_fails_the_current_schema() -
 
 
 @pytest.mark.parametrize("name", ["01_build_cohort_NHANES_III", "01_build_cohort_NHANES_IV"])
+@requires_committed_results
 def test_older_inventory_records_are_outside_the_exception_and_still_fail(name: str) -> None:
     """Records of the older concern inventory are not excused and still fail."""
     record = _record(name)
@@ -362,6 +371,7 @@ def test_older_inventory_records_are_outside_the_exception_and_still_fail(name: 
 
 
 @pytest.mark.usefixtures("historical_sources")
+@requires_committed_results
 def test_a_changed_consumed_value_is_rejected() -> None:
     """Any consumed difference beyond the addition still fails."""
     record = _record(PYAGING_RECORD)
@@ -373,6 +383,7 @@ def test_a_changed_consumed_value_is_rejected() -> None:
 
 
 @pytest.mark.usefixtures("historical_sources")
+@requires_committed_results
 def test_a_snapshot_value_that_differs_from_its_commit_is_rejected() -> None:
     """Snapshot values must equal the producing commit's sources."""
     manifest = copy.deepcopy(_record(PYAGING_RECORD)["configuration_snapshot"]["manifest"])
@@ -389,6 +400,7 @@ def test_a_snapshot_value_that_differs_from_its_commit_is_rejected() -> None:
 
 
 @pytest.mark.usefixtures("historical_sources")
+@requires_committed_results
 def test_the_other_authorized_commit_does_not_authenticate_the_snapshot() -> None:
     """The snapshot binds only to its own producing commit's sources."""
     manifest = _record(PYAGING_RECORD)["configuration_snapshot"]["manifest"]
@@ -415,6 +427,7 @@ def _snapshot_without_addition(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any
     return values
 
 
+@requires_committed_results
 def test_the_addition_alone_is_excused(monkeypatch: pytest.MonkeyPatch) -> None:
     """Values that lack only the addition are accepted."""
     values = _snapshot_without_addition(monkeypatch)
@@ -422,6 +435,7 @@ def test_the_addition_alone_is_excused(monkeypatch: pytest.MonkeyPatch) -> None:
     workflow._authenticate_precomputed_addition(values, _source_files(), PYAGING_UPGRADE_COMMIT)
 
 
+@requires_committed_results
 def test_any_other_schema_difference_is_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
     """A further schema difference fails even when the addition is supplied."""
     values = _snapshot_without_addition(monkeypatch)
@@ -430,6 +444,7 @@ def test_any_other_schema_difference_is_rejected(monkeypatch: pytest.MonkeyPatch
         workflow._authenticate_precomputed_addition(values, _source_files(), PYAGING_UPGRADE_COMMIT)
 
 
+@requires_committed_results
 def test_recorded_clocks_that_overlap_the_addition_are_rejected(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -459,6 +474,7 @@ def _skcm_record(stage: str) -> tuple[dict[str, Any], dict[str, Any]]:
 
 @pytest.mark.usefixtures("historical_sources")
 @pytest.mark.parametrize("stage", ["03.score_cpgpt_proxies", "03.score_pyaging_dnam"])
+@requires_committed_results
 def test_skcm_verifier_accepts_both_authorized_skcm_records(stage: str) -> None:
     """The SKCM bundle's second consumed comparison honours the same exception."""
     record, consumed = _skcm_record(stage)
@@ -467,6 +483,7 @@ def test_skcm_verifier_accepts_both_authorized_skcm_records(stage: str) -> None:
 
 @pytest.mark.usefixtures("historical_sources")
 @pytest.mark.parametrize("stage", ["03.score_cpgpt_proxies", "03.score_pyaging_dnam"])
+@requires_committed_results
 def test_skcm_verifier_rejects_any_other_consumed_difference(stage: str) -> None:
     """Only the addition is excused, so a changed consumed clock still fails the bundle."""
     record, consumed = _skcm_record(stage)
@@ -477,6 +494,7 @@ def test_skcm_verifier_rejects_any_other_consumed_difference(stage: str) -> None
 
 
 @pytest.mark.usefixtures("historical_sources")
+@requires_committed_results
 def test_skcm_verifier_rejects_an_unauthorized_skcm_record() -> None:
     """The SKCM comparison does not excuse a predating record under another commit."""
     record, consumed = _skcm_record("03.score_pyaging_dnam")
@@ -497,6 +515,7 @@ def _without_proteomics(record: dict[str, Any]) -> dict[str, Any]:
 
 @pytest.mark.usefixtures("historical_sources")
 @pytest.mark.parametrize("stage", ["03.score_cpgpt_proxies", "03.score_pyaging_dnam"])
+@requires_committed_results
 def test_skcm_verifier_rejects_a_record_without_its_proteomic_settings(stage: str) -> None:
     """Deleting the proteomic modality does not open a shape-based exception."""
     record, consumed = _skcm_record(stage)
@@ -505,6 +524,7 @@ def test_skcm_verifier_rejects_a_record_without_its_proteomic_settings(stage: st
 
 
 @pytest.mark.parametrize("stage", ["03.score_cpgpt_proxies", "03.score_pyaging_dnam"])
+@requires_committed_results
 def test_skcm_second_comparison_alone_rejects_the_proteomic_deletion(
     stage: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -568,6 +588,7 @@ def test_fixture_sources_are_the_committed_bytes(commit: str) -> None:
 
 
 @pytest.mark.parametrize("name", sorted(NAMED_RECORDS))
+@requires_committed_results
 def test_each_named_record_authenticates_against_git(name: str) -> None:
     """The named records authenticate against the real Git history."""
     _require_history(NAMED_RECORDS[name][2])

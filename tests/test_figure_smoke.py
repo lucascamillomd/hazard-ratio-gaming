@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from conftest import requires_committed_results
 from figure_fixtures import intervals
 
 from hrgaming.configuration import load_analysis
@@ -44,6 +45,7 @@ def _build(key: str, spec, group, analysis):
 
 
 @pytest.mark.parametrize("figure", _FIGURES)
+@requires_committed_results
 def test_every_part_of_the_figure_builds_from_committed_data(figure: str) -> None:
     """Every registered part of one figure builds and draws without error."""
     analysis = load_analysis()
@@ -105,6 +107,7 @@ def test_one_part_exports_all_four_formats_as_bytes(tmp_path: Path, monkeypatch)
         ("extended_data_figure_3", "edf3_monotone_hr_ratio_vs_delta_r2d"),
     ],
 )
+@requires_committed_results
 def test_frame_scope_counts_registry_biological_cohorts(figure: str, key: str) -> None:
     """Dataset labels are not cohorts, so frames from one registry cohort count once."""
     from hrgaming.analysis_frames import declared_biological_cohorts

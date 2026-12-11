@@ -1334,7 +1334,7 @@ def _provenance_document(root: Path, report: TcgaVerificationReport) -> Mapping[
     commit = _root_repository_commit(root)
     if len(commit) != 40 or any(character not in "0123456789abcdef" for character in commit):
         raise ValueError("TCGA-SKCM inspection requires an exact lowercase 40-hex commit")
-    verifier_driver_relative = "scripts/08_verification/verify_tcga_skcm.py"
+    verifier_driver_relative = "src/hrgaming/cli/verify_tcga_skcm.py"
     verifier_module_relative = "src/hrgaming/tcga_skcm/verification.py"
     artifact_inventory = []
     for relative, digest in report.artifact_sha256.items():

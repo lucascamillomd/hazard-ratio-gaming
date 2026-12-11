@@ -486,19 +486,19 @@ def build_figure_qa(
         (
             *(root / "src/hrgaming/figures").rglob("*.py"),
             *icon_asset_paths(root),
-            *(root / "scripts/07_figures").glob("*.py"),
+            *(root / "src/hrgaming/cli").glob("export_*_parts.py"),
             root / "src/hrgaming/cleanup.py",
             root / "src/hrgaming/io.py",
             root / "src/hrgaming/producer_provenance.py",
             root / "src/hrgaming/stage_provenance.py",
             root / "src/hrgaming/verification_cleanroom.py",
-            root / "scripts/08_verification/audit_figure_sources.py",
-            root / "scripts/08_verification/audit_pdf_glyphs.py",
-            root / "scripts/08_verification/build_figure_contact_sheets.py",
-            root / "scripts/08_verification/build_figure_qa.py",
-            root / "scripts/08_verification/clean_generated.py",
-            root / "scripts/08_verification/verify_ci_cleanroom.py",
-            root / "scripts/08_verification/verify_outputs.py",
+            root / "src/hrgaming/cli/audit_figure_sources.py",
+            root / "src/hrgaming/cli/audit_pdf_glyphs.py",
+            root / "src/hrgaming/cli/build_figure_contact_sheets.py",
+            root / "src/hrgaming/cli/build_figure_qa.py",
+            root / "src/hrgaming/cli/clean_generated.py",
+            root / "src/hrgaming/cli/verify_ci_cleanroom.py",
+            root / "src/hrgaming/cli/verify_outputs.py",
         )
     )
     automated_pass = (
