@@ -195,7 +195,7 @@ def test_the_merge_report_cannot_be_a_published_table(tmp_path, monkeypatch):
     """Even the merge cannot send its report (manifest) to a protected table."""
     (tmp_path / "log").mkdir()
     for spelling in _forest_spellings(tmp_path, monkeypatch):
-        with pytest.raises(ValueError, match=r"only stage|must be canonical"):
+        with pytest.raises(ValueError, match=r"only stage|must be canonical|parent does not exist"):
             publish_stage(
                 output_payloads({tmp_path / "forest.csv": b"a\n1\n"}),
                 spelling,

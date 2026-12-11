@@ -571,6 +571,7 @@ def _require_history(commit: str) -> None:
 
 
 @pytest.mark.parametrize("commit", [TCGA_NORMAL_COMMIT, PYAGING_UPGRADE_COMMIT])
+@requires_committed_results
 def test_fixture_sources_are_the_committed_bytes(commit: str) -> None:
     """The fixture's bytes and inventory equal Git at both commits."""
     _require_history(commit)

@@ -11,8 +11,8 @@ The sentinel file is GSE224218_pheno.csv, the first phenotype the canonical fram
 iterator loads, so its absence means the processed tree is unusable for these tests.
 
 `requires_committed_results` gates the tests that read the committed results/ tree
-(published tables, figure data, figures and reports) or docs/FIGURE_CONTRACT.md. The
-public copy of the repository leaves both out.
+(published tables, figure data, figures and reports), docs/FIGURE_CONTRACT.md or the
+private Git history. The public copy of the repository has none of these.
 """
 
 import matplotlib
