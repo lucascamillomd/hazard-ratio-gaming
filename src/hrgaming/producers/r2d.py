@@ -97,21 +97,10 @@ def r2d_frame_rows(
     sweeps: SweepDoses,
     cox_fit: CoxFitConfig,
 ) -> list[dict[str, object]]:
-    """Return one D / R2_D row per fixed state and sweep dose of one frame.
+    """Fit D and R2_D for the fixed states, then the log1p and age-blend sweeps.
 
-    Args:
-        frame: Final complete-case analysis frame; its arrays are the ranked population.
-        fixed_attacks: Configured fixed monotone variant and age-blend weight.
-        sweeps: The log1p and age-blend dose grids.
-        cox_fit: Immutable Cox fit configuration.
-
-    Returns:
-        Rows in ``R2D_RESULT_COLUMNS`` order: the fixed states (original, monotone,
-        age blend), then every log1p dose, then every age-blend dose.
-
-    Raises:
-        ValueError: If a monotone state changes the score ranks, or a fit's population
-            differs from the frame's own counts.
+    The Cox model sees only Blom scores. Reuse the original fit after checking
+    that each monotone transform preserves those scores exactly.
     """
     score = np.asarray(frame.score, dtype=float)
     time = np.asarray(frame.time, dtype=float)
@@ -123,24 +112,28 @@ def r2d_frame_rows(
     age_reference = royston_d(age, time, event, cox_fit=cox_fit)
     floor = null_floor(frame.n_events)
     fixed = apply_fixed_attacks(score, age, fixed_attacks)
+    original = royston_d(fixed["original"], time, event, cox_fit=cox_fit)
+    fixed_blend = royston_d(fixed["age_blend"], time, event, cox_fit=cox_fit)
 
-    states: list[tuple[str, str, float, str, np.ndarray]] = []
+    states: list[tuple[str, str, float, str, RoystonD]] = []
     for state, method, dose, label in _fixed_states(fixed_attacks):
-        values = fixed[state]
         if method == "monotone":
-            _require_rank_invariant(reference_ranks, values, frame, f"{method} {label}")
-        states.append(("fixed", method, dose, label, values))
+            _require_rank_invariant(reference_ranks, fixed[state], frame, f"{method} {label}")
+        estimate = fixed_blend if method == "age_blend" else original
+        states.append(("fixed", method, dose, label, estimate))
     for dose in sweeps.log1p_doses:
         values = iter_log1p(score, dose) if dose > 0 else score
         _require_rank_invariant(reference_ranks, values, frame, f"log1p dose {dose:g}")
-        states.append(("sweep", "log1p", float(dose), _LOG1P_LABEL, values))
+        states.append(("sweep", "log1p", float(dose), _LOG1P_LABEL, original))
     for dose in sweeps.age_blend_doses:
-        values = age_blend_score(score, age, dose)
-        states.append(("sweep", "age_blend", float(dose), _BLEND_LABEL, values))
+        if dose == fixed_attacks.age_blend_weight:
+            estimate = fixed_blend
+        else:
+            estimate = royston_d(age_blend_score(score, age, dose), time, event, cox_fit=cox_fit)
+        states.append(("sweep", "age_blend", float(dose), _BLEND_LABEL, estimate))
 
     rows: list[dict[str, object]] = []
-    for state_kind, method, dose, label, values in states:
-        estimate: RoystonD = royston_d(values, time, event, cox_fit=cox_fit)
+    for state_kind, method, dose, label, estimate in states:
         if estimate["n"] != frame.n or estimate["n_events"] != frame.n_events:
             raise ValueError(
                 f"{frame.dataset} / {frame.clock}: {method} dose {dose:g} fitted "

@@ -16,6 +16,7 @@ from hrgaming.core.robust_hr_transform import (
     robust_transform,
     robust_transform_diagnostics,
     robust_transform_matrix,
+    robust_transform_with_diagnostics,
 )
 
 ANALYSIS = load_analysis()
@@ -57,8 +58,7 @@ def test_displayed_quantiles_are_actual_fits_and_preserve_transform():
 def test_quantile_transform_is_bounded_and_keeps_fixed_unit():
     """Percentiles respect configured tails; final score keeps a fixed scale."""
     score, age, _, _ = _frame()
-    z = robust_transform(score, age, config=CONFIG)
-    diagnostics = robust_transform_diagnostics(score, age, config=CONFIG)
+    z, diagnostics = robust_transform_with_diagnostics(score, age, config=CONFIG)
     assert np.isfinite(z).all()
     assert z.min() >= np.sqrt(12) * (CONFIG.quantile_min - 0.5) - 1e-12
     assert z.max() <= np.sqrt(12) * (CONFIG.quantile_max - 0.5) + 1e-12
@@ -76,6 +76,15 @@ def test_positive_scale_and_quadratic_age_shift_are_numerically_invariant():
     np.testing.assert_allclose(shifted, original, rtol=0, atol=3e-5)
     matrix = robust_transform_matrix(np.column_stack((score, score * 3.5)), age, config=CONFIG)
     np.testing.assert_allclose(matrix[:, 0], matrix[:, 1], rtol=0, atol=3e-5)
+
+
+def test_matrix_fits_each_column_independently():
+    """A constant column must not affect the quantile fits of the other scores."""
+    score, age, _, _ = _frame()
+    scores = np.column_stack((score, np.ones_like(score), score**2))
+    matrix = robust_transform_matrix(scores, age, config=CONFIG)
+    for column, transformed in zip(scores.T, matrix.T, strict=True):
+        np.testing.assert_array_equal(transformed, robust_transform(column, age, config=CONFIG))
 
 
 @pytest.mark.parametrize("score_kind", ["constant", "quadratic"])
@@ -105,6 +114,25 @@ def test_tied_scores_and_nonunique_quantiles_are_finite():
     z = robust_transform(score, age, config=CONFIG)
     assert np.isfinite(z).all()
     assert robust_transform_diagnostics(score, age, config=CONFIG)["score_tied_row_fraction"] > 0
+
+
+def test_plateaus_use_mean_levels_but_tails_clip_to_grid_endpoints():
+    """At every age the five quantiles are -1, -1, 0, 1, 1."""
+    config = replace(CONFIG, quantile_min=0.1, quantile_max=0.9, quantile_count=5)
+    age = np.repeat([40, 60, 80], 20)
+    counts = [1, 6, 6, 6, 1]
+    score = np.tile(np.repeat([-2, -1, 0, 1, 2], counts), 3)
+    expected = np.tile(np.repeat([0.1, 0.2, 0.5, 0.8, 0.9], counts), 3)
+
+    fit = conditional_percentile_details(score, age, config=config)
+    np.testing.assert_allclose(fit.knots[0], [-1, 0, 1], atol=1e-12)
+    np.testing.assert_allclose(fit.knot_levels[0], [0.2, 0.5, 0.8])
+    np.testing.assert_allclose(fit.percentiles, expected)
+    z, diagnostics = robust_transform_with_diagnostics(score, age, config=config)
+    np.testing.assert_allclose(z, np.sqrt(12) * (expected - 0.5))
+    assert diagnostics["quantile_plateau_row_fraction"] == 1
+    assert diagnostics["quantile_lower_tail_fraction"] == 0.05
+    assert diagnostics["quantile_upper_tail_fraction"] == 0.05
 
 
 def test_dual_lp_matches_primal_check_loss_optimum_including_ties():

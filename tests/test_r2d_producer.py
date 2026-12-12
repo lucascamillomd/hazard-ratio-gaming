@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
@@ -89,6 +90,14 @@ def test_fixed_original_equals_sweep_dose_zero() -> None:
         sweep & rows["method"].eq("age_blend") & rows["dose"].eq(_FIXED.age_blend_weight), "D"
     ].item()
     assert fixed_blend == swept_blend
+
+
+def test_sweep_fits_the_original_once_and_each_blend_weight_once() -> None:
+    """Only age, the original score and the distinct age blends need separate fits."""
+    with patch.object(producer, "royston_d", wraps=royston_d) as fit:
+        _rows(_frame())
+    weights = {*_SWEEPS.age_blend_doses, _FIXED.age_blend_weight}
+    assert fit.call_count == 2 + len(weights)
 
 
 def test_monotone_rank_tie_fails_closed(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -12,9 +12,34 @@ other 12 in MESA under controlled access.
 - An HR estimated from each participant's score percentile among people of the same age
   was unchanged by blending and changed by at most 3.24% under the transformation.
 
-## Usage
+## Robust transform
 
-Requires Python 3.11, [uv](https://docs.astral.sh/uv/), Make and the Arial font.
+With Python 3.11 and [uv](https://docs.astral.sh/uv/), run `uv sync --locked` in
+the repository, then paste this example into `uv run python`. Replace the simulated
+arrays with one finite age and score per participant, in the same order.
+
+```python
+import numpy as np
+from hrgaming.configuration import load_analysis
+from hrgaming.core.robust_hr_transform import robust_transform
+
+rng = np.random.default_rng(42)
+age = rng.uniform(40, 85, 300)
+score = age + rng.normal(0, 5, age.size)
+
+z = robust_transform(score, age, config=load_analysis().robust_hr)
+print(z[:5])
+```
+
+The [transform](src/hrgaming/core/robust_hr_transform.py) fits 39 score quantiles
+as quadratic functions of age, so it needs at least three distinct ages. It maps
+each score to its estimated percentile `u` at that age and returns
+`z = sqrt(12) * (u - 0.5)`. For the robust HR, fit a Cox model with `z`, age and
+age squared. Report the HR per unit of `z` without standardizing it again.
+
+## Tests and cohort scoring
+
+These commands also require Make and the Arial font.
 
 ```bash
 make setup         # create the environment

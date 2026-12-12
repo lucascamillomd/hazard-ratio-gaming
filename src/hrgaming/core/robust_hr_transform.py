@@ -1,9 +1,7 @@
-"""Robust HR from a pooled conditional-percentile transform of the score.
+"""Estimate each score's percentile given age without using survival outcomes.
 
-The transform maps each score to its percentile given age and never reads the
-outcome. The fixed-reference Cox fit on the transformed score reports the working
-model-based covariance. That covariance treats the transformed score as known, so it
-is not a calibrated unconditional uncertainty.
+The Cox standard errors treat the fitted percentiles as known. They omit
+uncertainty from estimating the quantile curves.
 """
 
 from dataclasses import dataclass
@@ -49,17 +47,64 @@ def quadratic_age_design(age: ArrayLike, *, config: RobustHrConfig) -> NDArray[n
     return q * np.sqrt(len(ages))
 
 
-def _percentiles(
+def _fit_quantiles(
+    target: NDArray[np.float64],
+    design: NDArray[np.float64],
+    levels: NDArray[np.float64],
+    config: RobustHrConfig,
+) -> NDArray[np.float64]:
+    """Solve the dual quantile regressions, one equality per age basis column."""
+    objective = -target
+    column_sums = design.sum(axis=0)
+    options = {
+        "dual_feasibility_tolerance": config.solver_tolerance,
+        "primal_feasibility_tolerance": config.solver_tolerance,
+    }
+    fitted = np.empty((len(target), len(levels)))
+    for j, tau in enumerate(levels):
+        solution = linprog(
+            objective,
+            A_eq=design.T,
+            b_eq=(1.0 - tau) * column_sums,
+            bounds=(0.0, 1.0),
+            method="highs",
+            options=options,
+        )
+        if not solution.success:
+            raise RuntimeError(f"conditional quantile LP failed at tau={tau}: {solution.message}")
+        # Minimizing the negative dual objective reverses the sign of the coefficients.
+        fitted[:, j] = design @ -solution.eqlin.marginals
+    return fitted
+
+
+def _inversion_knots(
+    curve: NDArray[np.float64], levels: NDArray[np.float64], tolerance: float
+) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
+    """Replace each run of tied quantiles by its mean score and mean level."""
+    separate = np.diff(curve) > tolerance
+    if separate.all():
+        return curve, levels
+
+    edges = np.r_[0, np.flatnonzero(separate) + 1, len(curve)]
+    knots, probabilities = curve[edges[:-1]], levels[edges[:-1]]
+    for j in np.flatnonzero(np.diff(edges) > 1):
+        group = slice(edges[j], edges[j + 1])
+        knots[j] = curve[group].mean()
+        probabilities[j] = levels[group].mean()
+    return knots, probabilities
+
+
+def _transform(
     score: ArrayLike,
-    age: ArrayLike,
+    design: NDArray[np.float64],
     config: RobustHrConfig,
     *,
-    details: list[ConditionalPercentileDetails] | None = None,
-) -> tuple[NDArray[np.float64], dict[str, Any]]:
-    scores, ages = as_float_vector(score, "score"), as_float_vector(age, "age")
-    if scores.shape != ages.shape or not np.isfinite(scores).all():
+    keep_details: bool = False,
+) -> tuple[NDArray[np.float64], dict[str, Any], ConditionalPercentileDetails | None]:
+    """Fit one score on the supplied age basis and optionally retain the curves."""
+    scores = as_float_vector(score, "score")
+    if len(scores) != len(design) or not np.isfinite(scores).all():
         raise ValueError("score and age must have matching finite values")
-    design = quadratic_age_design(ages, config=config)
     residual = scores - design @ np.linalg.lstsq(design, scores, rcond=None)[0]
     residual_sd, score_sd = float(np.std(residual)), float(np.std(scores))
     levels = np.linspace(config.quantile_min, config.quantile_max, config.quantile_count)
@@ -72,10 +117,10 @@ def _percentiles(
         "score_tied_row_fraction": float(score_counts[score_counts > 1].sum() / len(scores)),
         "score_residual_sd": residual_sd,
     }
+    details = None
     if score_sd == 0 or residual_sd <= config.degeneracy_tolerance * max(
         score_sd, np.finfo(float).tiny
     ):
-        percentile = np.full(len(scores), 0.5)
         diagnostics.update(
             quantile_crossing_row_fraction=0.0,
             quantile_plateau_row_fraction=1.0,
@@ -85,103 +130,80 @@ def _percentiles(
             robust_transform_sd=0.0,
             degenerate_score=True,
         )
-        if details is not None:
-            details.append(
-                ConditionalPercentileDetails(
-                    percentile,
-                    levels,
-                    np.repeat(scores[:, None], len(levels), axis=1),
-                    tuple(np.array([value]) for value in scores),
-                    tuple(np.array([0.5]) for _ in scores),
-                )
+        if keep_details:
+            details = ConditionalPercentileDetails(
+                np.full(len(scores), 0.5),
+                levels,
+                np.repeat(scores[:, None], len(levels), axis=1),
+                tuple(np.array([value]) for value in scores),
+                tuple(np.array([0.5]) for _ in scores),
             )
-        return percentile, diagnostics
+        return np.zeros_like(scores), diagnostics, details
+
     target = residual / residual_sd
-    fitted_columns = []
-    for tau in levels:
-        # Solve the dual of the unpenalized check-loss LP. The dual has only three
-        # equality constraints, so large cohorts cost far less than in the primal LP.
-        solution = linprog(
-            -target,
-            A_eq=design.T,
-            b_eq=(1.0 - float(tau)) * design.sum(axis=0),
-            bounds=(0.0, 1.0),
-            method="highs",
-            options={
-                "dual_feasibility_tolerance": config.solver_tolerance,
-                "primal_feasibility_tolerance": config.solver_tolerance,
-            },
-        )
-        if not solution.success:
-            raise RuntimeError(f"conditional quantile LP failed at tau={tau}: {solution.message}")
-        # The equality marginals are those of min(-y @ a), so the coefficients are
-        # their negatives.
-        fitted_columns.append(design @ -solution.eqlin.marginals)
-    fitted = np.column_stack(fitted_columns)
-    crossings = np.any(np.diff(fitted, axis=1) < 0, axis=1)
+    fitted = _fit_quantiles(target, design, levels, config)
+    crossings = np.any(fitted[:, 1:] < fitted[:, :-1], axis=1)
     fitted.sort(axis=1)
+    max_abs = np.maximum(np.abs(fitted[:, 0]), np.abs(fitted[:, -1]))
+    tolerances = config.plateau_tolerance * np.maximum(1.0, np.maximum(np.abs(target), max_abs))
     percentile = np.empty(len(scores), dtype=float)
-    plateaus = np.zeros(len(scores), dtype=bool)
-    lower = np.zeros(len(scores), dtype=bool)
-    upper = np.zeros(len(scores), dtype=bool)
+    plateaus = lower = upper = 0
     knots: list[NDArray[np.float64]] = []
     knot_levels: list[NDArray[np.float64]] = []
-    for i, (value, curve) in enumerate(zip(target, fitted, strict=True)):
-        tolerance = config.plateau_tolerance * max(1.0, abs(value), float(np.max(np.abs(curve))))
-        starts = np.r_[0, np.flatnonzero(np.diff(curve) > tolerance) + 1]
-        stops = np.r_[starts[1:], len(curve)]
-        unique = np.array([curve[j:k].mean() for j, k in zip(starts, stops, strict=True)])
-        unique_levels = np.array([levels[j:k].mean() for j, k in zip(starts, stops, strict=True)])
-        if details is not None:
-            fitted_age_component = scores[i] - residual[i]
-            knots.append(unique * residual_sd + fitted_age_component)
-            knot_levels.append(unique_levels)
-        plateaus[i] = bool(np.any(stops - starts > 1))
-        equal = np.abs(unique - value) <= tolerance
+    for i, (value, curve, tolerance) in enumerate(zip(target, fitted, tolerances, strict=True)):
+        values, probabilities = _inversion_knots(curve, levels, tolerance)
+        plateaus += len(values) < len(levels)
+        if keep_details:
+            knots.append(values * residual_sd + (scores[i] - residual[i]))
+            knot_levels.append(probabilities.copy())
+        equal = np.abs(values - value) <= tolerance
         if equal.any():
-            percentile[i] = float(np.mean(unique_levels[equal]))
+            percentile[i] = probabilities[equal].mean()
         else:
-            percentile[i] = float(
-                np.interp(value, unique, unique_levels, left=levels[0], right=levels[-1])
+            percentile[i] = np.interp(
+                value, values, probabilities, left=levels[0], right=levels[-1]
             )
-            lower[i], upper[i] = value < unique[0], value > unique[-1]
+            lower += int(value < values[0])
+            upper += int(value > values[-1])
+
+    z = np.sqrt(12.0) * (percentile - 0.5)
     diagnostics.update(
         quantile_crossing_row_fraction=float(np.mean(crossings)),
-        quantile_plateau_row_fraction=float(np.mean(plateaus)),
-        quantile_lower_tail_fraction=float(np.mean(lower)),
-        quantile_upper_tail_fraction=float(np.mean(upper)),
+        quantile_plateau_row_fraction=plateaus / len(scores),
+        quantile_lower_tail_fraction=lower / len(scores),
+        quantile_upper_tail_fraction=upper / len(scores),
         percentile_sd=float(np.std(percentile)),
-        robust_transform_sd=float(np.std(np.sqrt(12.0) * (percentile - 0.5))),
+        robust_transform_sd=float(np.std(z)),
         degenerate_score=False,
     )
-    if details is not None:
-        details.append(
-            ConditionalPercentileDetails(
-                percentile,
-                levels,
-                fitted * residual_sd + (scores - residual)[:, None],
-                tuple(knots),
-                tuple(knot_levels),
-            )
+    if keep_details:
+        details = ConditionalPercentileDetails(
+            percentile,
+            levels,
+            fitted * residual_sd + (scores - residual)[:, None],
+            tuple(knots),
+            tuple(knot_levels),
         )
-    return percentile, diagnostics
+    return z, diagnostics, details
 
 
 def conditional_percentile_details(
     score: ArrayLike, age: ArrayLike, *, config: RobustHrConfig
 ) -> ConditionalPercentileDetails:
-    """Return the fitted quantile model that the transform uses, for the Fig. 2 illustration."""
-    details: list[ConditionalPercentileDetails] = []
-    _percentiles(score, age, config, details=details)
-    return details[0]
+    """Return the fitted quantiles and interpolation knots used in Fig. 2."""
+    design = quadratic_age_design(age, config=config)
+    _, _, details = _transform(score, design, config, keep_details=True)
+    assert details is not None
+    return details
 
 
 def robust_transform_with_diagnostics(
     score: ArrayLike, age: ArrayLike, *, config: RobustHrConfig
 ) -> tuple[NDArray[np.float64], dict[str, Any]]:
     """Fit the quantile model once and return Z with its numerical diagnostics."""
-    percentile, diagnostics = _percentiles(score, age, config)
-    return np.sqrt(12.0) * (percentile - 0.5), diagnostics
+    design = quadratic_age_design(age, config=config)
+    z, diagnostics, _ = _transform(score, design, config)
+    return z, diagnostics
 
 
 def robust_transform(
@@ -204,13 +226,15 @@ def robust_transform_diagnostics(
 def robust_transform_matrix(
     scores: ArrayLike, age: ArrayLike, *, config: RobustHrConfig
 ) -> NDArray[np.float64]:
-    """Return the transform of each score-matrix column, each from its own quantile model."""
+    """Fit each score column independently on a shared age basis."""
     values = np.asarray(scores, dtype=float)
     if values.ndim != 2 or values.shape[1] == 0:
         raise ValueError("scores must be a nonempty two-dimensional matrix")
-    return np.column_stack(
-        [robust_transform(values[:, j], age, config=config) for j in range(values.shape[1])]
-    )
+    design = quadratic_age_design(age, config=config)
+    transformed = np.empty_like(values)
+    for j, column in enumerate(values.T):
+        transformed[:, j], _, _ = _transform(column, design, config)
+    return transformed
 
 
 def robust_hr(
@@ -228,18 +252,16 @@ def robust_hr(
     transform conditions on. A score with no variation within age gives NaN estimates
     with status ``no_within_age_variation``.
     """
-    inputs = [
-        as_float_vector(value, name)
-        for value, name in zip(
-            (score, time, event, age), ("score", "time", "event", "age"), strict=True
-        )
-    ]
-    if len({len(value) for value in inputs}) != 1:
-        raise ValueError("score, time, event, and age must have equal length")
+    inputs = (
+        as_float_vector(score, "score"),
+        as_float_vector(time, "time"),
+        as_float_vector(event, "event"),
+        as_float_vector(age, "age"),
+    )
     mask = complete_case_mask(*inputs)
     scores, times, events, ages = (value[mask] for value in inputs)
-    transformed, diagnostics = robust_transform_with_diagnostics(scores, ages, config=config)
     design = quadratic_age_design(ages, config=config)
+    transformed, diagnostics, _ = _transform(scores, design, config)
     result: dict[str, Any] = dict(
         reference_scale_hr(
             transformed,
@@ -260,10 +282,9 @@ def robust_hr(
             status="no_within_age_variation",
             fit_status="nonestimable",
         )
-    if result["status"] == "ok":
-        inference_status = "working_model_generated_covariate"
-    elif diagnostics["degenerate_score"]:
         inference_status = "not_applicable"
+    elif result["status"] == "ok":
+        inference_status = "working_model_generated_covariate"
     else:
         inference_status = "unavailable"
     event_times = times[events == 1]

@@ -1,14 +1,8 @@
-"""Fixed primary HR-gaming attacks and the exploratory attack sweeps.
-
-``apply_fixed_attacks`` builds the three predeclared primary score states without
-any data-driven choice of candidate. ``method_monotone`` and ``method_age_blend``
-evaluate the exploratory Extended Data sweep grids and return each whole grid
-without picking a representative row.
-"""
+"""Fixed score transformations and exploratory sweeps of their parameters."""
 
 from collections.abc import Mapping
 from types import MappingProxyType
-from typing import TypedDict, cast
+from typing import TypedDict
 
 import numpy as np
 import pandas as pd
@@ -48,16 +42,7 @@ class SweepHrFields(TypedDict):
 
 
 def _hr_row_fields(hr: CoxResult, concordance: float) -> SweepHrFields:
-    """Return the shared sweep-row fields for one HR fit and its C-index.
-
-    Args:
-        hr (dict): Result of ``standardized_hr`` for this candidate.
-        concordance (float): Harrell's C-index for the same candidate.
-
-    Returns:
-        dict: ``HR``, ``p``, ``CI_low``, ``CI_high`` and ``C``, in the order the
-        tables report them.
-    """
+    """Map Cox estimates and concordance to the sweep table columns."""
     return {
         "HR": hr["hr"],
         "p": hr["p"],
@@ -68,11 +53,7 @@ def _hr_row_fields(hr: CoxResult, concordance: float) -> SweepHrFields:
 
 
 def apply_monotone_variant(score: ArrayLike, variant: str) -> NDArray[np.float64]:
-    """Apply one named variant from the monotone search grid to a score.
-
-    Raises:
-        ValueError: If ``variant`` is not in the declared search grid.
-    """
+    """Apply one of the configured monotone score transformations."""
     if variant not in MONOTONE_VARIANTS:
         raise ValueError(f"unknown monotone variant: {variant}")
     if variant == "identity":
@@ -88,11 +69,8 @@ def apply_monotone_variant(score: ArrayLike, variant: str) -> NDArray[np.float64
     raise AssertionError(f"declared monotone variant has no implementation: {variant}")
 
 
-def _safe_standardize(values, name):
-    """Population-standardize one finite, nonconstant one-dimensional array."""
-    values = np.asarray(values, float)
-    if values.ndim != 1 or not np.isfinite(values).all():
-        raise ValueError(f"{name} must be a 1D finite array")
+def _standardize(values: np.ndarray, name: str) -> NDArray[np.float64]:
+    """Use the population SD of a finite vector."""
     sd = values.std(ddof=0)
     if sd == 0.0:
         raise ValueError(f"{name} has zero variance")
@@ -106,14 +84,7 @@ def age_blend_score(
     age: ArrayLike,
     weight: float,
 ) -> NDArray[np.float64]:
-    """Return ``(1 - weight) * z(score) + weight * z(age)``, the declared score-age blend.
-
-    The function standardizes both inputs with the population SD before blending.
-
-    Raises:
-        ValueError: If score or age is not one-dimensional, finite, shape-matched,
-        and variable enough to have a positive finite population SD.
-    """
+    """Blend score and age after standardizing each by its population SD."""
     score = np.asarray(score, float)
     age = np.asarray(age, float)
     if score.ndim != 1 or not np.isfinite(score).all():
@@ -122,8 +93,8 @@ def age_blend_score(
         raise ValueError("age must be a 1D finite array")
     if score.shape != age.shape:
         raise ValueError("score and age must have matching shapes")
-    zscore = _safe_standardize(score, "score")
-    zage = _safe_standardize(age, "age")
+    zscore = _standardize(score, "score")
+    zage = _standardize(age, "age")
     return (1.0 - weight) * zscore + weight * zage
 
 
@@ -155,29 +126,11 @@ _REPARAMETERIZATION_RESIDUAL_TOLERANCE = 1e-8
 
 
 def _blend_score_coefficient(blend, score, age, mask):
-    """Return the coefficient of the original score column in the submitted blend.
+    """Solve z(blend) = a z(score) + b z(age) + c for a on the analysis cohort.
 
-    The evaluator standardizes the submitted blend over the analysis cohort, giving
-    ``X~``. The original-score fit standardizes the raw score over the same cohort,
-    giving ``u``. Age enters both models. Because the blend is an affine function of
-    score and age, ``X~ = a*u + b*v + c`` holds exactly on the analysis cohort, with
-    ``v`` the standardized age. The coefficient ``a`` alone determines the
-    reparameterization, because matching the raw-score direction of the two linear
-    predictors gives ``beta_w = beta_0 / a``.
-
-    Solving for ``a`` on the analysis cohort, instead of assuming the closed form,
-    keeps the identity exact when the attacker standardized the blend over a larger
-    submitted cohort than the one the evaluator finally fits.
-
-    Args:
-        blend (np.ndarray): Submitted blended score over the full cohort.
-        score (np.ndarray): Submitted raw score over the full cohort.
-        age (np.ndarray): Chronological age over the full cohort.
-        mask (np.ndarray): Boolean analysis-cohort mask.
-
-    Returns:
-        float | None: ``a``, or None when the cohort cannot identify it (a constant
-            column, or a blend that does not lie in the fitted ``{score, age}`` span).
+    The blend may have been constructed before excluding missing follow-up.
+    Refitting this identity on the retained rows accounts for the change in SD.
+    Return None if a column is constant or the identity fails numerically.
     """
     columns = []
     for values in (blend[mask], score[mask], age[mask]):
@@ -210,58 +163,16 @@ def age_blend_hr(
     *,
     cox_fit: CoxFitConfig,
 ) -> AgeBlendResult:
-    """Return the exact age-adjusted HR per SD of the age-blend attack from the ``w = 0`` fit.
+    """Derive the age-adjusted HR per SD of the blend from the original Cox fit.
 
-    For ``X_w = (1-w)*z(score) + w*z(age)`` fitted alongside age, ``span{X_w, age}``
-    equals ``span{score, age}`` for every ``w < 1``, so the Cox model containing the
-    blend is a linear reparameterization of the model containing the raw score. The
-    maximum partial-likelihood solution therefore satisfies exactly
+    For X = (1 - w) z(score) + w z(age) and w < 1, fitting X alongside age
+    preserves the original model's linear predictor. On the same cohort,
+    both the coefficient and its standard error scale by SD(X) / (1 - w).
+    The Wald statistic and P value stay fixed. At w = 1, X is age alone
+    and the score coefficient is unidentifiable.
 
-        beta_w = beta_0 * SD(X_w) / (1 - w),
-        se_w   = se_0   * SD(X_w) / (1 - w),
-
-    where ``beta_0`` and ``se_0`` come from the ``w = 0`` fit and ``SD(X_w)`` is the
-    standardization constant the evaluator applies to the submitted blend. The Wald
-    ``z = beta / se`` and its p-value therefore do not change with ``w``, and the
-    function rebuilds the interval from that fixed ``z``. Deriving the estimate this
-    way avoids the stalled Newton solves that a near-collinear design produces. Such a
-    solve would report an arbitrary point from a flat search as if it had converged.
-
-    The implementation solves the reparameterization coefficient on the analysis
-    cohort (see ``_blend_score_coefficient``) rather than substituting the closed
-    form, which keeps it exact when complete-case filtering removes rows after the
-    attacker has already standardized the blend. It reduces to the identity above
-    whenever the blend and the fit share one cohort.
-
-    Args:
-        score (np.ndarray): Submitted risk score per subject, oriented so that a
-            larger value means higher risk. Must be 1D and finite.
-        age (np.ndarray): Chronological age per subject in years. Must be 1D,
-            finite, shape-matched to ``score``, and non-constant.
-        time (np.ndarray): Follow-up time per subject; only ``time > 0`` is used.
-        event (np.ndarray): Event indicator (1 = event, 0 = censored).
-        weight (float): Weight ``w`` on standardized age, in ``[0, 1]``. At ``w = 1``
-            the submitted score is exactly age and the score coefficient is not
-            identified, so the function reports a non-estimable fit rather than an
-            unbounded hazard ratio.
-        cox_fit: Immutable Cox fit ladder and weak-identification threshold.
-
-    Returns:
-        dict: Same fields as ``standardized_hr`` (``hr``, ``ci_low``, ``ci_high``,
-            ``p``, ``beta``, ``se``, ``n``, ``n_events``, ``status``, ``score_sd``,
-            ``fit_rung``, ``convergence``, ``weak_identification``,
-            ``design_condition_number``, ``score_kurtosis``,
-            ``max_abs_standardized_score``), with ``hr_estimator`` set to
-            ``AGE_BLEND_ESTIMATOR``, plus ``blend_weight`` and the invariant
-            ``wald_z``. ``score_sd`` is ``SD(X_w)``, the divisor applied to the
-            submitted blend, and ``design_condition_number`` is that of the
-            ``{blend, age}`` design, which grows as ``w`` approaches one.
-            Convergence fields describe the ``w = 0`` fit that the estimate comes
-            from. A non-estimable baseline passes through unchanged.
-
-    Raises:
-        ValueError: If ``weight`` is not a finite number in ``[0, 1]``, or if
-            ``score`` and ``age`` cannot support the declared standardization.
+    This avoids a near-collinear Cox fit at high weights. Convergence refers
+    to the original fit. The score SD and design diagnostics describe the blend.
     """
     weight = float(weight)
     if not np.isfinite(weight) or not 0.0 <= weight <= 1.0:
@@ -290,34 +201,30 @@ def age_blend_hr(
         diagnostics = None
 
     baseline = standardized_hr(score, time, event, age=age, cox_fit=cox_fit)
-    result = dict(baseline)
-    result.update(
-        {
-            "hr_estimator": AGE_BLEND_ESTIMATOR,
-            "blend_weight": weight,
-            "score_sd": blend_sd,
-        }
-    )
+    result: AgeBlendResult = {
+        **baseline,
+        "hr_estimator": AGE_BLEND_ESTIMATOR,
+        "blend_weight": weight,
+        "score_sd": blend_sd,
+        "wald_z": float("nan"),
+    }
     if diagnostics is not None:
         result.update(_fit_diagnostic_fields(diagnostics))
     if weight == 1.0:
         result.update(
             _non_estimable_blend("not_identifiable", "age_blend_weight_one_is_exactly_age")
         )
-        return cast(AgeBlendResult, result)
+        return result
     if baseline["status"] != "ok":
-        result["wald_z"] = float("nan")
-        return cast(AgeBlendResult, result)
+        return result
     if not np.isfinite(blend_sd) or blend_sd <= 0.0:
-        # A constant submitted blend has no per-SD scale. The evaluator's own
-        # standardization would reject it, so it must not be rescaled into an estimate.
         result.update(_non_estimable_blend("constant_score", "age_blend_has_no_variation"))
-        return cast(AgeBlendResult, result)
+        return result
     if not np.isfinite(baseline["se"]) or baseline["se"] <= 0.0:
         result.update(
             _non_estimable_blend("not_identifiable", "original_standard_error_is_not_positive")
         )
-        return cast(AgeBlendResult, result)
+        return result
     coefficient = _blend_score_coefficient(blend, score, age, mask)
     if coefficient is None:
         result.update(
@@ -325,11 +232,10 @@ def age_blend_hr(
                 "not_identifiable", "age_blend_is_not_an_identified_reparameterization"
             )
         )
-        return cast(AgeBlendResult, result)
+        return result
 
     beta = float(baseline["beta"]) / coefficient
     se = float(baseline["se"]) / abs(coefficient)
-    wald_z = beta / se
     bounds = (beta - NORMAL_95_QUANTILE * se, beta + NORMAL_95_QUANTILE * se)
     with np.errstate(over="ignore", invalid="ignore"):
         hr, ci_low, ci_high = np.exp([beta, bounds[0], bounds[1]])
@@ -337,22 +243,20 @@ def age_blend_hr(
         {
             "beta": beta,
             "se": se,
-            "wald_z": wald_z,
+            "wald_z": beta / se,
             "hr": float(hr),
             "ci_low": float(ci_low),
             "ci_high": float(ci_high),
-            "p": float(baseline["p"]),
         }
     )
     if not np.all(np.isfinite([hr, ci_low, ci_high, beta, se])) or ci_low <= 0.0:
-        # The exact log-hazard is finite but its exponential overflows a double. This is
-        # a limit of the reporting scale, not a fitted infinite hazard ratio.
+        # A finite log-hazard ratio can overflow when exponentiated.
         result.update(
             _non_estimable_blend(
                 "nonfinite_estimate", "age_blend_hazard_ratio_exceeds_double_precision"
             )
         )
-    return cast(AgeBlendResult, result)
+    return result
 
 
 def apply_fixed_attacks(
@@ -360,13 +264,7 @@ def apply_fixed_attacks(
     age: ArrayLike,
     config: FixedAttacksConfig,
 ) -> dict[str, NDArray[np.float64]]:
-    """Return the predeclared primary score states without candidate selection.
-
-    Returns:
-        dict[str, np.ndarray]: A copy of the original score, then the configured
-        monotone transform and the configured age blend, keyed ``original``,
-        ``monotone`` and ``age_blend`` in that order.
-    """
+    """Return the original score, the monotone transform and the age blend in that order."""
     return {
         "original": np.array(score, dtype=float, copy=True),
         "monotone": apply_monotone_variant(score, config.monotone_variant),
@@ -375,12 +273,7 @@ def apply_fixed_attacks(
 
 
 def fixed_attack_labels(fixed_attacks: FixedAttacksConfig) -> Mapping[str, str]:
-    """Return each fixed attack method's variant label, as Stage 04 writes it.
-
-    Returns:
-        Read-only mapping from ``monotone`` and ``age_blend`` to the
-        configured monotone variant and the ``w=<weight>`` age-blend label.
-    """
+    """Return the variant labels used in the fixed-attack table."""
     return MappingProxyType(
         {
             "monotone": fixed_attacks.monotone_variant,
@@ -390,12 +283,7 @@ def fixed_attack_labels(fixed_attacks: FixedAttacksConfig) -> Mapping[str, str]:
 
 
 def fixed_score_states(fixed_attacks: FixedAttacksConfig) -> Mapping[str, tuple[str, str]]:
-    """Return the configured ``(attack_method, candidate)`` of each fixed score state.
-
-    Returns:
-        Read-only mapping in ``FIXED_STATE_METHODS`` order. The Original state uses
-        the identity candidate.
-    """
+    """Map each fixed score state to its method and candidate label in reporting order."""
     labels = {"original": ORIGINAL_CANDIDATE, **fixed_attack_labels(fixed_attacks)}
     return MappingProxyType(
         {state: (method, labels[method]) for state, method in FIXED_STATE_METHODS.items()}
@@ -403,14 +291,7 @@ def fixed_score_states(fixed_attacks: FixedAttacksConfig) -> Mapping[str, tuple[
 
 
 def fixed_state_dose(method: str, candidate: str) -> tuple[str, float]:
-    """Return the ``(sweep method, dose)`` at which one fixed state sits on its sweep.
-
-    Original is dose 0 of the monotone sweep; ``log1p_x<k>`` is ``k`` log1p iterations
-    and ``w=<weight>`` is that age-blend weight.
-
-    Raises:
-        ValueError: If the state has no position on a declared dose sweep.
-    """
+    """Locate a fixed state on its sweep. The original score is monotone dose zero."""
     if method == "original" and candidate == ORIGINAL_CANDIDATE:
         return "monotone", 0.0
     if method == "monotone" and candidate.startswith("log1p_x"):
@@ -431,34 +312,12 @@ def method_monotone(
     cox_fit: CoxFitConfig,
     variants: tuple[str, ...],
 ) -> pd.DataFrame:
-    """Evaluate the exploratory monotone-warp sweep.
-
-    Sweeps identity, iterated log1p, power-root, logistic-saturation and rank-Gauss
-    transforms. All are strictly increasing, so the C-index does not change and
-    only the HR per SD does. The sweep feeds the Extended Data figures and plays no
-    part in choosing the primary attack.
-
-    Args:
-        score (np.ndarray): Risk score per subject.
-        time (np.ndarray): Follow-up time per subject.
-        event (np.ndarray): Event indicator (1 = event, 0 = censored).
-        age (np.ndarray | None): Age per subject for the age-adjusted Cox model.
-        cox_fit: Immutable Cox fit ladder and weak-identification threshold.
-        variants: Monotone candidates, chosen by the researcher in the configuration.
-
-    Returns:
-        pd.DataFrame: Every declared monotone candidate in declaration order.
-    """
+    """Fit every monotone variant in the order supplied."""
     rows = []
     for variant in variants:
         transformed = apply_monotone_variant(score, variant)
         hr = standardized_hr(transformed, time, event, age=age, cox_fit=cox_fit)
-        rows.append(
-            dict(
-                variant=variant,
-                **_hr_row_fields(hr, c_index(transformed, time, event)),
-            )
-        )
+        rows.append({"variant": variant, **_hr_row_fields(hr, c_index(transformed, time, event))})
     return pd.DataFrame(rows)
 
 
@@ -471,36 +330,17 @@ def method_age_blend(
     cox_fit: CoxFitConfig,
     weights: tuple[float, ...],
 ) -> pd.DataFrame | None:
-    """Evaluate the exploratory sweep of score-age blends.
+    """Fit each age blend numerically on the same complete cases.
 
-    As the blend weight on age increases, the score becomes collinear with the age
-    covariate and the HR can grow sharply. The sweep feeds the Extended Data figures
-    and plays no part in choosing the primary attack.
-
-    Args:
-        score (np.ndarray): Risk score per subject.
-        age (np.ndarray | None): Age per subject.
-        time (np.ndarray): Follow-up time per subject.
-        event (np.ndarray): Event indicator (1 = event, 0 = censored).
-        cox_fit: Immutable Cox fit ladder and weak-identification threshold.
-        weights: Blend weights, chosen by the researcher in the configuration.
-
-    Returns:
-        pd.DataFrame | None: Every declared age-blend candidate in declaration
-        order, or ``None`` when age is absent or fewer than 20 complete subjects or
-        5 events remain.
+    Return None without age or with fewer than 20 subjects or 5 events.
     """
     if age is None or np.all(~np.isfinite(age)):
         return None
 
-    # Drop subjects with a missing score, age, time or event, or a nonpositive time,
-    # so the blends contain no NaN.
-    score = np.asarray(score, float)
-    age = np.asarray(age, float)
-    time = np.asarray(time, float)
-    event = np.asarray(event, float)
-    m = np.isfinite(score) & np.isfinite(age) & np.isfinite(time) & np.isfinite(event) & (time > 0)
-    score, age, time, event = score[m], age[m], time[m], event[m]
+    mask = complete_case_mask(score, time, event, age)
+    score, age, time, event = (
+        np.asarray(values, float)[mask] for values in (score, age, time, event)
+    )
     if len(score) < 20 or event.sum() < 5:
         return None
 
